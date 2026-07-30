@@ -1,0 +1,13 @@
+{
+  "release": "RC.4.17.0",
+  "php_files_linted": 60,
+  "php_syntax_errors": 0,
+  "migration_files": [
+    "20260728_1200_phase12_core.migration.php"
+  ],
+  "routes": [
+    "GET /admin/migrations",
+    "POST /admin/migrations/run"
+  ],
+  "database_execution": "not executed in build environment; requires configured MariaDB/MySQL"
+}

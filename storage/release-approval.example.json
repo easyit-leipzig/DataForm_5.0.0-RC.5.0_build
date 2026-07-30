@@ -1,0 +1,10 @@
+{
+  "approvals": {
+    "database_acceptance": {"approved": false, "note": ""},
+    "browser_routes": {"approved": false, "note": ""},
+    "role_matrix": {"approved": false, "note": ""},
+    "package_roundtrip": {"approved": false, "note": ""},
+    "help_frame": {"approved": false, "note": ""},
+    "https": {"approved": false, "note": ""}
+  }
+}

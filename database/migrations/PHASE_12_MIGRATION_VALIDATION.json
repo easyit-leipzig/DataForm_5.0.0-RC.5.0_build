@@ -1,0 +1,7 @@
+{
+  "migration_file": "database/migrations/2026_07_28_phase_12_complete.sql",
+  "required_fragments_checked": 6,
+  "php_files_linted": 55,
+  "php_syntax_errors": 0,
+  "database_execution": "not executed in build environment"
+}

@@ -1,0 +1,2 @@
+6c747f31c8012eab30b145e835538f3fb1a3d8e7cf51fde7e08be2f232382a27  DataForm_5.0.0-RC.5.0_Final_Master.zip
+f7489508fe91826aa03158b4accdfee0d09a5fedccb2f067df156988681a7b7f  DataForm_5.0.0-RC.5.0_Entwicklungshistorie_Phase01-26.zip

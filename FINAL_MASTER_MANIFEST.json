@@ -1,0 +1,1089 @@
+{
+  "product": "DataForm",
+  "version": "5.0.0-RC.5.0",
+  "designation": "Final Master",
+  "build_date": "2026-07-30",
+  "file_count": 217,
+  "files": [
+    {
+      "path": ".env.development.example",
+      "bytes": 498,
+      "sha256": "96b6504326e97b9d3ff8bc2fbc25e3783206c1998ca0b216c00f56dded5fa6eb"
+    },
+    {
+      "path": ".env.example",
+      "bytes": 518,
+      "sha256": "ccf463a29550666ca428435c684d1ec8fb2bb9ef78d295e067b543e0f58f899a"
+    },
+    {
+      "path": ".htaccess",
+      "bytes": 532,
+      "sha256": "598d0f9b02c138bc53e37e610aae00023d21d5bf5d39408f956e1d39cec2ba22"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 2375,
+      "sha256": "e5bca536eae2a889eb2d9b4c051122b7cc9ae3b50c3fd35a8d4e0816184d9d40"
+    },
+    {
+      "path": "KNOWN_ISSUES.md",
+      "bytes": 1682,
+      "sha256": "3ea78f485001ceb970b8ea108858814b5a306a9057b2800f0e9d9bb783706f1f"
+    },
+    {
+      "path": "PHASE_11_HILFE_DRUCK_UND_EXPORT.md",
+      "bytes": 1566,
+      "sha256": "cf0e307f843ac8af229c9b8cef24657b8d832e373a4e4a8d9c4242360bbf9d7f"
+    },
+    {
+      "path": "PHASE_12_VERSIONIERTE_DOKUMENTATIONSHILFE.md",
+      "bytes": 1405,
+      "sha256": "52cb499373b450fe409fbc2687bbbd90555fef1d834d4e59df95355c450ffee1"
+    },
+    {
+      "path": "PHASE_14_HILFEDOKUMENTATION_BEARBEITEN.md",
+      "bytes": 1564,
+      "sha256": "f25321be100454144d02c94e600886b8988e13bb9cf54d7b877f9436879b21d2"
+    },
+    {
+      "path": "PHASE_15_DOKUMENTATIONSVERSIONEN_VERGLEICHEN_WIEDERHERSTELLEN.md",
+      "bytes": 2239,
+      "sha256": "90e4b8b446cb7f181fe96da7c878c8020858e0524261531401a79f248ae1045a"
+    },
+    {
+      "path": "PHASE_17_KONSOLIDIERUNG_RC_VORBEREITUNG.md",
+      "bytes": 1445,
+      "sha256": "d69ff6b100d4647f8d8a1ed02e4d228664f225f35bb794816e5db525ace4e117"
+    },
+    {
+      "path": "PHASE_23_SYSTEMVORAUSSETZUNGEN_DIAGNOSECENTER.md",
+      "bytes": 2047,
+      "sha256": "537915197cc06da9f570b5077eaf630d6a87fc0d370c05974cd6f7fed85d9543"
+    },
+    {
+      "path": "PHASE_25_RELEASE_GATE.md",
+      "bytes": 685,
+      "sha256": "1a278212750bae3a8b85828b340ca19400fe73b370acf617d6a7dd0a5f15c20f"
+    },
+    {
+      "path": "PHASE_26_ZIELUMGEBUNGSABNAHME.md",
+      "bytes": 647,
+      "sha256": "29960179cfe35310bbcf2b7f56a13d5541380331c0eb8d79a5fcf1a9a219f810"
+    },
+    {
+      "path": "RC_5_0_CHECKLISTE.md",
+      "bytes": 1977,
+      "sha256": "dbdb84db8742844a004aa355e163346bc63945e97f817309c4c1858bf82b5b52"
+    },
+    {
+      "path": "README.md",
+      "bytes": 833,
+      "sha256": "ff2c790bb8608820bbb683ce31866adffc24c5703a0d3af9845e58a88d02ffd6"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1341,
+      "sha256": "4b2e1ce9e22f4d7a5b2b63316426b41dbf119a2860813dce2262af5082b88f80"
+    },
+    {
+      "path": "UPGRADE.md",
+      "bytes": 1246,
+      "sha256": "253caa8f4cdb954101b5a0e2641e08dcb35b315af519afe34dc736016c0d58c6"
+    },
+    {
+      "path": "admin/index.php",
+      "bytes": 592,
+      "sha256": "22b21d66c6016d4676b33068b6af30b10d92ae088ac3f38a23b4e73eb2ad26f4"
+    },
+    {
+      "path": "app/Controllers/AcceptanceWizardController.php",
+      "bytes": 1898,
+      "sha256": "858ab3ca4e1df97f3ca5a925c52b4961eb699dc687554149cc970e64d5fcf453"
+    },
+    {
+      "path": "app/Controllers/AdminController.php",
+      "bytes": 5606,
+      "sha256": "ea925b5f1db05d2ff2e246a2394d7f65ac5063d9da323659288fabe53c582ca3"
+    },
+    {
+      "path": "app/Controllers/AuthController.php",
+      "bytes": 1961,
+      "sha256": "47cc84e23022d9800239e709079d507f8788fc58552f431b1f2c22c65f646f2f"
+    },
+    {
+      "path": "app/Controllers/FormController.php",
+      "bytes": 14823,
+      "sha256": "c8de025383dcb825ea89df2cfd75fd4af62dfd49f04329b4a1c99c58498d7c03"
+    },
+    {
+      "path": "app/Controllers/HealthController.php",
+      "bytes": 1295,
+      "sha256": "6c043bbeb7f8cb944c6d8c0e5b6bd2eab1aa6fde50882f75f4f88ab11c625c45"
+    },
+    {
+      "path": "app/Controllers/HelpDocumentationController.php",
+      "bytes": 6367,
+      "sha256": "939eb067d9bdb11f0886a3154a22b6a6b396cde362e6779a2694f0f4c61d4ca7"
+    },
+    {
+      "path": "app/Controllers/HomeController.php",
+      "bytes": 569,
+      "sha256": "4cf742b1e5e0771ce61e78ffb9feb6051daaf3b1b9f11511e476e4ed368e7590"
+    },
+    {
+      "path": "app/Controllers/MigrationController.php",
+      "bytes": 3355,
+      "sha256": "09e77a0505a321ca4dc4cfad7312aaf33b3920536f96b8b5c093876f41a4698f"
+    },
+    {
+      "path": "app/Controllers/PackageController.php",
+      "bytes": 10603,
+      "sha256": "bc8c7612bdc0744b46350f57575f2b97ee642660826b6c03ee5dc5d5fbec822b"
+    },
+    {
+      "path": "app/Controllers/RelationController.php",
+      "bytes": 6301,
+      "sha256": "a70cf526b1d33a8e7461bf3114ba8a8480db6a5233626eee67ae579ff1726766"
+    },
+    {
+      "path": "app/Controllers/ReleaseGateController.php",
+      "bytes": 705,
+      "sha256": "9c5a45e89b87ca68e6c8e8321a2c679044c64f21833cb3e1e241be5e36e7e41c"
+    },
+    {
+      "path": "app/Controllers/SystemCheckController.php",
+      "bytes": 1556,
+      "sha256": "02f103042dfbe28959f606e96428586b581ca478d8c6074f9fd268d4f0ca3352"
+    },
+    {
+      "path": "app/Controllers/TableController.php",
+      "bytes": 13428,
+      "sha256": "335ebe1d9344b552a373fa23e55d63112c1d2d6fee9d1c90f01e86e1492d1cc9"
+    },
+    {
+      "path": "app/Core/AuditLog.php",
+      "bytes": 1585,
+      "sha256": "1ae5c25ce7db579d33d978dd2b3b762746be0e04b3105b21cd20494a3b4acd13"
+    },
+    {
+      "path": "app/Core/Auth.php",
+      "bytes": 3505,
+      "sha256": "c6e5dd49cc49b535a9434f8252bd70f8628dfe583d68c64420efc025054e490a"
+    },
+    {
+      "path": "app/Core/Config.php",
+      "bytes": 1770,
+      "sha256": "e1faa9c5b2a33753eae802fe1298fa99e53c46097a9d1cecab05579f81ffc656"
+    },
+    {
+      "path": "app/Core/Database.php",
+      "bytes": 1452,
+      "sha256": "24129177641e7d8a4dab2632351b3ef90ba3940cf616f8c5df1de0dd3f922b87"
+    },
+    {
+      "path": "app/Core/ErrorHandler.php",
+      "bytes": 2187,
+      "sha256": "a9649016b2daa81ec58b0ebff595762d424624630a3a13a9c5e9d237a0bdba51"
+    },
+    {
+      "path": "app/Core/Logger.php",
+      "bytes": 931,
+      "sha256": "583fb5ac68316a66dc73d227a55ba7629edab15ef50866bf6b0ed452f807db1b"
+    },
+    {
+      "path": "app/Core/Router.php",
+      "bytes": 2738,
+      "sha256": "fe2caab49cb80c1b4626efd764b7363f26fb3e21ee08157f76ec252567764f8e"
+    },
+    {
+      "path": "app/Core/Session.php",
+      "bytes": 1412,
+      "sha256": "1fff1217a9441d3e1d97c9ba6fa6c2e2f775bf9d218b6099842b316304b24c47"
+    },
+    {
+      "path": "app/Core/View.php",
+      "bytes": 421,
+      "sha256": "55722a64651821cde9efa511848b27ef406840c6e2941021e47c6f3ce4ba7014"
+    },
+    {
+      "path": "app/Modules/DataForm/DataForm.php",
+      "bytes": 3151,
+      "sha256": "b30f13d2e5f0e6ac313485252fc5347677178dfb1d72a0d12b6c53ef15d409e7"
+    },
+    {
+      "path": "app/Modules/DataForm/FormManager.php",
+      "bytes": 21157,
+      "sha256": "f3a2dd035a6c21ee03311f93e1e3947c7404347e3a95e27d5a2ffa623cca4d32"
+    },
+    {
+      "path": "app/Modules/DataForm/ManyToManyManager.php",
+      "bytes": 5881,
+      "sha256": "58340c90822f3eb01c182876d0145832d2eec0b51e0b1801d3a791a79eace2fd"
+    },
+    {
+      "path": "app/Modules/DataForm/PackageDependencyResolver.php",
+      "bytes": 8236,
+      "sha256": "587becaae70be6db7216f10daaf04350f35ae8021c5478326f0005231ecbb9bb"
+    },
+    {
+      "path": "app/Modules/DataForm/PackageImportManager.php",
+      "bytes": 33346,
+      "sha256": "f8daace87f60bbcfd660f9929d08e7ec45c4a46f197d22ae840ab57ee633573a"
+    },
+    {
+      "path": "app/Modules/DataForm/PackageManager.php",
+      "bytes": 48372,
+      "sha256": "8957c2960759e9a8fb3b9af95130f6ab31ebf73d23a519523ee9bfca7046a5cd"
+    },
+    {
+      "path": "app/Modules/DataForm/PackageManifest.php",
+      "bytes": 5355,
+      "sha256": "fa1253acbc29fddadd5cb20986b20794846a52a467ce79464276a6f4dd777187"
+    },
+    {
+      "path": "app/Modules/DataForm/PackageRegistry.php",
+      "bytes": 9282,
+      "sha256": "ae588cc4d2fedf1aeb268d803fb86699fc0b73d0ae6322557e0cf9cc90a1e158"
+    },
+    {
+      "path": "app/Modules/DataForm/PackageSecurityPolicy.php",
+      "bytes": 15556,
+      "sha256": "ebe5c1708f14c692b042026abe6be1afc717ef7643c1ecab5f4c2fc093e68019"
+    },
+    {
+      "path": "app/Modules/DataForm/RecordManager.php",
+      "bytes": 11702,
+      "sha256": "f05003196d7f57d8470693bbc61a491371a7854d98e98b526cc55e2e05e8a834"
+    },
+    {
+      "path": "app/Modules/DataForm/RelationDesigner.php",
+      "bytes": 29371,
+      "sha256": "033ffd5ce775bc1f937a2ccc48737c42ffc5a09dc0a610fd85556bc43f63c9d4"
+    },
+    {
+      "path": "app/Modules/DataForm/RelationManager.php",
+      "bytes": 5104,
+      "sha256": "14d7b651463ab9ef1c71ae29b9d1f594cfc47295448c5c6cfc61cb70f37c6d03"
+    },
+    {
+      "path": "app/Modules/DataForm/SchemaEditor.php",
+      "bytes": 12353,
+      "sha256": "c27c0543827ccd610be0a54d36d8328b0720566470eab8ade736a2f660a58f99"
+    },
+    {
+      "path": "app/Modules/DataForm/SchemaReader.php",
+      "bytes": 3075,
+      "sha256": "008f49531efa03756d74f0dbe677f3144a00fd4c4eacdbc2ee6ab75366531e85"
+    },
+    {
+      "path": "app/Modules/DataForm/StandalonePackageManager.php",
+      "bytes": 19631,
+      "sha256": "ed780c4ea564e6faaf8f320b22fe9729d50330b66ece2e11db4991edcbe0b27f"
+    },
+    {
+      "path": "app/Modules/DataForm/TableManager.php",
+      "bytes": 11388,
+      "sha256": "2caf614b4bb120e3a342aa6a296d109bbb848351b2c6f8614ff7a7496f501c0d"
+    },
+    {
+      "path": "app/Modules/Migration/MigrationManager.php",
+      "bytes": 12312,
+      "sha256": "b33716f4154b542c19dfab8bde10cb29b65b6d46dc59f908e007c7140b4e14e0"
+    },
+    {
+      "path": "app/Services/DocumentationHelp.php",
+      "bytes": 25508,
+      "sha256": "142576da1c35ae856515583681ffc1c24e978c2b6cd8236cf12e0b5acc997d1c"
+    },
+    {
+      "path": "app/Services/ReleaseApproval.php",
+      "bytes": 1795,
+      "sha256": "a144ed9ce0a9cc33bf97d6c3c3abe5dffc7d7212afa8076f18e02f4236002ad1"
+    },
+    {
+      "path": "app/Services/ReleaseGate.php",
+      "bytes": 3549,
+      "sha256": "7baed5316550a05b8302d6397337d5df34b7407215f360a53a79376da78bc6cf"
+    },
+    {
+      "path": "app/Services/ReleaseReadiness.php",
+      "bytes": 3842,
+      "sha256": "f015b8b65628cfbc8d054119e0fe67fa7f53065a9f7ca60fd89147ef700d93a7"
+    },
+    {
+      "path": "app/Services/RuntimeCompatibility.php",
+      "bytes": 3220,
+      "sha256": "b08de887690150cbb47376e5ad508038df9ff2b1f64aad67654b65ab3274b955"
+    },
+    {
+      "path": "app/Services/SystemRequirements.php",
+      "bytes": 6916,
+      "sha256": "f925a16133b0723f6a403ed882ba96a82f46a6e5eac1a0e969b79c97f8ce6ed5"
+    },
+    {
+      "path": "app/Views/admin/acceptance-wizard/index.php",
+      "bytes": 3793,
+      "sha256": "3fd028eef34981a94c125f3d9a107a9af97c26797919cd41fe08cce1a8206e58"
+    },
+    {
+      "path": "app/Views/admin/dashboard.php",
+      "bytes": 5174,
+      "sha256": "e11c402cbb20a0b1888aaefd93b4be95195eb0392091c7546463d337c732fd0c"
+    },
+    {
+      "path": "app/Views/admin/forms/create.php",
+      "bytes": 3433,
+      "sha256": "b5c868903c8016c62f60c27b752058baab992cf19700256f610ccd20ef6af6b6"
+    },
+    {
+      "path": "app/Views/admin/forms/edit-record.php",
+      "bytes": 8518,
+      "sha256": "1b2b84d0af49d50e6ecc824a537e94ecb9a0c574ddd4bf4e20d15bfd18795d6e"
+    },
+    {
+      "path": "app/Views/admin/forms/edit.php",
+      "bytes": 7617,
+      "sha256": "8cefc5996b8befcbf512212cd592e00ee3ce7c060a650a5f63ffb1516806bd49"
+    },
+    {
+      "path": "app/Views/admin/forms/index.php",
+      "bytes": 4231,
+      "sha256": "54e18d1aced14c0849c76b3e775a8507d96694ff0d757d0d7daace5a8cdc1263"
+    },
+    {
+      "path": "app/Views/admin/forms/preview.php",
+      "bytes": 7309,
+      "sha256": "9f2477a093e6e78ad68c75b1653c76ed6333b759ba1480b1e27ae3244215ac4c"
+    },
+    {
+      "path": "app/Views/admin/forms/properties.php",
+      "bytes": 6706,
+      "sha256": "6854b7ed7649dd6321997d506879264d034e6676b2cd76cd005c2b4d1b6055f3"
+    },
+    {
+      "path": "app/Views/admin/forms/records.php",
+      "bytes": 6696,
+      "sha256": "410cf5c1f0ae956710e67c422f4af6afab69710e0a2f29763d947546a27f4396"
+    },
+    {
+      "path": "app/Views/admin/help-docs/compare.php",
+      "bytes": 4274,
+      "sha256": "48d12dcec2afc51e1047d26dff608dca85c9b34d8beeb6df929986c5b62cc85d"
+    },
+    {
+      "path": "app/Views/admin/help-docs/edit.php",
+      "bytes": 4265,
+      "sha256": "835373804a69a5ac8272545567dadb4f829beaa7e9d4e5cc506456425f5dc3ae"
+    },
+    {
+      "path": "app/Views/admin/help-docs/history.php",
+      "bytes": 3778,
+      "sha256": "db65a65c6a26c02e55632144ea75de6f2911e539ecb4d49a68ad181e16693f62"
+    },
+    {
+      "path": "app/Views/admin/help-docs/index.php",
+      "bytes": 5745,
+      "sha256": "059dd96066d39a506f8fffd1454b01548bf4822a80e157cf16f2dc602012ac9e"
+    },
+    {
+      "path": "app/Views/admin/help-docs/show.php",
+      "bytes": 4188,
+      "sha256": "9314671ba57b11c043f353ec176b3cc9a1b9d1e7e2aab38d126aa5af3efff7bc"
+    },
+    {
+      "path": "app/Views/admin/migrations/index.php",
+      "bytes": 6680,
+      "sha256": "9ff10fa3f55c7939315ad6bbea7de96dabb1e1f56c1383bd0227f96cf272b389"
+    },
+    {
+      "path": "app/Views/admin/packages/index.php",
+      "bytes": 19707,
+      "sha256": "cabcbf4838a19b872e3dd7b6a64e4da2d3d6cea1e210199bbf648a60eb74a4f7"
+    },
+    {
+      "path": "app/Views/admin/partials/context-help.php",
+      "bytes": 37255,
+      "sha256": "4ca3ee62d5c4c6589db714dcd9752e9a9855b6ffee67c8356bf66ac245b48727"
+    },
+    {
+      "path": "app/Views/admin/relations/audit.php",
+      "bytes": 3135,
+      "sha256": "92c401b067e72b7ae4259d59a4d37e5e9ffaf97c020c83804c9c8df435753b4d"
+    },
+    {
+      "path": "app/Views/admin/relations/create.php",
+      "bytes": 6008,
+      "sha256": "b6d9c4f2c94e3f4384a062de4e2949ed09ad698bef1e2bfdc51b3ed17324a268"
+    },
+    {
+      "path": "app/Views/admin/relations/detect.php",
+      "bytes": 3712,
+      "sha256": "e2491e1eebe8e25197e2e596a258a4451a0ff1d86876625f05f935ec0030b430"
+    },
+    {
+      "path": "app/Views/admin/relations/diagram.php",
+      "bytes": 3566,
+      "sha256": "a8bfeb601f74d343f49d11c9891c94f9fff2bff36b2e3e315ba9fca391463796"
+    },
+    {
+      "path": "app/Views/admin/relations/edit.php",
+      "bytes": 5280,
+      "sha256": "f8b3905af10497b3931de8d7001453e9c62f19c1a22a84caeb71cd2084f8fb63"
+    },
+    {
+      "path": "app/Views/admin/relations/index.php",
+      "bytes": 5937,
+      "sha256": "b2bcdd591a4f15b9a1fbb4a0e24a8347a54d6db34cbda5056cd56152873c29e8"
+    },
+    {
+      "path": "app/Views/admin/release-gate/index.php",
+      "bytes": 2460,
+      "sha256": "8833ef1adfeb9aa12417e357339c5ea72e66404ed318894eb66092f8321ef774"
+    },
+    {
+      "path": "app/Views/admin/system-check/index.php",
+      "bytes": 4426,
+      "sha256": "4ba156bc5c2b37dbd5671e51789c7fcca754b5931d1c17155366e494e3be84e5"
+    },
+    {
+      "path": "app/Views/admin/tables/add-field.php",
+      "bytes": 4285,
+      "sha256": "398643b0b620c639308b1e2f30cf5f087ec146e1d6f176febed43af2bacf64c0"
+    },
+    {
+      "path": "app/Views/admin/tables/create.php",
+      "bytes": 7049,
+      "sha256": "2029ed796f7edc39ffb17a0574ba6d71858f41505245842a3b52471492e17aa9"
+    },
+    {
+      "path": "app/Views/admin/tables/delete-field.php",
+      "bytes": 4815,
+      "sha256": "8a57e3175495193940f951bf45207653ca74daddef5958a4393581bf365f18e4"
+    },
+    {
+      "path": "app/Views/admin/tables/delete.php",
+      "bytes": 3772,
+      "sha256": "2e545cca29bc961445c3f1c678adedb63dc33629e13f1e5563d4b188f79f50b9"
+    },
+    {
+      "path": "app/Views/admin/tables/edit-field.php",
+      "bytes": 5326,
+      "sha256": "895040ba31fcb00700c2a157cd7d3463c68c0f66fd30d24bcb021f783c7163de"
+    },
+    {
+      "path": "app/Views/admin/tables/index.php",
+      "bytes": 5723,
+      "sha256": "c82869a4e15215c17c0e64b2e87ce84577ded905c5aa94cb8d7a4dde29adffb8"
+    },
+    {
+      "path": "app/Views/admin/tables/rename.php",
+      "bytes": 4416,
+      "sha256": "c2e9347ccbb0e77d17df40db85311ebfca360f82f77d1568d70494a14418e4bf"
+    },
+    {
+      "path": "app/Views/admin/tables/show.php",
+      "bytes": 5019,
+      "sha256": "8884e5c4099ef3245a1d85b9878adfa5c02d30edbfb26984b8eec40ded751f7c"
+    },
+    {
+      "path": "app/Views/auth/login.php",
+      "bytes": 1365,
+      "sha256": "ff5df403b0ac2fa6458c4f797d91ff505317868ab3e053d75cc0b23a3aafb96c"
+    },
+    {
+      "path": "app/Views/errors/403.php",
+      "bytes": 721,
+      "sha256": "ad5973440bff53ffeb7c8d507a6c14f6a7a614918d804a8ec41bf2a919d1705c"
+    },
+    {
+      "path": "app/Views/errors/404.php",
+      "bytes": 181,
+      "sha256": "d1cf1c9314c9a729459f91e40e7837a91e73a02baeaff0c57830865004638d48"
+    },
+    {
+      "path": "app/Views/errors/500.php",
+      "bytes": 1012,
+      "sha256": "90039954a9688f87dcc0f88f984e7fbc49da46033548adeff402fd7b0221075f"
+    },
+    {
+      "path": "app/Views/home.php",
+      "bytes": 1280,
+      "sha256": "d0efae1b1ad848815c81324529e6bdc93b39914992cd527608b2854cd35ab2c4"
+    },
+    {
+      "path": "assets/css/app.css",
+      "bytes": 6361,
+      "sha256": "db4c07ab3631ad961ef38ea258a7be15d0d14f2873e05c6fd7444d76565c1072"
+    },
+    {
+      "path": "autoload.php",
+      "bytes": 442,
+      "sha256": "3facc7a8a4721a9e517993581886852422625fcda8a4b9c14943e1ea76196feb"
+    },
+    {
+      "path": "build_release.bat",
+      "bytes": 135,
+      "sha256": "a9144579dbf023fb103d4c74f1f7ceb9a4e4a0768a4660ca4561a1c7d1d7771a"
+    },
+    {
+      "path": "build_release.ps1",
+      "bytes": 1302,
+      "sha256": "cb102451ee5ff0379df215a521cb6b0cf8c9b8e7bf855af3f14999b34a411547"
+    },
+    {
+      "path": "config/app.php",
+      "bytes": 816,
+      "sha256": "4cecf075a28510c6b54a0114ac983e4aa05d13c8151ba3bf1479553873cfca61"
+    },
+    {
+      "path": "config/database.php",
+      "bytes": 392,
+      "sha256": "ce42ba91409e6dd018e8f1eb45dcfcd6bce37bc4fe5d1faf50e0bbf993041635"
+    },
+    {
+      "path": "config/security.php",
+      "bytes": 233,
+      "sha256": "a846873e18b5f6ac079974bfd811dd6f90251992925ae21bed7483820be5c7e0"
+    },
+    {
+      "path": "config/session.php",
+      "bytes": 227,
+      "sha256": "6c7220e48e9e95c236ac8a17447ebf43d513d5db746807dc4f013951c4f46e75"
+    },
+    {
+      "path": "config/version.php",
+      "bytes": 267,
+      "sha256": "bc5a8e80ec313f03c05f9648f91a8b2ad0e0afeddcde691dbfa133409d0bb83e"
+    },
+    {
+      "path": "database/migrations/20260728_1200_phase12_core.migration.php",
+      "bytes": 5520,
+      "sha256": "6088094fda7f9acbacc9bdf4d459f48ae2e43302fb0ffb7c2ee985a5a4ace102"
+    },
+    {
+      "path": "database/migrations/20260728_1300_package_registry.migration.php",
+      "bytes": 2196,
+      "sha256": "e26ff5202a8513c9194b3528fc8c4fa3e42c49667f50db0b4fc01b1ac593558b"
+    },
+    {
+      "path": "database/migrations/20260728_1400_package_installation_log.migration.php",
+      "bytes": 1447,
+      "sha256": "06a7c13d8f34d1ccdc68040367bdc4bb3fe75ee4b95f380eb2a5bdc9e566add8"
+    },
+    {
+      "path": "database/migrations/20260728_1500_package_rollback.migration.php",
+      "bytes": 997,
+      "sha256": "0715ce841202c366c8dfe09554940351338ff9c60293bbc0a532cd19927a7e4a"
+    },
+    {
+      "path": "database/migrations/20260729_1800_phase18_security_foundation.migration.php",
+      "bytes": 1822,
+      "sha256": "89ce322ca01c28746b3659ce9fe3e0b3cea650dcdd7ef050ec2dcd5104ae2243"
+    },
+    {
+      "path": "database/migrations/20260729_1900_phase19_database_baseline.migration.php",
+      "bytes": 1252,
+      "sha256": "5a1ddeeeef94c78b44b0f997886903ea2170582491537f049261e20c85d17593"
+    },
+    {
+      "path": "database/migrations/20260729_2000_phase20_package_security.migration.php",
+      "bytes": 696,
+      "sha256": "8c809bffd8353252cdeaaf62532ad7cca1ff03276003af2b56241322ad6af8ff"
+    },
+    {
+      "path": "database/migrations/20260729_2100_phase21_rc_acceptance.migration.php",
+      "bytes": 617,
+      "sha256": "79dfa1ed33774962d13909947291a758346368c992e0b8aa0fb73e3289898d72"
+    },
+    {
+      "path": "database/migrations/20260730_2200_phase22_release_build.migration.php",
+      "bytes": 974,
+      "sha256": "cdc5e2df091a8b5063628e3ed1f89c8d2e35465c489951ca38866f2b9e010f48"
+    },
+    {
+      "path": "database/migrations/20260730_2300_phase23_system_requirements.migration.php",
+      "bytes": 736,
+      "sha256": "db36c25e63c088d9a607c9f4e62c7535ba4a15cb887de332a113f5a7d862f648"
+    },
+    {
+      "path": "database/migrations/20260730_2400_phase24_runtime_compatibility.migration.php",
+      "bytes": 739,
+      "sha256": "ebcc41d68b7127db3099a1e9dd3fd871a904d14bf57d961ab6569293cecd9d7d"
+    },
+    {
+      "path": "database/migrations/20260730_2500_phase25_release_gate.migration.php",
+      "bytes": 361,
+      "sha256": "0297f6f8e63d2f58051004dd94f3732b5dbb53fec7c16a945d577c392e9b206a"
+    },
+    {
+      "path": "database/migrations/20260730_2600_phase26_acceptance_wizard.migration.php",
+      "bytes": 528,
+      "sha256": "338ec789fecc8becc778ef7f182ae6008b563a52f6c95bcaf8abde4ef9cbb3ee"
+    },
+    {
+      "path": "database/migrations/2026_07_28_phase_12_complete.sql",
+      "bytes": 9669,
+      "sha256": "5733fb8931c5ad402925fdff86f280db5124d7f8144246fe4aa3b1b8bc65cf72"
+    },
+    {
+      "path": "database/migrations/MIGRATION_MANAGER_VALIDATION.json",
+      "bytes": 332,
+      "sha256": "fd5fa11ac20db3a541d40d10c8fc9c32b23615e778a2676000f5db76fcd8d28f"
+    },
+    {
+      "path": "database/migrations/PHASE_12_MIGRATION_VALIDATION.json",
+      "bytes": 226,
+      "sha256": "f7559bda53150574e18b637a342b2bf68f357a4f19b4ddc2a8a31ae29654b278"
+    },
+    {
+      "path": "database/migrations/migrate.php",
+      "bytes": 1389,
+      "sha256": "635e00aa6f0ede53553fd1e3aacc481bf53d4b38918c9d2ac8f84802a0d23411"
+    },
+    {
+      "path": "database/releases/phase19/clean_schema.sql",
+      "bytes": 7626,
+      "sha256": "ac1c86c9956d13cf4785fcbd5fdaa124e8a64ac57051d7483b764be57f728141"
+    },
+    {
+      "path": "database/releases/phase19/demo_data.sql",
+      "bytes": 2659,
+      "sha256": "4a12a2eb3987def9a39c2fa2f61dafa58f4bd8412dc7932f15d939574f59bbf6"
+    },
+    {
+      "path": "database/releases/phase19/manifest.json",
+      "bytes": 794,
+      "sha256": "942e167669661725544207b2ce92b832681d8377f82c9b3808467af7b6065955"
+    },
+    {
+      "path": "database/releases/phase19/rc4_baseline.sql",
+      "bytes": 6424,
+      "sha256": "bccb1b60ca03dee3919afe34d89a50e1fa9789865babb2b937ba0a9031986c6b"
+    },
+    {
+      "path": "database/releases/phase19/rollback_rc5_to_rc4.sql",
+      "bytes": 433,
+      "sha256": "ab494462e6e0ab191e7afe6d1fa1f622f4e71b239fa521de892b571ed51058a5"
+    },
+    {
+      "path": "database/releases/phase19/upgrade_rc4_to_rc5.sql",
+      "bytes": 1656,
+      "sha256": "7486e66e33e14496b6fed9c06a8b593232a1660fd69822e2afd1cc12af3dd7ef"
+    },
+    {
+      "path": "database/schema.sql",
+      "bytes": 7626,
+      "sha256": "ac1c86c9956d13cf4785fcbd5fdaa124e8a64ac57051d7483b764be57f728141"
+    },
+    {
+      "path": "docs/FINAL_MASTER_KONSOLIDIERUNG.md",
+      "bytes": 1174,
+      "sha256": "e5b1ea9f547a2ea90e8ef5d1ddb0c3e0b7bd5ea3be9713223fdc00ae6f6907a3"
+    },
+    {
+      "path": "docs/IMPORTVORSCHAU_KONFLIKTPRUEFUNG_INSTALLATIONSPROTOKOLL.md",
+      "bytes": 2714,
+      "sha256": "3ef4f1fa62b71a56c9b924e9534b889062056efc38c91008693df1781532f359"
+    },
+    {
+      "path": "docs/KONSOLIDIERTE_MIGRATION_PHASE_12.md",
+      "bytes": 2897,
+      "sha256": "24f2ce2465bb6435a49ed4c0707c39f112b6d857112cdae50fdb6970c5e41722"
+    },
+    {
+      "path": "docs/MIGRATIONSTEST_PHASE_10_BIS_12_3.md",
+      "bytes": 1771,
+      "sha256": "92071535f893daa3f380808b46621d644c89962ba9e814c93e3806a4f7dad5d5"
+    },
+    {
+      "path": "docs/PAKETMANIFEST_UND_VERSIONSPRUEFUNG.md",
+      "bytes": 5524,
+      "sha256": "c0c98f0e59e5f0bb447b69d68b68aa5fa15a96fe18b70d03f3ed8afc28466dd6"
+    },
+    {
+      "path": "docs/PAKETREGISTER_UND_EXPORTNACHWEIS.md",
+      "bytes": 5831,
+      "sha256": "44d00f38500b4bcfba880b0b2d960d9e9efa1a760a4f8bf4c7430bb71a93c93d"
+    },
+    {
+      "path": "docs/REKURSIVER_PAKETABHAENGIGKEITSEXPORT.md",
+      "bytes": 5604,
+      "sha256": "052db0968e88216f0fc148f05b4651faf11013471a858550677a0455c6c53ad5"
+    },
+    {
+      "path": "docs/ROLLBACK_UND_WIEDERHERSTELLUNG.md",
+      "bytes": 5052,
+      "sha256": "cafe28a6ae23fc6e8f5f3487fb1ddb902a9cb856cf533aa3eb51cdff81486227"
+    },
+    {
+      "path": "docs/SCHEMA_UND_MIGRATIONSMANAGER.md",
+      "bytes": 5824,
+      "sha256": "f1a66c4f20edd35bb8f7626fdb2f71a8da2e1594bf1fac1e50e3c485757053fa"
+    },
+    {
+      "path": "docs/STANDALONE_DATAFORM_PAKETE.md",
+      "bytes": 4776,
+      "sha256": "828b3138189f6e2205ac13786cdb4073da12996471b7d9c1a5815e028fb44826"
+    },
+    {
+      "path": "docs/VOLLSTAENDIGE_PAKETDATEN_SICHERUNG_ROLLBACK.md",
+      "bytes": 6209,
+      "sha256": "bfb03c5a06edaaa2fcc8b9aae27973d4ae788815bb49c2b1def65fbb7831d23b"
+    },
+    {
+      "path": "docs/ZENTRALER_PAKETIMPORT_ADMIN.md",
+      "bytes": 5115,
+      "sha256": "685e118c83dde2c859b49f65c0d3bcba4c0aec6ef57ba337256fcd7ba4afbc37"
+    },
+    {
+      "path": "docs/ZENTRALE_ROLLBACK_VERWALTUNG_INSTALLATIONSHISTORIE.md",
+      "bytes": 2806,
+      "sha256": "784b78daf3d6873f615956f5f41e500e5b31c7f57241fd52368cb39a7ae93c2e"
+    },
+    {
+      "path": "docs/release/KNOWN_ISSUES.md",
+      "bytes": 1682,
+      "sha256": "3ea78f485001ceb970b8ea108858814b5a306a9057b2800f0e9d9bb783706f1f"
+    },
+    {
+      "path": "docs/release/RC_5_0_CHECKLISTE.md",
+      "bytes": 1977,
+      "sha256": "dbdb84db8742844a004aa355e163346bc63945e97f817309c4c1858bf82b5b52"
+    },
+    {
+      "path": "docs/release/RELEASE_NOTES_RC_5_0.md",
+      "bytes": 762,
+      "sha256": "ef66a771147122a2ab4bf5b7d369d5189cee3aa9e40d3c7c2b9ac188f34483d8"
+    },
+    {
+      "path": "docs/release/SUPPORT_MATRIX.md",
+      "bytes": 629,
+      "sha256": "9909cd810cca908cd2972e160dd39373792449acc44b948df4c8e748c6a2cb50"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_01_PROFESSIONELLES_GRUNDGERUEST.md",
+      "bytes": 10640,
+      "sha256": "ab99befe2e9989aeb2077ba984d0a8658f2f69b0665367217ebcb4bdd78b9a5b"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_01_PROFESSIONELLES_GRUNDGERUEST_RC.4.0.2.md",
+      "bytes": 2535,
+      "sha256": "03401d4868c3c95926fec3854d534aa0d5bb5d8f3c673ab8ccdfe86a84ed6a9a"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_02_KORREKTUR_RC.4.1.1.md",
+      "bytes": 1613,
+      "sha256": "77f89a2ff5e2f4c83b9e87cc3bfb1b406f3c4b90187eeaf226421bfd04d3771a"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_02_TABELLEN_MIT_DATAFORM_ANLEGEN.md",
+      "bytes": 3949,
+      "sha256": "4af23937a9e8b24e74d912ee70462a0f6214003cf7533cbfcfcdddc13accb19e"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_03_TABELLENSTRUKTUR_UND_FELDER.md",
+      "bytes": 2308,
+      "sha256": "8e6320f2c804c6de720a7fd32b64b7b4b3fc0126b3ceb318fbb413f2bf5dabb9"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_04_BESTEHENDE_FELDER_BEARBEITEN.md",
+      "bytes": 2496,
+      "sha256": "1c601c014b3f184e38b9f4417b5f9cfbb5f004c17cf90b54ab44af55554a269a"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_05_FELDER_SICHER_LOESCHEN.md",
+      "bytes": 2627,
+      "sha256": "ff379a7eca1029130f03044c9f784a2d76cbb8f7c1f6d54191596b76756357e9"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_06_DATAFORM_DESIGNER.md",
+      "bytes": 3494,
+      "sha256": "534672143030e4ac0156b8f4ad61053ad775548a5d95faab9298d6314434b394"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_07_DATENSAETZE_VERWALTEN.md",
+      "bytes": 3526,
+      "sha256": "864cb6ee56129186f0fefcef43b3f2c5bb61e25788058b3eaf258d3ff7d09e52"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_08_RELATIONEN_UND_AUSWAHLFELDER.md",
+      "bytes": 3984,
+      "sha256": "f4e1513d09c41af5295eeeb34807c654b2880ec20889003c27afc29afb1e54ed"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_09_ECHTE_N_M_BEZIEHUNGEN.md",
+      "bytes": 4926,
+      "sha256": "a2d788389ec4916ae846d34fc82c7c49361e196c54f8d6c66d010818b3f39231"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_10_RELATIONEN_DESIGNER.md",
+      "bytes": 6067,
+      "sha256": "a192f0344f07d13adfe02a318723fcea8100b83d73301cbbcc5c3da5d2f4e1e6"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_11_RELATIONEN_BEARBEITEN_ERKENNEN_PRUEFEN.md",
+      "bytes": 4966,
+      "sha256": "0e8f7822b357bbee0dfcfdd8c23d04ae557ab0b23b7e511e591f8a5f9b2be42f"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_12_1_TABELLEN_CRUD_UMBENENNEN_MIT_DATAFORM_ERHALT.md",
+      "bytes": 4453,
+      "sha256": "81fe7759819b61ca91e598c845007095d0dc97b0ec0efc610181ab6151d1de85"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_12_2_DATAFORM_EIGENSCHAFTEN_CRUD.md",
+      "bytes": 3767,
+      "sha256": "ce4de712e05c15a74608ca6ce08e4e56368719a23497cdc38249f56c426c7aff"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_12_3_DATAFORM_PAKETMANAGER.md",
+      "bytes": 4737,
+      "sha256": "6788261e08cc5fc8ff8a062539c38ee8cb32eaf7c54874ef752a9b7b2f211c02"
+    },
+    {
+      "path": "docs/tutorials/TUTORIAL_12_DIAGRAMM_UND_ABHAENGIGE_AUSWAHLFELDER.md",
+      "bytes": 3832,
+      "sha256": "ba276f931ede354d8302ff9b7686aeb7b3992749bb68a77b6071db7965f6bba2"
+    },
+    {
+      "path": "index.php",
+      "bytes": 7084,
+      "sha256": "c39315ccb73d4dc98a970b3bedc75f98fef55d97c01a802f07c6ff0de7ab1b6e"
+    },
+    {
+      "path": "install/index.php",
+      "bytes": 6544,
+      "sha256": "00c7665fb7d91da64c8bdeced4b6099cdaf4d5a4682842ea7ad14fddb46ac83f"
+    },
+    {
+      "path": "public/assets/css/app.css",
+      "bytes": 6361,
+      "sha256": "db4c07ab3631ad961ef38ea258a7be15d0d14f2873e05c6fd7444d76565c1072"
+    },
+    {
+      "path": "runtime_compatibility/RESULTS.json",
+      "bytes": 2292,
+      "sha256": "910bbc375c3ec82db51c78a1977ef39752a081f362a00d3f37643cf9f088f56b"
+    },
+    {
+      "path": "runtime_compatibility/RESULTS.md",
+      "bytes": 325,
+      "sha256": "eb9dcc20810e0d7030f5f28100a33a258cb330f7983199db868acb17d03141a3"
+    },
+    {
+      "path": "runtime_compatibility/run.bat",
+      "bytes": 74,
+      "sha256": "157bfbeb3ac07f4aad09f098fe8b0ddad72ae01ef988e5afe8e3f59c7aca3b25"
+    },
+    {
+      "path": "runtime_compatibility/run.php",
+      "bytes": 1521,
+      "sha256": "a31f3b6fde8533e2e295cbdff4e9c55ac21026a9aaf3c07b65e980bb274dadb0"
+    },
+    {
+      "path": "runtime_compatibility/run.ps1",
+      "bytes": 106,
+      "sha256": "576fedb7cbeee0d83b9afeb3e2cb4e475299254b7e1a3f2315bcd1e0a400af46"
+    },
+    {
+      "path": "storage/release-approval.example.json",
+      "bytes": 346,
+      "sha256": "8ac1a16a0feb11a353860544eeea2df11982ffd94612066966b537952db0c510"
+    },
+    {
+      "path": "tests/acceptance_wizard/run.php",
+      "bytes": 1274,
+      "sha256": "00f3b70c784d06b8f268450619fbdb213350f0e71d8e22189a538c419284d787"
+    },
+    {
+      "path": "tests/database_acceptance/run.bat",
+      "bytes": 31,
+      "sha256": "2306dc41acca483155505b0abd407ff1f3d4247f2b73cd92ead34a37be41c31a"
+    },
+    {
+      "path": "tests/database_acceptance/run.php",
+      "bytes": 6229,
+      "sha256": "fa91f05f49766ad402d4b922b2e7543368ba4db11869da53dc38f001d8c72df2"
+    },
+    {
+      "path": "tests/database_acceptance/run.ps1",
+      "bytes": 72,
+      "sha256": "17fb20231b8eb3e63c9bc58502fbc611a248ae7af0ffdb49aef9dbd1520ed7db"
+    },
+    {
+      "path": "tests/database_acceptance/run.sh",
+      "bytes": 68,
+      "sha256": "a5e0311e12ef6e08bff32b81245773f1519e92341802b9511ad15dde5fe20210"
+    },
+    {
+      "path": "tests/migration/phase10_baseline.sql",
+      "bytes": 4380,
+      "sha256": "4b66c312f4967d6534642e787eab78808ce2e491ab5d25d1e2e6a59a8f19eabd"
+    },
+    {
+      "path": "tests/migration/run.php",
+      "bytes": 5386,
+      "sha256": "fd68c59688bb66eb831d87a07c85979ed6f0a7632f0bae09766bea0ac2f6cd65"
+    },
+    {
+      "path": "tests/migration/run_migration_test.bat",
+      "bytes": 79,
+      "sha256": "a42cf04715631bfc9e3a4eeb1ba943d59bec03bba260cc446b1c48957d641795"
+    },
+    {
+      "path": "tests/migration/run_migration_test.ps1",
+      "bytes": 415,
+      "sha256": "d9016f452aea2dc02ce0d6cf09d4ca49ba803d91ad8f2937d872572bac4e4b25"
+    },
+    {
+      "path": "tests/migration/run_migration_test.sh",
+      "bytes": 93,
+      "sha256": "3409adea19b4d8018f7b799969b03a3cc2a871c905d775aa2f9acc8585bfd091"
+    },
+    {
+      "path": "tests/package_security/build_fixtures.php",
+      "bytes": 2047,
+      "sha256": "5dbdd54f6cbba3dac770bf417b6e07e2d791e625e02a65e84b5e96d570f5a5fd"
+    },
+    {
+      "path": "tests/package_security/fixtures/fake_image.php",
+      "bytes": 21,
+      "sha256": "3dfc724f93808988fb5cf443ad76183d57bc85a3ebd03e1f30a99f1d721619a6"
+    },
+    {
+      "path": "tests/package_security/fixtures/malicious_multi_statement.php",
+      "bytes": 1169,
+      "sha256": "e4a2e5f0a3bc9fc8bf36ae0f717579c22e4b6f6c0e0f1d932ab173d248bab032"
+    },
+    {
+      "path": "tests/package_security/fixtures/tampered_hash.php",
+      "bytes": 1169,
+      "sha256": "8d65abab757873c058cb3831b45720dbb052a363db1dfb8d88e28fc9f604b2e2"
+    },
+    {
+      "path": "tests/package_security/fixtures/valid_import.php",
+      "bytes": 1153,
+      "sha256": "cb8da79f5583671c46a6a44f221835819551b85c90f5ee17a54f9668a1df2dbb"
+    },
+    {
+      "path": "tests/package_security/fixtures/wrong_create_target.php",
+      "bytes": 1157,
+      "sha256": "ffbe67ca4993d88abc9ac2889b1d85c9efaabb9d17ef7459750e1c20a8b9b19e"
+    },
+    {
+      "path": "tests/package_security/fixtures/wrong_extension.txt",
+      "bytes": 1153,
+      "sha256": "cb8da79f5583671c46a6a44f221835819551b85c90f5ee17a54f9668a1df2dbb"
+    },
+    {
+      "path": "tests/package_security/fixtures/wrong_package_type.php",
+      "bytes": 1133,
+      "sha256": "ad069bf492e012b231d941652296bda0c76a99c67ee606d34b98d3d4ad0c0d9d"
+    },
+    {
+      "path": "tests/package_security/run.bat",
+      "bytes": 35,
+      "sha256": "8055540b2ad1a10f2a181aefa1d8fe762879797d0109cf3884d364d534ea48d4"
+    },
+    {
+      "path": "tests/package_security/run.php",
+      "bytes": 4112,
+      "sha256": "678fa24d9cc56be3d44dcea2399baf4594eedb85ebda3b6eec241b4cea719772"
+    },
+    {
+      "path": "tests/package_security/run.ps1",
+      "bytes": 47,
+      "sha256": "c7f9388d1c64610b5ee762179a29238255ca4aa35af23390fc6b0df4918dc116"
+    },
+    {
+      "path": "tests/packages/manifest_test.php",
+      "bytes": 1397,
+      "sha256": "842cc7757b0688ca564d48e00ba5400cd9f60380fe5eb1a17a336061e9dab566"
+    },
+    {
+      "path": "tests/rc_acceptance/BROWSER_ROUTE_CHECKLIST.md",
+      "bytes": 4895,
+      "sha256": "f195ba03bc234d2295d1c4ecf1022ed0d4dc819c3cb124288b7092f3ec5b87df"
+    },
+    {
+      "path": "tests/rc_acceptance/run.bat",
+      "bytes": 35,
+      "sha256": "8055540b2ad1a10f2a181aefa1d8fe762879797d0109cf3884d364d534ea48d4"
+    },
+    {
+      "path": "tests/rc_acceptance/run.php",
+      "bytes": 4262,
+      "sha256": "e6f4cd6d07ca00df375277c50dddb1afe07969cc03d4c0b1def3de51c05f6c2a"
+    },
+    {
+      "path": "tests/rc_acceptance/run.ps1",
+      "bytes": 47,
+      "sha256": "79f5ed486deedd25fd739a0841f690090e5d54a1ba9e995b41995456b9c87724"
+    },
+    {
+      "path": "tests/release_build/run.php",
+      "bytes": 1597,
+      "sha256": "375d87a683fc503cc1ef7aaf7aebbf4b8e3b7542ea0d1e4aff8d25aa7c5e3ebe"
+    },
+    {
+      "path": "tests/release_gate/run.bat",
+      "bytes": 31,
+      "sha256": "2306dc41acca483155505b0abd407ff1f3d4247f2b73cd92ead34a37be41c31a"
+    },
+    {
+      "path": "tests/release_gate/run.php",
+      "bytes": 1121,
+      "sha256": "b09e2d7295bd2a80c8bbf31a623fcaa5c2d59546359c878b40d1b6637ffbf82c"
+    },
+    {
+      "path": "tests/runtime_compatibility/run.bat",
+      "bytes": 74,
+      "sha256": "157bfbeb3ac07f4aad09f098fe8b0ddad72ae01ef988e5afe8e3f59c7aca3b25"
+    },
+    {
+      "path": "tests/runtime_compatibility/run.php",
+      "bytes": 1517,
+      "sha256": "54b36dfa5fe105b695915a1ef78158387302aa2440b448359190ff7e8d4c8b85"
+    },
+    {
+      "path": "tests/runtime_compatibility/run.ps1",
+      "bytes": 106,
+      "sha256": "576fedb7cbeee0d83b9afeb3e2cb4e475299254b7e1a3f2315bcd1e0a400af46"
+    },
+    {
+      "path": "tests/security/phase18_static_test.php",
+      "bytes": 1286,
+      "sha256": "ed50703e55a05226a9678dd8a371a75016398f8e1977b59ae91fbb78475baa20"
+    },
+    {
+      "path": "tests/system_requirements/run.bat",
+      "bytes": 89,
+      "sha256": "47651ee0a9dc0b6b280f94d67d33ee9a37d39f3f394eda20a57c5ca7ecd00064"
+    },
+    {
+      "path": "tests/system_requirements/run.php",
+      "bytes": 1524,
+      "sha256": "3e2e21726bfd3ce9d5fa6b1008a19ab8bbe60acbbad152e5043f7883450384f2"
+    },
+    {
+      "path": "tools/build_release.php",
+      "bytes": 3458,
+      "sha256": "ca8b3d0bbfeb2f5246ceaee6790519d55a6e7a5ac69eca5484f655f447a79c8b"
+    },
+    {
+      "path": "tools/release_gate.php",
+      "bytes": 1305,
+      "sha256": "f08c157c046a468cff4a776e786ac305c70acee58613e1628632ee282b33c948"
+    },
+    {
+      "path": "tools/route_audit.php",
+      "bytes": 1601,
+      "sha256": "5875d8947bd8b14d251c3e5c8d3e2009aa6fa7eddcab72dba125cfca55a9e8a2"
+    },
+    {
+      "path": "uploads/.gitkeep",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

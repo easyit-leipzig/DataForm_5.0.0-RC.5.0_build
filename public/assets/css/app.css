@@ -1,0 +1,118 @@
+:root { font-family: Arial, sans-serif; color: #20242a; background: #f4f6f8; }
+body { margin: 0; }
+.container { max-width: 960px; margin: 48px auto; padding: 24px; }
+.card { background: #fff; border: 1px solid #d9dee5; border-radius: 8px; padding: 20px; margin: 20px 0; }
+.button { display: inline-block; padding: 10px 16px; border-radius: 6px; background: #1f5c99; color: #fff; text-decoration: none; }
+a { color: #1f5c99; }
+label { display: block; margin-top: 12px; font-weight: 700; }
+input { width: 100%; box-sizing: border-box; padding: 9px; margin-top: 4px; }
+button { margin-top: 18px; padding: 10px 16px; }
+.notice { padding: 12px; border: 1px solid #b9c3cf; background: #fff; margin: 15px 0; }
+.success { border-color: #3f8f55; }
+.error { border-color: #b64b4b; }
+
+/* Phase 1 Adminhilfe */
+.container-wide { max-width: 1240px; }
+.page-header { margin-bottom: 22px; }
+.page-header h1 { margin-bottom: 8px; }
+.page-intro { margin: 0; color: #4c5866; line-height: 1.55; }
+.admin-help-table { overflow: hidden; border: 1px solid #cfd6df; border-radius: 10px; background: #fff; }
+.admin-help-table__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr); background: #e9eef4; border-bottom: 1px solid #cfd6df; font-weight: 700; }
+.admin-help-table__head > div { padding: 14px 20px; }
+.admin-help-table__head > div + div { border-left: 1px solid #cfd6df; }
+.admin-help-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, .9fr); }
+.admin-help-row + .admin-help-row { border-top: 1px solid #d9dee5; }
+.admin-help-row__function,
+.admin-help-row__help { min-width: 0; padding: 22px; }
+.admin-help-row__help { border-left: 1px solid #d9dee5; background: #f7f9fb; }
+.admin-help-row h2,
+.admin-help-row h3 { margin-top: 0; }
+.admin-help-row h2 { margin-bottom: 8px; font-size: 1.25rem; }
+.admin-help-row h3 { margin-bottom: 10px; font-size: 1.05rem; }
+.admin-help-row p { line-height: 1.55; }
+.status-line { display: flex; align-items: center; gap: 8px; }
+.status-badge { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: .9rem; font-weight: 700; }
+.status-badge--success { color: #245c34; background: #dff2e5; border: 1px solid #99cba8; }
+.status-badge--error { color: #7b2d2d; background: #f7e2e2; border: 1px solid #d6a1a1; }
+.help-source { margin-bottom: 0; padding-top: 10px; border-top: 1px solid #d9dee5; color: #55606d; font-size: .83rem; }
+.help-source code { overflow-wrap: anywhere; }
+.help-source__warning { display: block; margin-top: 5px; color: #8a4d00; }
+.footer-nav { margin-top: 24px; }
+
+@media (max-width: 820px) {
+    .container { margin: 20px auto; padding: 16px; }
+    .admin-help-table__head { display: none; }
+    .admin-help-row { display: block; }
+    .admin-help-row__help { border-left: 0; border-top: 1px solid #d9dee5; }
+}
+
+/* Phase 2: Hilfe in der Tabellenverwaltung */
+.page-with-help { display:grid; grid-template-columns:minmax(0,1fr) minmax(300px,380px); gap:24px; align-items:start; }
+.page-with-help__content { min-width:0; }
+.context-help { position:sticky; top:20px; background:#f7f9fb; border:1px solid #cfd6df; border-radius:10px; padding:18px; }
+.context-help > h2 { margin-top:0; }
+.context-help__item + .context-help__item { border-top:1px solid #d9dee5; margin-top:16px; padding-top:16px; }
+.context-help__item h3 { margin:0 0 8px; font-size:1rem; }
+.context-help__item p { line-height:1.5; }
+.table-help-cell { min-width:230px; line-height:1.45; background:#f7f9fb; }
+@media (max-width:980px) { .page-with-help { grid-template-columns:1fr; } .context-help { position:static; } }
+
+.help-cell { min-width:260px; line-height:1.45; }
+.field-admin-help { background:#f7f9fb; border-left:4px solid #667085; padding:10px 12px; margin:8px 0 16px; }
+
+
+/* Korrektur Phase 3.1: Hilfe als mitscrollender Seitenrahmen */
+.container-wide { max-width: 1440px; }
+.page-with-help {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 28px;
+    align-items: start;
+}
+.page-with-help__content { min-width: 0; }
+.context-help {
+    position: sticky;
+    top: 18px;
+    max-height: calc(100vh - 36px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-sizing: border-box;
+    background: #f7f9fb;
+    border: 1px solid #cfd6df;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 6px 18px rgba(31, 43, 55, .08);
+}
+.context-help__title {
+    position: sticky;
+    top: -18px;
+    z-index: 1;
+    margin: -18px -18px 14px;
+    padding: 16px 18px 12px;
+    background: #e9eef4;
+    border-bottom: 1px solid #cfd6df;
+    border-radius: 10px 10px 0 0;
+}
+.context-help__title h2 { margin: 0; }
+.context-help__title p { margin: 6px 0 0; color: #55606d; font-size: .9rem; }
+.admin-function-list { display: grid; gap: 18px; }
+.admin-function-card { margin: 0; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 11px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid #d9dee5; }
+.table-actions { min-width: 120px; }
+.table-actions a { display: block; margin-bottom: 7px; }
+@media (max-width: 1050px) {
+    .page-with-help { grid-template-columns: minmax(0, 1fr) 310px; gap: 18px; }
+}
+@media (max-width: 860px) {
+    .page-with-help { display: block; }
+    .context-help { position: static; max-height: none; overflow: visible; margin-top: 24px; }
+    .context-help__title { position: static; }
+}
+
+/* Phase 16: Dokumentations-Freigabeworkflow */
+.workflow-badge{display:inline-block;padding:.25rem .55rem;border-radius:999px;font-weight:700;font-size:.85rem;background:#e5e7eb;color:#111827}.workflow-badge--draft{background:#f3f4f6}.workflow-badge--review{background:#fef3c7;color:#92400e}.workflow-badge--approved{background:#dbeafe;color:#1e40af}.workflow-badge--published{background:#dcfce7;color:#166534}.workflow-form{display:grid;grid-template-columns:minmax(10rem,14rem) 1fr auto;gap:.75rem;align-items:end}.workflow-form label{display:grid;gap:.3rem}@media(max-width:800px){.workflow-form{grid-template-columns:1fr}}
+
+/* Phase 17: zentrale Releaseanzeige */
+.release-information{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;margin:1.25rem 0;padding:1rem;background:#f7f9fb;border:1px solid #d9e0e7;border-radius:.5rem}.release-information dt{font-weight:700}.release-information dd{margin:0;min-width:0;overflow-wrap:anywhere}

@@ -1,0 +1,27 @@
+{
+  "release": "4.0.0-RC.5.0-pre3",
+  "phase": 19,
+  "generated_at": "2026-07-29",
+  "files": {
+    "clean_schema.sql": {
+      "sha256": "ac1c86c9956d13cf4785fcbd5fdaa124e8a64ac57051d7483b764be57f728141",
+      "bytes": 7626
+    },
+    "demo_data.sql": {
+      "sha256": "4a12a2eb3987def9a39c2fa2f61dafa58f4bd8412dc7932f15d939574f59bbf6",
+      "bytes": 2659
+    },
+    "rc4_baseline.sql": {
+      "sha256": "bccb1b60ca03dee3919afe34d89a50e1fa9789865babb2b937ba0a9031986c6b",
+      "bytes": 6424
+    },
+    "upgrade_rc4_to_rc5.sql": {
+      "sha256": "7486e66e33e14496b6fed9c06a8b593232a1660fd69822e2afd1cc12af3dd7ef",
+      "bytes": 1656
+    },
+    "rollback_rc5_to_rc4.sql": {
+      "sha256": "ab494462e6e0ab191e7afe6d1fa1f622f4e71b239fa521de892b571ed51058a5",
+      "bytes": 433
+    }
+  }
+}

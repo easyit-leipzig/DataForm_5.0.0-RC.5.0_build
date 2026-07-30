@@ -1,0 +1,22 @@
+Release-Gate: nicht freigabefähig
+Bestanden 14, blockiert 0, manuell offen 6
+BESTANDEN [Automatik] Phase 18 Sicherheitsfundament: Testskript vorhanden: tests/security/phase18_static_test.php
+BESTANDEN [Automatik] Phase 20 Paketsicherheit: 0 Fehler
+BESTANDEN [Automatik] Phase 21 RC-Prüfung: 0 Fehler
+BESTANDEN [Automatik] Phase 22 Release-Build: 0 Fehler
+BESTANDEN [Automatik] Phase 24 Laufzeitkompatibilität: 0 Fehler
+BESTANDEN [Dokumentation] CHANGELOG.md: vorhanden
+BESTANDEN [Dokumentation] SECURITY.md: vorhanden
+BESTANDEN [Dokumentation] UPGRADE.md: vorhanden
+BESTANDEN [Dokumentation] SUPPORT_MATRIX.md: vorhanden
+BESTANDEN [Dokumentation] KNOWN_ISSUES.md: vorhanden
+BESTANDEN [Dokumentation] FINAL_RELEASE_APPROVAL.md: vorhanden
+BESTANDEN [Dokumentation] RELEASE_NOTES_RC_5_0.md: vorhanden
+BESTANDEN [Build-Hygiene] .env: nicht im Projektstand
+BESTANDEN [Build-Hygiene] .git: nicht im Projektstand
+OFFEN [MANUELL] database_acceptance: MariaDB: Clean, Demo, Upgrade und Rollback
+OFFEN [MANUELL] browser_routes: Browserprüfung aller registrierten Routen
+OFFEN [MANUELL] role_matrix: Rollenprüfung admin/editor/viewer
+OFFEN [MANUELL] package_roundtrip: Export–Import–Rollback-Rundlauf
+OFFEN [MANUELL] help_frame: Visuelle Prüfung des mitscrollenden Hilfeframes
+OFFEN [MANUELL] https: HTTPS, HSTS und Secure-Cookie

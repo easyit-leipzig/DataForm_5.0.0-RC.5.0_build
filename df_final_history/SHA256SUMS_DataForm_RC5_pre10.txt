@@ -1,0 +1,3 @@
+e5136340a9d49054fe70be6d41c81cf16af07c2860d94d840eba7651a558f5d1  /mnt/data/DataForm_4.0.0-RC.5.0-pre10.zip
+3c1fb2c5672091c06f43f9f8c9664f512e9a6260bc1625b62cead4433d1d7e60  /mnt/data/DataForm_5.0.0-RC.5.0-Phase26.zip
+b2bd02104a1a921d38014fb12ee5a3061c07dad2ae86add192a8091cebb9f406  /mnt/data/DataForm_Phase26_Zielumgebungsabnahme.zip

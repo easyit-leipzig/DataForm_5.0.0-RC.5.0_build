@@ -1,0 +1,10 @@
+<?php
+use EasyDidak\Core\Session;
+$base=defined('BASE_URL')?BASE_URL:'';$success=(string)Session::get('flash_success','');Session::remove('flash_success');
+?><!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><?=htmlspecialchars($title)?></title><link rel="stylesheet" href="<?=htmlspecialchars($base.'/assets/css/app.css?v=18')?>"></head><body><main class="container container-wide">
+<p><a href="<?=htmlspecialchars($base.'/admin')?>">← Administration</a></p><h1>Benutzerverwaltung</h1><p>Administratoren verwalten Konten, Rollen, Aktivstatus und Passwörter.</p>
+<?php if($success!==''):?><div class="card success"><?=htmlspecialchars($success)?></div><?php endif;?>
+<p><a class="button" href="<?=htmlspecialchars($base.'/admin/users/create')?>">Benutzer anlegen</a></p>
+<div class="card"><div class="table-scroll"><table><thead><tr><th>Anmeldename</th><th>Rolle</th><th>Status</th><th>Anmeldeschutz</th><th>Letzte Anmeldung</th><th>Aktionen</th></tr></thead><tbody>
+<?php foreach($users as $u):?><tr><td><?=htmlspecialchars((string)$u['username'])?></td><td><?=htmlspecialchars((string)$u['role'])?></td><td><?=((int)$u['active']===1?'aktiv':'gesperrt')?></td><td><?=!empty($u['locked_until'])?'bis '.htmlspecialchars((string)$u['locked_until']):((int)($u['failed_login_attempts']??0)>0?(int)$u['failed_login_attempts'].' Fehlversuch(e)':'frei')?></td><td><?=htmlspecialchars((string)($u['last_login_at']??'–'))?></td><td><a href="<?=htmlspecialchars($base.'/admin/users/edit?id='.(int)$u['id'])?>">Bearbeiten</a> <form method="post" action="<?=htmlspecialchars($base.'/admin/users/delete')?>" style="display:inline" onsubmit="return confirm('Benutzer wirklich löschen?')"><input type="hidden" name="_csrf" value="<?=htmlspecialchars($csrf)?>"><input type="hidden" name="id" value="<?=(int)$u['id']?>"><button type="submit" class="danger-link">Löschen</button></form></td></tr><?php endforeach;?>
+</tbody></table></div></div></main></body></html>
