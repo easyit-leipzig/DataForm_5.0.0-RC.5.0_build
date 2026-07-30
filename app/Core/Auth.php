@@ -20,7 +20,7 @@ final class Auth
 
         $pdo = Database::connection();
         $stmt = $pdo->prepare(
-            'SELECT id, username, password_hash, role, active, failed_login_attempts, locked_until, totp_enabled
+            'SELECT id, username, password_hash, role, active, failed_login_attempts, locked_until, totp_enabled, security_level, password_expires_at, force_password_change
              FROM users WHERE username = :username LIMIT 1'
         );
         $stmt->execute(['username' => $username]);
@@ -65,6 +65,23 @@ final class Auth
             return true;
         }
         self::completeLogin($user);
+        $state = PasswordPolicy::expiryState($user['password_expires_at'] ?? null, (string)($user['security_level'] ?? 'standard'));
+        if ($state === 'expired') {
+            try {
+                PasswordPolicy::reopenPasswordAction(
+                    $pdo,
+                    (int)$user['id'],
+                    'open',
+                    'system_password_expired',
+                    'Systemseitig erneut geöffnet: Das Passwort ist abgelaufen.',
+                    null
+                );
+            } catch (\Throwable) {
+                // Vor den Maßnahmenmigrationen bleibt die Anmeldung möglich.
+            }
+        }
+        if ((int)($user['force_password_change'] ?? 0) === 1 || $state === 'expired') { Session::set('password_change_required', true); }
+        elseif ($state === 'warning') { Session::set('password_expiry_warning', (string)$user['password_expires_at']); }
         return true;
     }
 
@@ -76,9 +93,40 @@ final class Auth
             'id' => (int)$user['id'],
             'username' => (string)$user['username'],
             'role' => self::normalizeRole((string)$user['role']),
+            'security_level' => SecurityProfile::normalize((string)($user['security_level'] ?? 'standard')),
         ]);
         Session::set('last_activity', time());
+        Session::set('session_started_at', time());
+        Session::set('session_regenerated_at', time());
         SessionRegistry::open((int)$user['id']);
+        try {
+            $stmt = Database::connection()->prepare('SELECT password_expires_at, force_password_change, security_level FROM users WHERE id=:id LIMIT 1');
+            $stmt->execute(['id'=>(int)$user['id']]);
+            $passwordState = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+            $level = (string)($passwordState['security_level'] ?? $user['security_level'] ?? 'standard');
+            $state = PasswordPolicy::expiryState($passwordState['password_expires_at'] ?? null, $level);
+            if ($state === 'expired') {
+                try {
+                    PasswordPolicy::reopenPasswordAction(
+                        Database::connection(),
+                        (int)$user['id'],
+                        'open',
+                        'system_password_expired',
+                        'Systemseitig erneut geöffnet: Das Passwort ist abgelaufen.',
+                        null
+                    );
+                } catch (\Throwable) {
+                    // Vor den Maßnahmenmigrationen bleibt die Anmeldung rückwärtskompatibel.
+                }
+            }
+            if ((int)($passwordState['force_password_change'] ?? 0) === 1 || $state === 'expired') {
+                Session::set('password_change_required', true);
+            } elseif ($state === 'warning') {
+                Session::set('password_expiry_warning', (string)$passwordState['password_expires_at']);
+            }
+        } catch (\Throwable) {
+            // Vor der Migration bleibt die Anmeldung rückwärtskompatibel.
+        }
     }
 
     public static function failureReason(): ?string
@@ -88,8 +136,8 @@ final class Auth
 
     private static function registerFailure(int $userId, int $currentAttempts): void
     {
-        $maximumAttempts = max(1, (int)Config::get('security.max_login_attempts', 5));
-        $lockoutSeconds = max(60, (int)Config::get('security.login_lockout_seconds', 900));
+        $maximumAttempts = max(1, SecurityPolicy::get('max_login_attempts'));
+        $lockoutSeconds = max(60, SecurityPolicy::get('login_lockout_seconds'));
         $attempts = $currentAttempts + 1;
         $lockedUntil = $attempts >= $maximumAttempts
             ? date('Y-m-d H:i:s', time() + $lockoutSeconds)
@@ -116,13 +164,23 @@ final class Auth
             return false;
         }
 
-        $timeout = (int)Config::get('security.session_timeout', 1800);
+        $profile = SecurityProfile::effective((string)($user['security_level'] ?? 'standard'));
+        $timeout = (int)$profile['session_idle_timeout'];
         $lastActivity = (int)Session::get('last_activity', 0);
         if ($timeout > 0 && $lastActivity > 0 && time() - $lastActivity > $timeout) {
             self::logout();
             Session::set('auth_error', 'Die Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.');
             return false;
         }
+        $started=(int)Session::get('session_started_at',0);
+        $absolute=(int)$profile['session_absolute_timeout'];
+        if($started>0 && $absolute>0 && time()-$started>$absolute){
+            self::logout();
+            Session::set('auth_error','Die maximale Sitzungsdauer wurde erreicht. Bitte melden Sie sich erneut an.');
+            return false;
+        }
+        $regen=(int)Session::get('session_regenerated_at',0);
+        if($regen===0 || time()-$regen>=SecurityPolicy::get('session_regenerate_interval')){Session::regenerate();Session::set('session_regenerated_at',time());}
         if (!SessionRegistry::validAndTouch((int)$user['id'])) {
             self::logout();
             Session::set('auth_error', 'Diese Sitzung wurde beendet. Bitte melden Sie sich erneut an.');
@@ -149,13 +207,35 @@ final class Auth
         return $user === null ? null : (string)$user['role'];
     }
 
+    public static function requiresTwoFactorSetup(): bool
+    {
+        $user = Session::get('auth_user');
+        if (!is_array($user) || empty($user['id'])) return false;
+        $role = self::normalizeRole((string)($user['role'] ?? 'viewer'));
+        try {
+            $stmt = Database::connection()->prepare('SELECT totp_enabled, force_2fa, security_level FROM users WHERE id = :id LIMIT 1');
+            $stmt->execute(['id' => (int)$user['id']]);
+            $row = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+            $required = (int)($row['force_2fa'] ?? 0) === 1
+                || in_array((string)($row['security_level'] ?? 'standard'), ['enhanced','critical'], true)
+                || ($role === 'admin' && SecurityPolicy::get('admin_2fa_required') === 1);
+            return $required && (int)($row['totp_enabled'] ?? 0) !== 1;
+        } catch (\Throwable) {
+            return false;
+        }
+    }
+
     public static function logout(): void
     {
         SessionRegistry::closeCurrent();
         Session::remove('auth_user');
         Session::remove('last_activity');
+        Session::remove('session_started_at');
+        Session::remove('session_regenerated_at');
         Session::remove('_csrf');
         Session::remove('auth_2fa_pending');
+        Session::remove('password_change_required');
+        Session::remove('password_expiry_warning');
         Session::regenerate();
     }
 

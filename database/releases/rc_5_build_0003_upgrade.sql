@@ -1,0 +1,6 @@
+SET @has_force_2fa := (SELECT COUNT(*) FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='users' AND COLUMN_NAME='force_2fa');
+SET @sql := IF(@has_force_2fa=0, 'ALTER TABLE users ADD COLUMN force_2fa TINYINT(1) NOT NULL DEFAULT 0 AFTER totp_enabled', 'SELECT 1');
+PREPARE stmt FROM @sql; EXECUTE stmt; DEALLOCATE PREPARE stmt;
+CREATE TABLE IF NOT EXISTS security_policy_history (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY, changed_by BIGINT UNSIGNED NULL, setting_key VARCHAR(100) NOT NULL, old_value VARCHAR(255) NULL, new_value VARCHAR(255) NOT NULL, changed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP, INDEX idx_sph_changed_at(changed_at), CONSTRAINT fk_sph_user FOREIGN KEY(changed_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

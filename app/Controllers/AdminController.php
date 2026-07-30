@@ -27,6 +27,14 @@ final class AdminController
 
         $adminItems = [
             [
+                'title' => 'Sicherheitsrichtlinien',
+                'description' => 'Sitzungsdauer, Sperrregeln, Passwortvorgaben und automatische Bereinigung zentral konfigurieren.',
+                'value' => null,
+                'url' => $baseUrl . '/admin/security-settings',
+                'button' => 'Richtlinien verwalten',
+                'help' => ['title'=>'Sicherheitsrichtlinien','text'=>'Zentrale Laufzeitkonfiguration für Sitzungen, Login-Sperren und Passwortanforderungen.','source'=>'RC.5.build.0002'],
+            ],
+            [
                 'title' => 'Aktive Sitzungen',
                 'description' => 'Eigene und administrative Sitzungsverwaltung mit sofortigem Widerruf.',
                 'value' => null,

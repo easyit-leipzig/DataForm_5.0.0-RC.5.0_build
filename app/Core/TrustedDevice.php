@@ -9,7 +9,6 @@ use Throwable;
 final class TrustedDevice
 {
     private const COOKIE = 'dataform_trusted_2fa';
-    private const DAYS = 30;
 
     public static function validForUser(int $userId): bool
     {
@@ -33,11 +32,14 @@ final class TrustedDevice
         }
     }
 
-    public static function issue(int $userId): void
+    public static function issue(int $userId): bool
     {
+        $profile = SecurityProfile::effective(self::securityLevel($userId));
+        $days = (int)$profile['trusted_device_days'];
+        if ($days <= 0) return false;
         $selector = bin2hex(random_bytes(12));
         $validator = bin2hex(random_bytes(32));
-        $expires = date('Y-m-d H:i:s', time() + self::DAYS * 86400);
+        $expires = date('Y-m-d H:i:s', time() + $days * 86400);
         $stmt = Database::connection()->prepare(
             'INSERT INTO user_trusted_devices(user_id,selector,token_hash,device_label,ip_address,user_agent,expires_at,last_used_at)
              VALUES(:uid,:selector,:hash,:label,:ip,:ua,:expires,NOW())'
@@ -47,7 +49,8 @@ final class TrustedDevice
             'label'=>self::deviceLabel(),'ip'=>substr((string)($_SERVER['REMOTE_ADDR']??''),0,45),
             'ua'=>substr((string)($_SERVER['HTTP_USER_AGENT']??''),0,500),'expires'=>$expires,
         ]);
-        self::setCookie($selector.'.'.$validator, time() + self::DAYS * 86400);
+        self::setCookie($selector.'.'.$validator, time() + $days * 86400);
+        return true;
     }
 
     public static function forgetCurrent(): void
@@ -71,6 +74,18 @@ final class TrustedDevice
     {
         Database::connection()->prepare('UPDATE user_trusted_devices SET revoked_at=NOW() WHERE user_id=:uid AND revoked_at IS NULL')->execute(['uid'=>$userId]);
         self::forgetCurrent();
+    }
+
+    public static function allowedDays(int $userId): int
+    {
+        return (int)SecurityProfile::effective(self::securityLevel($userId))['trusted_device_days'];
+    }
+
+    private static function securityLevel(int $userId): string
+    {
+        $stmt = Database::connection()->prepare('SELECT security_level FROM users WHERE id=:id LIMIT 1');
+        $stmt->execute(['id'=>$userId]);
+        return SecurityProfile::normalize((string)($stmt->fetchColumn() ?: 'standard'));
     }
 
     private static function setCookie(string $value, int $expires): void

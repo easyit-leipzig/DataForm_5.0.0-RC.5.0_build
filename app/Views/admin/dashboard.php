@@ -44,7 +44,7 @@
     <div class="page-with-help">
         <div class="page-with-help__content">
             <header class="page-header">
-                <h1>Basis-Adminoberfläche</h1>
+                <h1>Basis-Adminoberfläche</h1><?php $expiryWarning=(string)\EasyDidak\Core\Session::get('password_expiry_warning',''); if($expiryWarning!==''):?><div class="card"><strong>Passworthinweis:</strong> Ihr Passwort läuft am <?=htmlspecialchars($expiryWarning)?> ab. <a href="<?=htmlspecialchars((defined('BASE_URL')?BASE_URL:'').'/account/password')?>">Jetzt ändern</a>.</div><?php endif;?>
                 <p class="page-intro">Die Funktionen bleiben in voller Breite. Die zugehörige Dokumentationshilfe steht im mitscrollenden Rahmen rechts.</p>
             </header>
 

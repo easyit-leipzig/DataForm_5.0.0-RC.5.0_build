@@ -17,13 +17,15 @@ final class SessionRegistry
             'INSERT INTO user_sessions (user_id, token_hash, ip_address, user_agent, created_at, last_activity_at, expires_at)
              VALUES (:user_id, :token_hash, :ip, :agent, NOW(), NOW(), :expires_at)'
         );
-        $timeout = max(300, (int)Config::get('security.session_timeout', 1800));
+        $level = self::userSecurityLevel($userId);
+        $profile = SecurityProfile::effective($level);
+        $timeout = max(300, (int)$profile['session_idle_timeout']);
         $stmt->execute([
             'user_id' => $userId,
             'token_hash' => hash('sha256', $token),
             'ip' => substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45),
             'agent' => substr((string)($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 500),
-            'expires_at' => date('Y-m-d H:i:s', time() + $timeout),
+            'expires_at' => date('Y-m-d H:i:s', time() + min($timeout, (int)$profile['session_absolute_timeout'])),
         ]);
     }
 
@@ -37,9 +39,17 @@ final class SessionRegistry
         $stmt->execute(['user_id'=>$userId,'token_hash'=>hash('sha256',$token)]);
         $id = $stmt->fetchColumn();
         if (!$id) return false;
-        $timeout = max(300, (int)Config::get('security.session_timeout', 1800));
+        $profile = SecurityProfile::effective(self::userSecurityLevel($userId));
+        $idle = max(300, (int)$profile['session_idle_timeout']);
+        $absolute = max(900, (int)$profile['session_absolute_timeout']);
+        $createdStmt = Database::connection()->prepare('SELECT created_at FROM user_sessions WHERE id=:id');
+        $createdStmt->execute(['id'=>(int)$id]);
+        $created = strtotime((string)$createdStmt->fetchColumn()) ?: time();
+        $expires = min(time()+$idle, $created+$absolute);
+        if ($expires <= time()) return false;
         $update = Database::connection()->prepare('UPDATE user_sessions SET last_activity_at=NOW(), expires_at=:expires_at WHERE id=:id');
-        $update->execute(['expires_at'=>date('Y-m-d H:i:s', time()+$timeout),'id'=>(int)$id]);
+        $update->execute(['expires_at'=>date('Y-m-d H:i:s', $expires),'id'=>(int)$id]);
+        self::cleanup(false);
         return true;
     }
 
@@ -69,6 +79,30 @@ final class SessionRegistry
     public static function activeAll(): array
     {
         return Database::connection()->query('SELECT s.id,s.user_id,u.username,u.role,s.ip_address,s.user_agent,s.created_at,s.last_activity_at,s.expires_at FROM user_sessions s JOIN users u ON u.id=s.user_id WHERE s.revoked_at IS NULL AND s.expires_at>NOW() ORDER BY s.last_activity_at DESC LIMIT 1000')->fetchAll(PDO::FETCH_ASSOC);
+    }
+
+    public static function cleanup(bool $force=false): array
+    {
+        $probability=max(0,min(100,SecurityPolicy::get('session_cleanup_probability')));
+        if(!$force && ($probability===0 || random_int(1,100)>$probability)) return ['deleted'=>0,'executed'=>false];
+        $days=max(1,SecurityPolicy::get('session_retention_days'));
+        $stmt=Database::connection()->prepare('DELETE FROM user_sessions WHERE (expires_at < NOW() OR revoked_at IS NOT NULL) AND COALESCE(revoked_at,expires_at) < DATE_SUB(NOW(), INTERVAL :days DAY)');
+        $stmt->bindValue('days',$days,PDO::PARAM_INT);
+        $stmt->execute();
+        return ['deleted'=>$stmt->rowCount(),'executed'=>true];
+    }
+
+    public static function statistics(): array
+    {
+        $row=Database::connection()->query("SELECT COUNT(*) total, SUM(CASE WHEN revoked_at IS NULL AND expires_at>NOW() THEN 1 ELSE 0 END) active, SUM(CASE WHEN revoked_at IS NOT NULL OR expires_at<=NOW() THEN 1 ELSE 0 END) inactive FROM user_sessions")->fetch(PDO::FETCH_ASSOC);
+        return ['total'=>(int)($row['total']??0),'active'=>(int)($row['active']??0),'inactive'=>(int)($row['inactive']??0)];
+    }
+
+    private static function userSecurityLevel(int $userId): string
+    {
+        $stmt = Database::connection()->prepare('SELECT security_level FROM users WHERE id=:id LIMIT 1');
+        $stmt->execute(['id'=>$userId]);
+        return SecurityProfile::normalize((string)($stmt->fetchColumn() ?: 'standard'));
     }
 
     public static function revoke(int $sessionId, ?int $userId=null): void

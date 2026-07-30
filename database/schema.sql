@@ -21,11 +21,23 @@ CREATE TABLE users (
  locked_until DATETIME NULL,
  last_failed_login_at DATETIME NULL,
  password_changed_at DATETIME NULL,
+ password_expires_at DATETIME NULL,
+ force_password_change TINYINT(1) NOT NULL DEFAULT 0,
  totp_enabled TINYINT(1) NOT NULL DEFAULT 0,
  totp_secret VARCHAR(128) NULL,
  last_login_at DATETIME NULL,
  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+CREATE TABLE password_history (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_id INT UNSIGNED NOT NULL,
+ password_hash VARCHAR(255) NOT NULL,
+ changed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_password_history_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+ INDEX idx_password_history_user_changed (user_id,changed_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE user_backup_codes (
@@ -160,3 +172,30 @@ CREATE TABLE dataform_schema_baselines (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS=1;
+
+
+-- DataForm 5.0.0-RC.5.build.0011
+CREATE TABLE IF NOT EXISTS password_action_status (
+  user_id BIGINT UNSIGNED NOT NULL,
+  status ENUM('open','reminded','processed','forced') NOT NULL DEFAULT 'open',
+  last_reminded_at DATETIME NULL,
+  processed_at DATETIME NULL,
+  updated_by BIGINT UNSIGNED NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (user_id),
+  KEY idx_password_action_status (status, updated_at),
+  CONSTRAINT fk_password_action_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+  CONSTRAINT fk_password_action_admin FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+
+-- DataForm 5.0.0-RC.5.build.0012
+ALTER TABLE password_action_status ADD COLUMN IF NOT EXISTS note VARCHAR(1000) NULL AFTER processed_at;
+CREATE TABLE IF NOT EXISTS password_action_history (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT, user_id BIGINT UNSIGNED NOT NULL,
+ action_status ENUM('open','reminded','processed','forced') NOT NULL, action_type VARCHAR(50) NOT NULL,
+ note VARCHAR(1000) NULL, performed_by BIGINT UNSIGNED NULL, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(id), KEY idx_password_action_history_user(user_id,created_at), KEY idx_password_action_history_status(action_status,created_at),
+ CONSTRAINT fk_password_action_history_user FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
+ CONSTRAINT fk_password_action_history_admin FOREIGN KEY(performed_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

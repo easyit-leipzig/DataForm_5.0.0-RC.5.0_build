@@ -47,6 +47,16 @@ final class Router
             header('Location: ' . $this->baseUrl . '/login');
             exit;
         }
+        if ($protected && Session::get('password_change_required', false)) {
+            Session::set('auth_error', 'Das Passwort ist abgelaufen oder muss geändert werden.');
+            header('Location: ' . $this->baseUrl . '/account/password');
+            exit;
+        }
+        if ($protected && Auth::requiresTwoFactorSetup()) {
+            Session::set('auth_error', 'Für dieses Konto ist die Einrichtung der Zwei-Faktor-Authentifizierung erforderlich.');
+            header('Location: ' . $this->baseUrl . '/account/2fa');
+            exit;
+        }
         if ($protected && !Auth::canAccess($method, $path)) {
             AuditLog::write('authorization', $path, $method, 'denied');
             http_response_code(403);

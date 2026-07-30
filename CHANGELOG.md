@@ -1,3 +1,29 @@
+## 5.0.0-RC.5.build.0019 – 2026-07-30
+
+- Wartungsdiagnose für Passwortmaßnahmen-Synchronisation ergänzt.
+- Verdacht auf hängengebliebene Läufe wird angezeigt.
+- Alte Synchronisationsprotokolle können administrativ bereinigt werden.
+
+## 5.0.0-RC.5.build.0018
+
+- Sperrschutz gegen parallele Passwortmaßnahmen-Synchronisationen.
+- Fehlerprotokollierung für fehlgeschlagene Läufe.
+- Laufzeitmessung und Anzeige im Adminbereich.
+- Status `skipped` für wegen aktiver Sperre nicht gestartete Läufe.
+
+# DataForm 5.0.0-RC.5.build.0009
+
+- Passwortablauf-Bericht mit Filtern nach Rolle, Sicherheitsstufe, Passwortstatus, Kontostatus und Benutzername.
+- CSV-Export des gefilterten Berichts.
+- Keine Datenbankmigration erforderlich.
+
+# Changelog
+
+## 5.0.0-RC.5.build.0003 – 2026-07-30
+- Administrator-2FA-Richtlinie durchgesetzt
+- Sicherheitsdashboard erweitert
+- Richtlinienhistorie ergänzt
+
 # DataForm Änderungsprotokoll
 
 ## 5.0.0-RC.5.build.0001 – 2026-07-30
@@ -14,7 +40,6 @@
 - verschärfte, konfigurierbare Passwortregeln
 - Datenbankmigration für neue Sicherheitsfelder
 
-# Changelog
 
 ## 5.0.0-RC.5.0 – Phase 26
 
@@ -89,3 +114,24 @@ Die endgültige Kennung `4.0.0-RC.5.0` wird erst nach dem dokumentierten Browser
 - Einmal verwendbare Backup-Codes
 - Zweite Login-Stufe und persönliche 2FA-Verwaltung
 
+
+## 5.0.0-RC.5.build.0006 – 2026-07-30
+- Sicherheitsstufenabhängigen Passwortablauf ergänzt.
+- Passwort-Historie und Wiederverwendungsschutz ergänzt.
+- Erzwungenen Passwortwechsel und persönliche Passwortänderung ergänzt.
+
+## 5.0.0-RC.5.build.0014
+- Passwortmaßnahmen werden nach erfolgreichem Passwortwechsel automatisch systemseitig abgeschlossen und historisiert.
+
+## 5.0.0-RC.5.build.0015
+- Passwortmaßnahmen werden bei erneutem Ablauf oder administrativ erzwungenem Passwortwechsel automatisch wieder geöffnet und historisiert.
+
+## 5.0.0-RC.5.build.0016
+
+- Zentrale Synchronisation abgelaufener Passwortmaßnahmen.
+- Admin-Auslösung und CLI-Wartungsskript ergänzt.
+- Systemseitige Wiedereröffnung wird historisiert und dedupliziert.
+
+## 5.0.0-RC.5.build.0017
+- Konfigurierbare automatische Passwortmaßnahmen-Synchronisation.
+- Wartungsstatus und Laufprotokoll ergänzt.

@@ -1,11 +1,8 @@
 {
   "product": "DataForm",
-  "version": "5.0.0-RC.5.build.0001",
-  "build_number": 1,
+  "version": "5.0.0-RC.5.build.0017",
+  "build": 17,
   "channel": "rc-build",
   "baseline": "5.0.0-RC.5.1.7",
-  "created_at": "2026-07-30T03:56:00+02:00",
-  "status": "development",
-  "database_migration_required": false,
-  "purpose": "Separater, inkrementeller Entwicklungszweig fuer die Konsolidierung nach RC.5.1.7"
+  "released_at": "2026-07-30"
 }
