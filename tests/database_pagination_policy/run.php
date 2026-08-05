@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\DatabasePaginationPolicy;
+require dirname(__DIR__,2).'/autoload.php';
+$checks=[]; $add=function($n,$ok)use(&$checks){$checks[]=['name'=>$n,'status'=>$ok?'PASS':'FAIL'];};
+$throws=function(callable $f){try{$f();return false;}catch(InvalidArgumentException){return true;}};
+$add('valid-first-page',DatabasePaginationPolicy::normalize(1,25)===['limit'=>25,'offset'=>0,'page'=>1,'page_size'=>25]);
+$add('valid-later-page',DatabasePaginationPolicy::normalize(3,20)['offset']===40);
+$add('reject-page-zero',$throws(fn()=>DatabasePaginationPolicy::normalize(0,20)));
+$add('reject-negative-page',$throws(fn()=>DatabasePaginationPolicy::normalize(-1,20)));
+$add('reject-size-zero',$throws(fn()=>DatabasePaginationPolicy::normalize(1,0)));
+$add('reject-large-size',$throws(fn()=>DatabasePaginationPolicy::normalize(1,501)));
+$add('reject-invalid-max-size',$throws(fn()=>DatabasePaginationPolicy::normalize(1,20,0)));
+$add('reject-offset-overflow',$throws(fn()=>DatabasePaginationPolicy::normalize(1000,100,500,1000)));
+$add('valid-order',DatabasePaginationPolicy::requireStableOrder('created_at DESC, id ASC')==='created_at DESC, id ASC');
+$add('valid-qualified-order',DatabasePaginationPolicy::requireStableOrder('users.id DESC')==='users.id DESC');
+$add('reject-empty-order',$throws(fn()=>DatabasePaginationPolicy::requireStableOrder('')));
+$add('reject-semicolon',$throws(fn()=>DatabasePaginationPolicy::requireStableOrder('id ASC; DROP TABLE users')));
+$add('reject-expression',$throws(fn()=>DatabasePaginationPolicy::requireStableOrder('RAND()')));
+$add('reject-control-char',$throws(fn()=>DatabasePaginationPolicy::requireStableOrder("id\nDESC")));
+$failed=count(array_filter($checks,fn($c)=>$c['status']==='FAIL'));
+$out=['build'=>'5.0.0-RC.5.build.0122','database_pagination_policy_valid'=>$failed===0,'passed'=>count($checks)-$failed,'failed'=>$failed,'total'=>count($checks),'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL);
+$md="# Database-Pagination-Policy – Build 0122\n\n"; foreach($checks as $c)$md.='- '.($c['status']==='PASS'?'✅':'❌').' '.$c['name']."\n"; file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL; exit($failed?1:0);

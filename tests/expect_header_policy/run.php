@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\ExpectHeaderPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[];$add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('absent-valid',ExpectHeaderPolicy::inspect(['REQUEST_METHOD'=>'POST'])['reason']==='absent');
+$add('continue-valid',ExpectHeaderPolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_EXPECT'=>'100-continue','CONTENT_LENGTH'=>'12'])['valid']);
+$add('case-insensitive-valid',ExpectHeaderPolicy::inspect(['REQUEST_METHOD'=>'PUT','HTTP_EXPECT'=>'100-Continue','CONTENT_LENGTH'=>'1'])['valid']);
+$add('unsupported-rejected',ExpectHeaderPolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_EXPECT'=>'magic','CONTENT_LENGTH'=>'1'])['reason']==='unsupported-expectation');
+$add('duplicate-rejected',ExpectHeaderPolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_EXPECT'=>'100-continue, 100-continue','CONTENT_LENGTH'=>'1'])['reason']==='duplicate-expectation');
+$add('control-rejected',ExpectHeaderPolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_EXPECT'=>"100-continue\r\nX-Evil: 1",'CONTENT_LENGTH'=>'1'])['reason']==='control-character');
+$add('get-rejected',ExpectHeaderPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_EXPECT'=>'100-continue','CONTENT_LENGTH'=>'1'])['reason']==='unexpected-for-method');
+$add('length-required',ExpectHeaderPolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_EXPECT'=>'100-continue'])['reason']==='content-length-required');
+$add('positive-body-required',ExpectHeaderPolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_EXPECT'=>'100-continue','CONTENT_LENGTH'=>'0'])['reason']==='body-required');
+$add('oversize-rejected',ExpectHeaderPolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_EXPECT'=>'100-continue','CONTENT_LENGTH'=>'10485761'])['reason']==='body-too-large');
+$index=(string)file_get_contents($root.'/index.php');
+$add('after-framing',strpos($index,'RequestFramingPolicy::enforce();')<strpos($index,'ExpectHeaderPolicy::enforce();'));
+$add('before-session',strpos($index,'ExpectHeaderPolicy::enforce();')<strpos($index,'Session::start();'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['schema'=>'dataform-expect-header-policy/v1','build'=>'5.0.0-RC.5.build.0122','expect_header_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Expect-Header-Richtlinie Build 0102\n\n- Status: **".($result['expect_header_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($result['expect_header_policy_valid']?0:1);

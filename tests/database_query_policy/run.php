@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\DatabaseQueryPolicy;
+require dirname(__DIR__,2).'/autoload.php';
+$checks=[];$add=static function($n,$ok,$d='')use(&$checks){$checks[]=['name'=>$n,'status'=>$ok?'PASS':'FAIL','detail'=>$d];};
+$throws=static function(string $sql):bool{try{DatabaseQueryPolicy::validate($sql);return false;}catch(InvalidArgumentException){return true;}};
+$add('select-valid',DatabaseQueryPolicy::validate('SELECT * FROM users WHERE id = ?')!== '');
+$add('readonly-select',DatabaseQueryPolicy::isReadOnly('SELECT 1'));
+$add('readonly-show',DatabaseQueryPolicy::isReadOnly('SHOW TABLES'));
+$add('write-detected',!DatabaseQueryPolicy::isReadOnly('UPDATE users SET active=1'));
+$add('reject-empty',$throws('   '));
+$add('reject-nul',$throws("SELECT\0 1"));
+$add('reject-multiple',$throws('SELECT 1; DELETE FROM users'));
+$add('allow-trailing-semicolon',DatabaseQueryPolicy::validate('SELECT 1;')==='SELECT 1;');
+$add('semicolon-in-string',DatabaseQueryPolicy::validate("SELECT ';' AS x")!== '');
+$add('reject-load-data',$throws("LOAD DATA INFILE 'x' INTO TABLE t"));
+$add('reject-outfile',$throws("SELECT * FROM t INTO OUTFILE '/tmp/x'"));
+$add('reject-sleep',$throws('SELECT SLEEP(10)'));
+$failed=count(array_filter($checks,fn($c)=>$c['status']==='FAIL'));
+$out=['build'=>'5.0.0-RC.5.build.0122','database_query_policy_valid'=>$failed===0,'passed'=>count($checks)-$failed,'failed'=>$failed,'total'=>count($checks),'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL);
+$md="# Database-Query-Policy – Build 0115\n\n";foreach($checks as $c)$md.='- '.($c['status']==='PASS'?'✅':'❌').' '.$c['name']."\n";file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL;exit($failed?1:0);

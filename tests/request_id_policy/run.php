@@ -1,0 +1,22 @@
+<?php
+declare(strict_types=1);
+$root=dirname(__DIR__,2); require $root.'/autoload.php';
+use EasyDidak\Core\Config; use EasyDidak\Core\RequestIdPolicy; use EasyDidak\Core\ErrorDisclosurePolicy;
+Config::load($root); $checks=[]; $add=static function($id,$ok,$detail='')use(&$checks){$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$_SERVER['HTTP_X_REQUEST_ID']='client-controlled-id';
+$id=RequestIdPolicy::initialize();
+$add('server-generated', $id!=='client-controlled-id');
+$add('hex-format', preg_match('/^[a-f0-9]{32}$/',$id)===1,$id);
+$add('stable-current', RequestIdPolicy::current()===$id);
+$add('server-variable', ($_SERVER['EASYDIDAK_REQUEST_ID']??'')===$id);
+$add('validated-client-id', RequestIdPolicy::clientProvided()==='client-controlled-id');
+$add('error-policy-delegates', ErrorDisclosurePolicy::requestId()===$id);
+$add('safe-header-name', RequestIdPolicy::headerName()==='X-Request-ID');
+$index=(string)file_get_contents($root.'/index.php');
+$add('initialized-before-host', strpos($index,'RequestIdPolicy::initialize();')<strpos($index,'HostHeaderPolicy::enforce();'));
+$add('class-present', is_file($root.'/app/Core/RequestIdPolicy.php'));
+$total=count($checks);$passed=count(array_filter($checks,fn($c)=>$c['ok']));
+$result=['schema'=>'dataform-request-id-policy/v1','build'=>'5.0.0-RC.5.build.0122','request_id_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Request-ID-Richtlinie Build 0084\n\n- Status: **".($result['request_id_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **$passed/$total**\n");
+exit($result['request_id_policy_valid']?0:1);

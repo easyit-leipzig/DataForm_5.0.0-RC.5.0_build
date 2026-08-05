@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\ContentDigestPolicy;
+require dirname(__DIR__,2).'/autoload.php'; Config::load(dirname(__DIR__,2));
+$checks=[]; $add=function(string $n,bool $ok)use(&$checks){$checks[]=['name'=>$n,'status'=>$ok?'PASS':'FAIL'];};
+$sha256=base64_encode(hash('sha256','abc',true)); $sha512=base64_encode(hash('sha512','abc',true));
+$add('absent-valid',ContentDigestPolicy::inspect([])['reason']==='absent');
+$add('modern-sha256-valid',ContentDigestPolicy::inspect(['HTTP_CONTENT_DIGEST'=>'sha-256=:'.$sha256.':'],'abc')['reason']==='ok');
+$add('legacy-sha256-valid',ContentDigestPolicy::inspect(['HTTP_DIGEST'=>'sha-256='.$sha256],'abc')['reason']==='ok');
+$add('sha512-valid',ContentDigestPolicy::inspect(['HTTP_CONTENT_DIGEST'=>'sha-512=:'.$sha512.':'],'abc')['reason']==='ok');
+$add('mismatch-rejected',ContentDigestPolicy::inspect(['HTTP_CONTENT_DIGEST'=>'sha-256=:'.$sha256.':'],'xyz')['reason']==='digest-mismatch');
+$add('conflict-rejected',ContentDigestPolicy::inspect(['HTTP_CONTENT_DIGEST'=>'sha-256=:'.$sha256.':','HTTP_DIGEST'=>'sha-256='.$sha256])['reason']==='conflicting-headers');
+$add('unsupported-rejected',ContentDigestPolicy::inspect(['HTTP_CONTENT_DIGEST'=>'md5=:'.base64_encode(md5('abc',true)).':'])['reason']==='unsupported-algorithm');
+$add('invalid-base64-rejected',ContentDigestPolicy::inspect(['HTTP_CONTENT_DIGEST'=>'sha-256=:***:'])['reason']==='invalid-syntax');
+$add('wrong-length-rejected',ContentDigestPolicy::inspect(['HTTP_CONTENT_DIGEST'=>'sha-256=:'.base64_encode('short').':'])['reason']==='invalid-digest-length');
+$add('multiple-rejected',ContentDigestPolicy::inspect(['HTTP_CONTENT_DIGEST'=>'sha-256=:'.$sha256.':, sha-512=:'.$sha512.':'])['reason']==='multiple-digests');
+$root=dirname(__DIR__,2); $index=file_get_contents($root.'/index.php');
+$add('before-content-encoding',strpos($index,'ContentDigestPolicy::enforce();')<strpos($index,'ContentEncodingPolicy::enforce();'));
+$add('config-present',str_contains((string)file_get_contents($root.'/config/security.php'),'content_digest_allowed_algorithms'));
+$failed=count(array_filter($checks,fn($c)=>$c['status']==='FAIL')); $result=['build'=>'5.0.0-RC.5.build.0122','generated_at'=>gmdate('c'),'content_digest_policy_valid'=>$failed===0,'passed'=>count($checks)-$failed,'failed'=>$failed,'total'=>count($checks),'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+$md="# Content-Digest-Richtlinie – Build 0111\n\n"; foreach($checks as $c){$md.='- '.($c['status']==='PASS'?'✅':'❌').' '.$c['name']."\n";} file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n"; exit($failed===0?0:1);

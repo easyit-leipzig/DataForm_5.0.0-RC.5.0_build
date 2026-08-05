@@ -16,14 +16,72 @@ CREATE TABLE users (
  username VARCHAR(100) NOT NULL UNIQUE,
  password_hash VARCHAR(255) NOT NULL,
  role ENUM('admin','editor','viewer') NOT NULL DEFAULT 'viewer',
+ security_level VARCHAR(20) NOT NULL DEFAULT 'standard',
  active TINYINT(1) NOT NULL DEFAULT 1,
+ force_2fa TINYINT(1) NOT NULL DEFAULT 0,
  failed_login_attempts SMALLINT UNSIGNED NOT NULL DEFAULT 0,
  locked_until DATETIME NULL,
  last_failed_login_at DATETIME NULL,
  password_changed_at DATETIME NULL,
+ password_expires_at DATETIME NULL,
+ force_password_change TINYINT(1) NOT NULL DEFAULT 0,
+ totp_enabled TINYINT(1) NOT NULL DEFAULT 0,
+ totp_secret VARCHAR(128) NULL,
  last_login_at DATETIME NULL,
  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE password_history (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_id INT UNSIGNED NOT NULL,
+ password_hash VARCHAR(255) NOT NULL,
+ changed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_password_history_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+ INDEX idx_password_history_user_changed (user_id,changed_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE user_backup_codes (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_id INT UNSIGNED NOT NULL,
+ code_hash VARCHAR(255) NOT NULL,
+ used_at DATETIME NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ CONSTRAINT fk_user_backup_codes_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+ INDEX idx_user_backup_codes_user_unused (user_id,used_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE user_trusted_devices (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_id INT UNSIGNED NOT NULL,
+ selector CHAR(24) NOT NULL,
+ token_hash CHAR(64) NOT NULL,
+ device_label VARCHAR(120) NOT NULL,
+ ip_address VARCHAR(45) NULL,
+ user_agent VARCHAR(500) NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ last_used_at DATETIME NULL,
+ expires_at DATETIME NOT NULL,
+ revoked_at DATETIME NULL,
+ CONSTRAINT fk_user_trusted_devices_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+ UNIQUE KEY uq_user_trusted_devices_selector (selector),
+ INDEX idx_user_trusted_devices_active (user_id,revoked_at,expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE user_sessions (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ user_id INT UNSIGNED NOT NULL,
+ token_hash CHAR(64) NOT NULL,
+ ip_address VARCHAR(45) NULL,
+ user_agent VARCHAR(500) NULL,
+ created_at DATETIME NOT NULL,
+ last_activity_at DATETIME NOT NULL,
+ expires_at DATETIME NOT NULL,
+ revoked_at DATETIME NULL,
+ UNIQUE KEY uq_user_sessions_token(token_hash),
+ KEY idx_user_sessions_active(user_id,revoked_at,expires_at),
+ CONSTRAINT fk_user_sessions_user FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE dataform_forms (
@@ -145,6 +203,35 @@ CREATE TABLE dataform_schema_baselines (
  source_path VARCHAR(255) NOT NULL,
  installed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
  PRIMARY KEY (id), UNIQUE KEY uq_schema_baseline_key (baseline_key)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE password_action_status (
+ user_id INT UNSIGNED NOT NULL,
+ status ENUM('open','reminded','processed','forced') NOT NULL DEFAULT 'open',
+ last_reminded_at DATETIME NULL,
+ processed_at DATETIME NULL,
+ note VARCHAR(1000) NULL,
+ updated_by INT UNSIGNED NULL,
+ updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ PRIMARY KEY (user_id),
+ KEY idx_password_action_status (status,updated_at),
+ CONSTRAINT fk_password_action_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+ CONSTRAINT fk_password_action_admin FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE password_action_history (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+ user_id INT UNSIGNED NOT NULL,
+ action_status ENUM('open','reminded','processed','forced') NOT NULL,
+ action_type VARCHAR(50) NOT NULL,
+ note VARCHAR(1000) NULL,
+ performed_by INT UNSIGNED NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ PRIMARY KEY(id),
+ KEY idx_password_action_history_user(user_id,created_at),
+ KEY idx_password_action_history_status(action_status,created_at),
+ CONSTRAINT fk_password_action_history_user FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE,
+ CONSTRAINT fk_password_action_history_admin FOREIGN KEY(performed_by) REFERENCES users(id) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 SET FOREIGN_KEY_CHECKS=1;

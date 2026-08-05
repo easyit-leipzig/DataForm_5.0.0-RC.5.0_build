@@ -1,0 +1,92 @@
+{
+    "build": "5.0.0-RC.5.build.0106",
+    "created_at": "2026-08-03T10:48:06+00:00",
+    "archive": "tests/evidence_archive/archive/20260803_104806",
+    "files": [
+        {
+            "source": "tests/system_requirements/RESULTS.json",
+            "status": "MISSING"
+        },
+        {
+            "source": "tests/production_readiness/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260803_104806/tests__production_readiness__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "bc611da57af00ffd4883c518ada90c0c73ffe927b0586ceceb12595c4590439c",
+            "bytes": 2908
+        },
+        {
+            "source": "tests/browser_smoke/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260803_104806/tests__browser_smoke__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "609120529a84afd8cea9e1f0e9d9dd980c3621ef412dd8cfb34d3d1841d05cdb",
+            "bytes": 454
+        },
+        {
+            "source": "tests/sync_evidence_chain/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260803_104806/tests__sync_evidence_chain__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "d0f0263197d045e54b31e10c4ebce0185102497a6bd5f5cfb521e48e2b77803c",
+            "bytes": 10154
+        },
+        {
+            "source": "tests/package_integrity/PACKAGE_REPORT.json",
+            "archived_as": "tests/evidence_archive/archive/20260803_104806/tests__package_integrity__PACKAGE_REPORT.json",
+            "status": "ARCHIVED",
+            "sha256": "772bdf6c2351bcde3de0ef7d596e93a73eeaede437f2fc0816410bac40d8d754",
+            "bytes": 1903
+        },
+        {
+            "source": "tests/database_preflight/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260803_104806/tests__database_preflight__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "ba6bbd595776cd45128a4c5fc61fafec9168f2ed87166bf41a390b1f688a188c",
+            "bytes": 671
+        },
+        {
+            "source": "tests/database_acceptance/RESULTS.json",
+            "status": "MISSING"
+        },
+        {
+            "source": "tests/database_acceptance/FULL_RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260803_104806/tests__database_acceptance__FULL_RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "88c85bba3c2413d9dc43f8fe18ac17b3d83e996d55dc7b12e6046ee51bc93de6",
+            "bytes": 1221
+        },
+        {
+            "source": "tests/database_acceptance_status/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260803_104806/tests__database_acceptance_status__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "e967578b1e82c2a90abeb615b242b6ab8b88f6ab007fa1691202ccf38e75095d",
+            "bytes": 2651
+        },
+        {
+            "source": "tests/evidence_seal/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260803_104806/tests__evidence_seal__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "7eeb7180091e5921f2d8efb7a5c3cde195dd4424aa0c301e85e2bf5954fecb9f",
+            "bytes": 1572
+        },
+        {
+            "source": "tests/evidence_seal/EVIDENCE_SEAL.sha256",
+            "archived_as": "tests/evidence_archive/archive/20260803_104806/tests__evidence_seal__EVIDENCE_SEAL.sha256",
+            "status": "ARCHIVED",
+            "sha256": "16170824c56eaca160fdc5a4482dadee4c12e4945580bf2cd19137ce8d63b051",
+            "bytes": 104
+        },
+        {
+            "source": "tests/target_environment/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260803_104806/tests__target_environment__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "7f76944df8520f380f3320de74a7b33744202dba0f37294aa7184ba1b94be02e",
+            "bytes": 3779
+        },
+        {
+            "source": "tests/work_completion_gate/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260803_104806/tests__work_completion_gate__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "868036dcbb113df050f1ef163d4833cbaf1335d08847021f44f261bd527a73e9",
+            "bytes": 19311
+        }
+    ]
+}

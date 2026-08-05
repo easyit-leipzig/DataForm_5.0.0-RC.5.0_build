@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\ContentEncodingPolicy;
+use EasyDidak\Core\Config;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$c=[];$add=static function(string $id,bool $ok,string $detail='')use(&$c):void{$c[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('empty-means-identity',ContentEncodingPolicy::inspect('')['valid']);
+$add('identity-allowed',ContentEncodingPolicy::inspect('identity')['valid']);
+$add('gzip-rejected',ContentEncodingPolicy::inspect('gzip')['reason']==='content-encoding-not-allowed');
+$add('br-rejected',ContentEncodingPolicy::inspect('br')['reason']==='content-encoding-not-allowed');
+$add('stacked-rejected',ContentEncodingPolicy::inspect('gzip, br')['reason']==='content-encoding-stacked');
+$add('duplicate-rejected',ContentEncodingPolicy::inspect('identity, identity')['reason']==='content-encoding-duplicate');
+$add('control-rejected',!ContentEncodingPolicy::inspect("identity\n")['valid']);
+$add('malformed-rejected',!ContentEncodingPolicy::inspect('gzip; q=1')['valid']);
+$add('bounded-header',!ContentEncodingPolicy::inspect(str_repeat('a',257))['valid']);
+$index=(string)file_get_contents($root.'/index.php');
+$add('before-content-type',strpos($index,'ContentEncodingPolicy::enforce();')<strpos($index,'ContentTypePolicy::enforce();'));
+$add('before-session',strpos($index,'ContentEncodingPolicy::enforce();')<strpos($index,'Session::start();'));
+$add('safe-default',ContentEncodingPolicy::allowedEncodings()===['identity']);
+$passed=count(array_filter($c,fn($x)=>$x['ok']));$total=count($c);
+$r=['schema'=>'dataform-content-encoding-policy/v1','build'=>'5.0.0-RC.5.build.0122','content_encoding_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$c,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($r,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Content-Encoding-Richtlinie Build 0097\n\n- Status: **".($r['content_encoding_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($r['content_encoding_policy_valid']?0:1);

@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\RequestQueryPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[]; $add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('empty-valid',RequestQueryPolicy::isValid(''));
+$add('simple-valid',RequestQueryPolicy::isValid('page=1&filter=open'));
+$add('array-valid',RequestQueryPolicy::isValid('ids[]=1&ids[]=2'));
+$add('duplicate-scalar-rejected',!RequestQueryPolicy::isValid('id=1&id=2'));
+$add('invalid-percent-rejected',!RequestQueryPolicy::isValid('x=%ZZ'));
+$add('control-rejected',!RequestQueryPolicy::isValid("x=a\nb"));
+$add('unbalanced-brackets-rejected',!RequestQueryPolicy::isValid('a[b=1'));
+$add('nesting-rejected',!RequestQueryPolicy::isValid('a[b][c][d][e][f]=1'));
+$add('parameter-limit-rejected',!RequestQueryPolicy::isValid(implode('&',array_fill(0,RequestQueryPolicy::maxParameters()+1,'a[]=1'))));
+$add('length-bounded',RequestQueryPolicy::maxLength()>=256 && RequestQueryPolicy::maxLength()<=8192);
+$index=(string)file_get_contents($root.'/index.php');
+$add('after-path',strpos($index,'RequestPathPolicy::enforce();')<strpos($index,'RequestQueryPolicy::enforce();'));
+$add('before-host',strpos($index,'RequestQueryPolicy::enforce();')<strpos($index,'HostHeaderPolicy::enforce();'));
+$add('before-session',strpos($index,'RequestQueryPolicy::enforce();')<strpos($index,'Session::start();'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['build'=>'5.0.0-RC.5.build.0122','generated_at'=>gmdate('c'),'request_query_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Request-Query-Richtlinie Build 0093\n\n- Status: **".($result['request_query_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($result['request_query_policy_valid']?0:1);

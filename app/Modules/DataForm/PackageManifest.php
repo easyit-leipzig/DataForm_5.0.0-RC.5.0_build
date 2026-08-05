@@ -9,7 +9,7 @@ use RuntimeException;
 final class PackageManifest
 {
     public const FORMAT_VERSION = '2.0';
-    public const GENERATOR_VERSION = '4.0.0-RC.5.0-pre6';
+    public const GENERATOR_VERSION = '5.0.0-RC.5.build.0122';
 
     /** @return array<string,mixed> */
     public static function finalize(array $payload, string $packageType): array

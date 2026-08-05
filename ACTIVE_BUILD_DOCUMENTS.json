@@ -1,0 +1,15 @@
+{
+  "schema": "dataform.active-build-documents/v1",
+  "build": "5.0.0-RC.5.build.0122",
+  "status": "WORK-BUILD",
+  "documents": {
+    "build_status": "BUILD_STATUS.md",
+    "release_notes": "RC_5_BUILD_0122_RELEASE_NOTES.md",
+    "test_summary": "TEST_SUMMARY_BUILD_0122.md",
+    "installation": "INSTALLATION.md",
+    "upgrade": "UPGRADE.md",
+    "rollback": "ROLLBACK.md",
+    "production_configuration": "PRODUCTION_CONFIGURATION.md",
+    "work_completion": "WORK_COMPLETION_STATUS.md"
+  }
+}

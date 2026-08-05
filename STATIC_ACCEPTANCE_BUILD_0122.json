@@ -1,0 +1,483 @@
+{
+  "build": "5.0.0-RC.5.build.0122",
+  "executed_tests": 79,
+  "passed": 69,
+  "failed": 7,
+  "blocked": 3,
+  "results": [
+    {
+      "test": "accept_charset_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\n    \"build\": \"5.0.0-RC.5.build.0122\",\n    \"generated_at\": \"2026-08-03T18:10:44+00:00\",\n    \"accept_charset_policy_valid\": true,\n    \"passed\": 13,\n    \"failed\": 0,\n    \"total\": 13,\n    \"checks\": [\n        {\n            \"name\": \"absent-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"utf8-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"quality-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"wildcard-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"duplicate-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"control-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"invalid-q-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"invalid-token-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"supported-accepted\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"wildcard-accepted\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"unsupported-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"before-language-policy\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"config-present\",\n            \"status\": \"PASS\"\n        }\n    ]\n}\n"
+    },
+    {
+      "test": "accept_encoding_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\n    \"build\": \"5.0.0-RC.5.build.0122\",\n    \"generated_at\": \"2026-08-03T18:10:44+00:00\",\n    \"accept_encoding_policy_valid\": true,\n    \"passed\": 12,\n    \"failed\": 0,\n    \"total\": 12,\n    \"checks\": [\n        {\n            \"name\": \"absent-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"gzip-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"quality-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"wildcard-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"duplicate-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"control-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"invalid-q-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"unknown-parameter-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"unsupported-all-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"identity-fallback-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"before-accept-policy\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"config-present\",\n            \"status\": \"PASS\"\n        }\n    ]\n}\n"
+    },
+    {
+      "test": "accept_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "accept_language_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\n    \"build\": \"5.0.0-RC.5.build.0122\",\n    \"generated_at\": \"2026-08-03T18:10:44+00:00\",\n    \"accept_language_policy_valid\": true,\n    \"passed\": 12,\n    \"failed\": 0,\n    \"total\": 12,\n    \"checks\": [\n        {\n            \"name\": \"absent-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"simple-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"quality-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"wildcard-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"duplicate-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"control-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"invalid-q-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"invalid-range-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"preferred-exact\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"preferred-regional\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"before-accept-policy\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"config-present\",\n            \"status\": \"PASS\"\n        }\n    ]\n}\n"
+    },
+    {
+      "test": "acceptance_wizard",
+      "exit_code": 1,
+      "status": "FAIL",
+      "output": "BESTANDEN: Controller vorhanden\nBESTANDEN: Service vorhanden\nBESTANDEN: View vorhanden\nBESTANDEN: GET-Route registriert\nBESTANDEN: POST-Route registriert\nBESTANDEN: CSRF-Prüfung vorhanden\nBESTANDEN: Audit-Log vorhanden\nFEHLER: Final-Master-Phase gesetzt\n"
+    },
+    {
+      "test": "active_documentation_index",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":8,\"failed\":0}\n"
+    },
+    {
+      "test": "active_documentation_integrity",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":9,\"failed\":0}\n"
+    },
+    {
+      "test": "authorization_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "browser_isolation_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "build_metadata",
+      "exit_code": 1,
+      "status": "FAIL",
+      "output": "{\"status\":\"failed\",\"passed\":5,\"total\":8}\n"
+    },
+    {
+      "test": "build_provenance",
+      "exit_code": 1,
+      "status": "FAIL",
+      "output": "{\"status\":\"failed\",\"passed\":7,\"failed\":1}\n"
+    },
+    {
+      "test": "client_address_resolver",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "conditional_request_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\n    \"build\": \"5.0.0-RC.5.build.0122\",\n    \"generated_at\": \"2026-08-03T18:10:45+00:00\",\n    \"conditional_request_policy_valid\": true,\n    \"passed\": 12,\n    \"failed\": 0,\n    \"total\": 12,\n    \"checks\": [\n        {\n            \"name\": \"absent-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"if-match-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"weak-etag-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"etag-list-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"invalid-etag-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"date-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"invalid-date-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"modified-since-write-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"if-range-needs-range\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"if-range-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"conflict-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"after-range-before-override\",\n            \"status\": \"PASS\"\n        }\n    ]\n}\n"
+    },
+    {
+      "test": "configuration_consistency",
+      "exit_code": 1,
+      "status": "FAIL",
+      "output": "{\"status\":\"failed\",\"passed\":9,\"total\":11}\n"
+    },
+    {
+      "test": "connection_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "content_digest_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\n    \"build\": \"5.0.0-RC.5.build.0122\",\n    \"generated_at\": \"2026-08-03T18:10:45+00:00\",\n    \"content_digest_policy_valid\": true,\n    \"passed\": 12,\n    \"failed\": 0,\n    \"total\": 12,\n    \"checks\": [\n        {\n            \"name\": \"absent-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"modern-sha256-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"legacy-sha256-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"sha512-valid\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"mismatch-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"conflict-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"unsupported-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"invalid-base64-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"wrong-length-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"multiple-rejected\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"before-content-encoding\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"config-present\",\n            \"status\": \"PASS\"\n        }\n    ]\n}\n"
+    },
+    {
+      "test": "content_encoding_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "content_type_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "cookie_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "cors_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "database_connection_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "        \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"exception-mode\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"timeout-bounded\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"strict-modes\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"utc-timezone\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-host-control\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-port\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-database-name\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-charset\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-timezone\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-timeout\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"database-integrated\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"config-integrated\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        }\n    ],\n    \"generated_at\": \"2026-08-03T18:10:45+00:00\"\n}\n"
+    },
+    {
+      "test": "database_identifier_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\n    \"build\": \"5.0.0-RC.5.build.0122\",\n    \"database_identifier_policy_valid\": true,\n    \"passed\": 14,\n    \"failed\": 0,\n    \"total\": 14,\n    \"checks\": [\n        {\n            \"name\": \"valid-simple\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"valid-dollar\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"quote-simple\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"qualify-table\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"allowlist-pass\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-empty\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-leading-digit\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-dot\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-backtick\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-semicolon\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-control\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-overlength\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-too-many-parts\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-not-allowed\",\n            \"status\": \"PASS\"\n        }\n    ],\n    \"generated_at\": \"2026-08-03T18:10:45+00:00\"\n}\n"
+    },
+    {
+      "test": "database_migration_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\n    \"build\": \"5.0.0-RC.5.build.0122\",\n    \"database_migration_policy_valid\": true,\n    \"passed\": 14,\n    \"failed\": 0,\n    \"total\": 14,\n    \"checks\": [\n        {\n            \"name\": \"valid-id\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"valid-filename\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"checksum-format\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"checksum-newline-normalization\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"valid-plan\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-bad-id\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-bad-filename\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-empty-content\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-nul-content\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-empty-plan\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-duplicate-id\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-unsorted-plan\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-bad-checksum\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-too-many\",\n            \"status\": \"PASS\"\n        }\n    ],\n    \"generated_at\": \"2026-08-03T18:10:45+00:00\"\n}\n"
+    },
+    {
+      "test": "database_pagination_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\n    \"build\": \"5.0.0-RC.5.build.0122\",\n    \"database_pagination_policy_valid\": true,\n    \"passed\": 14,\n    \"failed\": 0,\n    \"total\": 14,\n    \"checks\": [\n        {\n            \"name\": \"valid-first-page\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"valid-later-page\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-page-zero\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-negative-page\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-size-zero\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-large-size\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-invalid-max-size\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-offset-overflow\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"valid-order\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"valid-qualified-order\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-empty-order\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-semicolon\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-expression\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-control-char\",\n            \"status\": \"PASS\"\n        }\n    ],\n    \"generated_at\": \"2026-08-03T18:10:45+00:00\"\n}\n"
+    },
+    {
+      "test": "database_parameter_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "        \"detail\": \"\"\n        },\n        {\n            \"name\": \"named-normalized\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"bool-float-valid\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-too-many\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-negative-index\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-gapped-positional\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-mixed\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-invalid-name\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-long-name\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-array-value\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-object-value\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-nul-string\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-large-string\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        }\n    ],\n    \"generated_at\": \"2026-08-03T18:10:45+00:00\"\n}\n"
+    },
+    {
+      "test": "database_query_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "    \"passed\": 12,\n    \"failed\": 0,\n    \"total\": 12,\n    \"checks\": [\n        {\n            \"name\": \"select-valid\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"readonly-select\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"readonly-show\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"write-detected\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-empty\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-nul\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-multiple\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"allow-trailing-semicolon\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"semicolon-in-string\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-load-data\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-outfile\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-sleep\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        }\n    ],\n    \"generated_at\": \"2026-08-03T18:10:45+00:00\"\n}\n"
+    },
+    {
+      "test": "database_result_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "   \"name\": \"numeric-columns\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-too-many-rows\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-too-many-columns\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-inconsistent-columns\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-invalid-column-name\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-duplicate-casefolded-columns\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-object-value\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-array-value\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-nul-string\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-large-field\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-large-total\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"reject-nonnumeric-row-index\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        }\n    ],\n    \"generated_at\": \"2026-08-03T18:10:45+00:00\"\n}\n"
+    },
+    {
+      "test": "database_schema_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "0-RC.5.build.0122\",\n    \"database_schema_policy_valid\": true,\n    \"passed\": 14,\n    \"failed\": 0,\n    \"total\": 14,\n    \"checks\": [\n        {\n            \"name\": \"normalize-table\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"normalize-varchar\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"normalize-decimal\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-empty-columns\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-too-many-columns\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-invalid-table\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-invalid-column\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-unknown-type\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-missing-length\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-length-on-int\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-invalid-length\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-unsigned-text\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-invalid-decimal\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"reject-partial-decimal\",\n            \"status\": \"PASS\"\n        }\n    ],\n    \"generated_at\": \"2026-08-03T18:10:46+00:00\"\n}\n"
+    },
+    {
+      "test": "dev_handoff",
+      "exit_code": 3,
+      "status": "BLOCKED",
+      "output": "DEV-Übergang gesperrt: Fehler oder blockierte Zielumgebungsprüfungen bestehen.\n"
+    },
+    {
+      "test": "distribution_artifact",
+      "exit_code": 1,
+      "status": "FAIL",
+      "output": "   \"status\": \"FAIL\",\n            \"detail\": \"rc5build0020_work\"\n        },\n        {\n            \"name\": \"BUILD_STATUS vorhanden\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Paketintegritaetsbericht vorhanden\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Reproduzierbarkeits-Fingerprint vorhanden\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Pflichtdateien inventarisiert\",\n            \"status\": \"PASS\",\n            \"detail\": \"5/5\"\n        }\n    ],\n    \"inventory\": {\n        \"config/version.php\": {\n            \"sha256\": \"fcfa91dba4589d83a396464461951d676e5562760bff5970df31025743d87769\",\n            \"bytes\": 427\n        },\n        \"BUILD_STATUS.md\": {\n            \"sha256\": \"3eebd0653f8ef265edab0254cba21c12f934ac687020c3864e3068054a5b2aef\",\n            \"bytes\": 228\n        },\n        \"tests/work_completion_gate/RESULTS.json\": {\n            \"sha256\": \"cd5e4a6222772c02326c3784e368f26f14aa5c0bdfa0ea455bbf77b34f950451\",\n            \"bytes\": 22372\n        },\n        \"tests/package_integrity/PACKAGE_REPORT.json\": {\n            \"sha256\": \"cc877711ce302e7b36399c25dc196d52dd02b3f6a01738b81b1f2044840cca98\",\n            \"bytes\": 1903\n        },\n        \"tests/reproducible_build/BUILD_FINGERPRINT.json\": {\n            \"sha256\": \"5cf78a7cf2df08652809ce17552932dedeeb6abb79fd1e587d331518bda92053\",\n            \"bytes\": 754\n        }\n    }\n}\n"
+    },
+    {
+      "test": "distribution_hygiene",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":7,\"failed\":0,\"scanned_files\":1140}\n"
+    },
+    {
+      "test": "environment_template_safety",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "        {\n            \"name\": \"Vorlage vorhanden: .env.example\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Keine NUL-Bytes: .env.example\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Keine produktive Destruktivfreigabe: .env.example\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Vorlage vorhanden: .env.development.example\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Keine NUL-Bytes: .env.development.example\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Keine produktive Destruktivfreigabe: .env.development.example\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Vorlage vorhanden: .env.target.example\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Keine NUL-Bytes: .env.target.example\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Keine produktive Destruktivfreigabe: .env.target.example\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"Keine echten .env-Dateien im Paket\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        }\n    ],\n    \"passed\": 10,\n    \"failed\": 0,\n    \"environment_templates_safe\": true\n}\n"
+    },
+    {
+      "test": "error_disclosure_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":9,\"total\":9}\n"
+    },
+    {
+      "test": "evidence_archive",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "Nachweisarchiv erstellt: tests/evidence_archive/archive/20260803_181046\nArchivierte/fehlende Dateien: 13, Kopierfehler: 0\n"
+    },
+    {
+      "test": "evidence_seal",
+      "exit_code": 3,
+      "status": "BLOCKED",
+      "output": "Nachweissiegel: BLOCKIERT (90cf47ae24957ed14d2433c691d6115b2735be524dfb4816e2de867f67512a81)\n"
+    },
+    {
+      "test": "expect_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "fetch_metadata_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "forwarded_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "host_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":12,\"total\":12}\n"
+    },
+    {
+      "test": "http_security_headers",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "HTTP-Sicherheitsheader gültig.\n"
+    },
+    {
+      "test": "https_deployment_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "HTTPS-Bereitstellungsrichtlinie gültig.\n"
+    },
+    {
+      "test": "installation_compare",
+      "exit_code": 3,
+      "status": "BLOCKED",
+      "output": "{\"status\":\"BLOCKED\",\"passed\":10,\"failed\":0,\"blocked\":3}\n"
+    },
+    {
+      "test": "log_safety_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":10,\"total\":10}\n"
+    },
+    {
+      "test": "method_override_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "migration",
+      "exit_code": 255,
+      "status": "FAIL",
+      "output": "PHP Fatal error:  Uncaught PDOException: could not find driver in /mnt/data/rc5_fix/rc5build0020_work/tests/migration/run.php:15\nStack trace:\n#0 /mnt/data/rc5_fix/rc5build0020_work/tests/migration/run.php(15): PDO->__construct()\n#1 {main}\n  thrown in /mnt/data/rc5_fix/rc5build0020_work/tests/migration/run.php on line 15\n"
+    },
+    {
+      "test": "origin_referer_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":12,\"total\":12}\n"
+    },
+    {
+      "test": "package_integrity",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":9,\"total\":9,\"files\":872,\"manifest_sha256\":\"0ab8509f2a37651c7188face642dbfd86d369069b79f77da3afd4d5a980d9140\"}\n"
+    },
+    {
+      "test": "package_manifest_validation",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":7,\"failed\":0}\n"
+    },
+    {
+      "test": "package_security",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "Manipulierte Testpakete erstellt.\n# Phase 20 – Paket-Sicherheitstest\n\n- Bestanden: **11**\n- Fehlgeschlagen: **0**\n\n| Status | Prüfung | Detail |\n|---|---|---|\n| PASS | Gültiges Manifest akzeptiert |  |\n| PASS | Manipulierter Hash wird blockiert | SHA-256-Integritätsprüfung fehlgeschlagen. |\n| PASS | Gültige CREATE-TABLE-Anweisung akzeptiert |  |\n| PASS | Mehrfachanweisung wird blockiert | Pro Tabellendefinition ist genau eine SQL-Anweisung zulässig. |\n| PASS | Falsches CREATE-TABLE-Ziel wird blockiert | CREATE-TABLE-Ziel stimmt nicht mit dem Manifest überein. |\n| PASS | Standalone-Paket wird blockiert | Nur zentrale easyDidak-Importpakete sind zulässig. |\n| PASS | Unbekannter Umschlagschlüssel wird blockiert | Paketumschlag enthält unbekannte Schlüssel: evil |\n| PASS | Zu viele Seed-Datensätze werden blockiert | Das Paket enthält mehr als 5000 Seed-Datensätze. |\n| PASS | Falsche Erweiterung wird blockiert | Zulässig sind ausschließlich DataForm-Pakete mit der Endung .php oder .edpkg. |\n| PASS | Übergroßer Upload wird blockiert | Die Paketdatei überschreitet das erlaubte Uploadlimit von 1,0 MiB. |\n| PASS | Falscher Dateikopf wird blockiert | Das Paket besitzt keinen gültigen PHP-Paketkopf. |\n"
+    },
+    {
+      "test": "production_readiness",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "[PASS] PHP-Erweiterung json\n[PASS] PHP-Erweiterung session\n[PASS] PHP-Erweiterung pdo\n[PASS] PHP-Erweiterung fileinfo\n[BLOCKED] PHP-Erweiterung mbstring: In der Zielumgebung aktivieren.\n[BLOCKED] PHP-Erweiterung pdo_mysql: Für MySQL/MariaDB-Zieltests erforderlich.\n[BLOCKED] PHP-Erweiterung zip: Für ZIP-Paketverwaltung erforderlich.\n[PASS] PHP-Version >= 8.1: 8.4.16\n[PASS] .env.example vorhanden\n[PASS] Keine produktive .env im Paket\n[PASS] Laufzeitverzeichnis storage\n[PASS] Laufzeitverzeichnis storage/logs\n[PASS] Laufzeitverzeichnis storage/cache\n[BLOCKED] Laufzeitverzeichnis storage/sessions: In Zielumgebung anlegen und nur dem PHP-Prozess Schreibrechte geben.\n[PASS] Keine Geheimnis-/Backup-/VCS-Dateien\n[WARN] PHP-Konfiguration display_errors: Ist=; empfohlen=0\n[PASS] PHP-Konfiguration log_errors: Ist=1; empfohlen=1\n[WARN] PHP-Konfiguration session.use_strict_mode: Ist=0; empfohlen=1\n[WARN] PHP-Konfiguration session.cookie_httponly: Ist=; empfohlen=1\n"
+    },
+    {
+      "test": "proxy_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "range_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "rc_acceptance",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "Bestanden: 24\nFehlgeschlagen: 0\n"
+    },
+    {
+      "test": "release_build",
+      "exit_code": 1,
+      "status": "FAIL",
+      "output": "# Phase 22 – Buildprüfung\n\nBestanden: **14**  \nFehlgeschlagen: **2**\n\n- [ ] Final-Master-Phase gesetzt\n- [ ] Final-Master-Version gesetzt\n- [x] CHANGELOG.md\n- [x] SECURITY.md\n- [x] UPGRADE.md\n- [x] docs/release/SUPPORT_MATRIX.md\n- [x] docs/release/RELEASE_NOTES_RC_5_0.md\n- [x] docs/FINAL_MASTER_KONSOLIDIERUNG.md\n- [x] FINAL_MASTER_MANIFEST.json\n- [x] tools/build_release.php\n- [x] build_release.bat\n- [x] build_release.ps1\n- [x] Produktions-Debug deaktiviert\n- [x] Zeitzone Europe/Berlin\n- [x] Keine echte .env im Projekt\n- [x] Keine Git-Metadaten im Projekt\n"
+    },
+    {
+      "test": "release_inventory",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "S.md\": {\n            \"bytes\": 228,\n            \"sha256\": \"3eebd0653f8ef265edab0254cba21c12f934ac687020c3864e3068054a5b2aef\"\n        },\n        \"INSTALLATION.md\": {\n            \"bytes\": 757,\n            \"sha256\": \"4829f9b29d49e08bcc4eebba676e0b2ca861a5d5b715d8c08c81650bd2cdd5d2\"\n        },\n        \"UPGRADE.md\": {\n            \"bytes\": 580,\n            \"sha256\": \"578776afab67fe807cce15c9d38108bb13ba57eb4af1762071018c18ba84e8e5\"\n        },\n        \"ROLLBACK.md\": {\n            \"bytes\": 701,\n            \"sha256\": \"231285f703b92f6c2d5cc0eea74eb29e336c271ae3c9d5b0f826ed4efd0b5cad\"\n        },\n        \"tests/package_integrity/PACKAGE_REPORT.json\": {\n            \"bytes\": 1903,\n            \"sha256\": \"c7e882ae91d753f8177162487994d14cc0fd6032ea509ad27aa1367f5848580b\"\n        },\n        \"tests/reproducible_build/BUILD_FINGERPRINT.json\": {\n            \"bytes\": 754,\n            \"sha256\": \"5cf78a7cf2df08652809ce17552932dedeeb6abb79fd1e587d331518bda92053\"\n        },\n        \"tests/build_metadata/RESULTS.json\": {\n            \"bytes\": 1236,\n            \"sha256\": \"0ff4902a47e64857b0fef6c13e61712d99d3eede774f071dd49fd439f8c6526f\"\n        },\n        \"tests/distribution_artifact/RESULTS.json\": {\n            \"bytes\": 1991,\n            \"sha256\": \"ae44e39c8e99f37defc7716df10d655f029b59e8152c9f79f0c6a48df55e750a\"\n        },\n        \"tests/work_completion_gate/run.php\": {\n            \"bytes\": 47372,\n            \"sha256\": \"869f2e68b9084fccb4420d7451f7c280640c900e2264a3cf2fa0b0dbf6a8b24c\"\n        }\n    }\n}\n"
+    },
+    {
+      "test": "release_notes_consistency",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\n    \"schema\": \"dataform.release-notes-consistency.v1\",\n    \"generated_at\": \"2026-08-03T18:10:47+00:00\",\n    \"build\": \"5.0.0-RC.5.build.0122\",\n    \"release_notes_consistent\": true,\n    \"passed\": 5,\n    \"failed\": 0,\n    \"checks\": [\n        {\n            \"id\": \"release-notes-present\",\n            \"status\": \"PASS\",\n            \"detail\": \"RC_5_BUILD_0122_RELEASE_NOTES.md\"\n        },\n        {\n            \"id\": \"test-summary-present\",\n            \"status\": \"PASS\",\n            \"detail\": \"TEST_SUMMARY_BUILD_0122.md\"\n        },\n        {\n            \"id\": \"release-notes-version\",\n            \"status\": \"PASS\",\n            \"detail\": \"5.0.0-RC.5.build.0122\"\n        },\n        {\n            \"id\": \"test-summary-build\",\n            \"status\": \"PASS\",\n            \"detail\": \"0122\"\n        },\n        {\n            \"id\": \"status-work-build\",\n            \"status\": \"PASS\",\n            \"detail\": \"WORK\"\n        }\n    ]\n}\n"
+    },
+    {
+      "test": "reproducible_build",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":5,\"total\":5,\"inventory_sha256\":\"4398c05a1aec55364b081ee54d504d52abbac2c3e4b3ade60e85af4900336dbb\"}\n"
+    },
+    {
+      "test": "request_framing_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "request_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "request_id_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "request_path_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "request_protocol_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "request_query_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "request_security_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":12,\"total\":12}\n"
+    },
+    {
+      "test": "response_cache_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":12,\"total\":12}\n"
+    },
+    {
+      "test": "result_freshness",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "Ergebnisaktualität bestanden.\n"
+    },
+    {
+      "test": "search_engine_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "session_cookie_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "Session-Cookie-Richtlinie gültig.\n"
+    },
+    {
+      "test": "session_integrity_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "Session-Integritätsrichtlinie gültig.\n"
+    },
+    {
+      "test": "session_network_binding",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "Session-Netzwerkbindung gültig.\n"
+    },
+    {
+      "test": "source_tree_safety",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":7,\"failed\":0,\"files\":1153,\"directories\":162}\n"
+    },
+    {
+      "test": "sync_evidence_chain",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":51,\"total\":51}\n"
+    },
+    {
+      "test": "system_requirements",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "[OK] Zusammenfassung vorhanden\n[OK] Mindestens 20 Systemprüfungen\n[OK] ext-zip wird geprüft\n[OK] pdo_mysql wird geprüft\n[OK] fileinfo wird geprüft\n[OK] PowerShell-ZIP-Fallback vorhanden\n[OK] Batch startet PowerShell-Fallback\n[OK] Staging-Modus vorhanden\n[OK] Versionsstand mindestens Phase 23\n"
+    },
+    {
+      "test": "trailer_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": ""
+    },
+    {
+      "test": "transaction_manager",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\n    \"build\": \"5.0.0-RC.5.build.0122\",\n    \"transaction_manager_valid\": true,\n    \"passed\": 11,\n    \"failed\": 0,\n    \"total\": 11,\n    \"checks\": [\n        {\n            \"name\": \"commit-success\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"rollback-on-exception\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"nested-savepoint\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"nested-rollback\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"sqlstate-retryable\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"ordinary-not-retryable\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"backoff-bounded\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"deadlock-retry\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"timeout-rollback\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"config-present\",\n            \"status\": \"PASS\"\n        },\n        {\n            \"name\": \"classes-present\",\n            \"status\": \"PASS\"\n        }\n    ],\n    \"generated_at\": \"2026-08-03T18:10:49+00:00\"\n}\n"
+    },
+    {
+      "test": "trusted_host_resolver",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\"status\":\"passed\",\"passed\":12,\"total\":12}\n"
+    },
+    {
+      "test": "upgrade_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "{\n    \"build\": \"5.0.0-RC.5.build.0122\",\n    \"generated_at\": \"2026-08-03T18:10:49+00:00\",\n    \"upgrade_header_policy_valid\": true,\n    \"passed\": 11,\n    \"failed\": 0,\n    \"checks\": [\n        {\n            \"name\": \"absent-valid\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"disabled-rejected\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"websocket-valid\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"missing-connection-token\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"http2-rejected\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"unsupported-rejected\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"duplicate-rejected\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"control-character\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"after-connection\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"before-trailer\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"config-default-disabled\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        }\n    ]\n}\n"
+    },
+    {
+      "test": "via_header_policy",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "\n    \"via_header_policy_valid\": true,\n    \"passed\": 12,\n    \"failed\": 0,\n    \"total\": 12,\n    \"checks\": [\n        {\n            \"name\": \"absent-valid\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"untrusted-stripped\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"single-valid\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"multiple-valid\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"invalid-element\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"unsupported-protocol\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"duplicate-hop\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"control-character\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"too-many-elements\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"before-forwarded\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"config-present\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        },\n        {\n            \"name\": \"env-example-present\",\n            \"status\": \"PASS\",\n            \"detail\": \"\"\n        }\n    ]\n}\n"
+    },
+    {
+      "test": "web_exposure_safety",
+      "exit_code": 0,
+      "status": "PASS",
+      "output": "Web-Exposition sicher.\n"
+    }
+  ]
+}

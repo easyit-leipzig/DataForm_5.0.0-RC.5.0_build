@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\CorsPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[]; $add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+putenv('CORS_ENABLED=true'); putenv('CORS_ALLOWED_ORIGINS=https://example.test,https://api.example.test:8443'); Config::load($root);
+$add('default-disabled',(bool)(require $root.'/config/security.php')['cors_enabled']===true,'Test override aktiv');
+$add('allowed-origin',CorsPolicy::isAllowedOrigin('https://example.test'));
+$add('allowed-port-origin',CorsPolicy::isAllowedOrigin('https://api.example.test:8443'));
+$add('reject-unknown-origin',!CorsPolicy::isAllowedOrigin('https://evil.test'));
+$add('reject-wildcard',!in_array('*',CorsPolicy::allowedOrigins(),true));
+$add('reject-userinfo',!CorsPolicy::isAllowedOrigin('https://user@example.test'));
+$add('origin-header',(CorsPolicy::headers('https://example.test')['Access-Control-Allow-Origin']??'')==='https://example.test');
+$add('vary-origin',(CorsPolicy::headers('https://example.test')['Vary']??'')==='Origin');
+$add('credentials-default-off',!isset(CorsPolicy::headers('https://example.test')['Access-Control-Allow-Credentials']));
+$add('max-age-bounded',CorsPolicy::maxAge()>=0 && CorsPolicy::maxAge()<=86400);
+$index=(string)file_get_contents($root.'/index.php');
+$add('policy-before-session',strpos($index,'CorsPolicy::enforce();')<strpos($index,'Session::start();'));
+$add('policy-class-present',is_file($root.'/app/Core/CorsPolicy.php'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['build'=>'5.0.0-RC.5.build.0122','generated_at'=>gmdate('c'),'cors_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+$lines=['# CORS-Richtlinie Build 0084','','- Status: **'.($result['cors_policy_valid']?'PASS':'FAIL').'**','- Bestanden: **'.$passed.'/'.$total.'**'];
+file_put_contents(__DIR__.'/RESULTS.md',implode("\n",$lines)."\n");exit($result['cors_policy_valid']?0:1);

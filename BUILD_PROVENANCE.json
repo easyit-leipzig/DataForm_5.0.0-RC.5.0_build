@@ -1,0 +1,11 @@
+{
+  "schema": "dataform.build-provenance/v1",
+  "build": "5.0.0-RC.5.build.0122",
+  "predecessor": "5.0.0-RC.5.build.0121",
+  "source_archive": "rc5build0020_work(3).zip",
+  "source_archive_sha256": "5ec213e940880f77683c7f7b429dcf543141fd40a065c34794cbe709c23d11ec",
+  "current_build": "5.0.0-RC.5.build.0122",
+  "predecessor_build": "5.0.0-RC.5.build.0121",
+  "previous_build": "5.0.0-RC.5.build.0121",
+  "generated_at": "2026-08-03T18:12:00Z"
+}

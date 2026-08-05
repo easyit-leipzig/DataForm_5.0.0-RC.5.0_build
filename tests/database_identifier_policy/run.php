@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\DatabaseIdentifierPolicy;
+require dirname(__DIR__,2).'/autoload.php';
+$checks=[]; $add=function(string $n,bool $ok)use(&$checks){$checks[]=['name'=>$n,'status'=>$ok?'PASS':'FAIL'];};
+$throws=function(callable $f):bool{try{$f();return false;}catch(InvalidArgumentException){return true;}};
+$add('valid-simple',DatabaseIdentifierPolicy::normalize('users_2026')==='users_2026');
+$add('valid-dollar',DatabaseIdentifierPolicy::normalize('tenant$1')==='tenant$1');
+$add('quote-simple',DatabaseIdentifierPolicy::quote('users')==='`users`');
+$add('qualify-table',DatabaseIdentifierPolicy::qualify(['app','users'])==='`app`.`users`');
+$add('allowlist-pass',DatabaseIdentifierPolicy::requireAllowed('id',['id','created_at'])==='id');
+$add('reject-empty',$throws(fn()=>DatabaseIdentifierPolicy::normalize('')));
+$add('reject-leading-digit',$throws(fn()=>DatabaseIdentifierPolicy::normalize('1users')));
+$add('reject-dot',$throws(fn()=>DatabaseIdentifierPolicy::normalize('users.id')));
+$add('reject-backtick',$throws(fn()=>DatabaseIdentifierPolicy::normalize('users`')));
+$add('reject-semicolon',$throws(fn()=>DatabaseIdentifierPolicy::normalize('users;DROP')));
+$add('reject-control',$throws(fn()=>DatabaseIdentifierPolicy::normalize("users\nname")));
+$add('reject-overlength',$throws(fn()=>DatabaseIdentifierPolicy::normalize(str_repeat('a',65))));
+$add('reject-too-many-parts',$throws(fn()=>DatabaseIdentifierPolicy::qualify(['a','b','c','d'])));
+$add('reject-not-allowed',$throws(fn()=>DatabaseIdentifierPolicy::requireAllowed('password',['id','name'])));
+$failed=count(array_filter($checks,fn($c)=>$c['status']==='FAIL'));
+$out=['build'=>'5.0.0-RC.5.build.0122','database_identifier_policy_valid'=>$failed===0,'passed'=>count($checks)-$failed,'failed'=>$failed,'total'=>count($checks),'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL);
+$md="# Database-Identifier-Policy – Build 0122\n\n"; foreach($checks as $c)$md.='- '.($c['status']==='PASS'?'✅':'❌').' '.$c['name']."\n"; file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL; exit($failed?1:0);

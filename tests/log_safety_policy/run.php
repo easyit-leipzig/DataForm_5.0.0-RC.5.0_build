@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+$root=dirname(__DIR__,2);
+require $root.'/autoload.php';
+use EasyDidak\Core\LogSafetyPolicy;
+$checks=[]; $add=function($id,$ok,$detail='')use(&$checks){$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$msg=LogSafetyPolicy::message("first\r\nsecond\0");
+$add('message-single-line', !str_contains($msg,"\r") && !str_contains($msg,"\n") && !str_contains($msg,"\0"), $msg);
+$add('message-escaped-breaks', str_contains($msg,'\\r\\n'), $msg);
+$long=LogSafetyPolicy::message(str_repeat('x',2500));
+$add('message-length-limited', strlen($long)<=2000 && str_ends_with($long,'[TRUNCATED]'), (string)strlen($long));
+$ctx=LogSafetyPolicy::context(['password'=>'secret','note'=>"a\nb", 'object'=>new stdClass(), 'nested'=>['token'=>'abc']]);
+$add('secret-redacted', ($ctx['password']??'')==='[REDACTED]');
+$add('nested-secret-redacted', ($ctx['nested']['token']??'')==='[REDACTED]');
+$add('context-single-line', ($ctx['note']??'')==='a\\nb', (string)($ctx['note']??''));
+$add('unsupported-type-normalized', ($ctx['object']??'')==='[stdClass]', (string)($ctx['object']??''));
+$logger=(string)file_get_contents($root.'/app/Core/Logger.php');
+$add('logger-uses-policy-message', str_contains($logger,'LogSafetyPolicy::message'));
+$add('logger-uses-policy-context', str_contains($logger,'LogSafetyPolicy::context'));
+$add('json-invalid-utf8-safe', str_contains($logger,'JSON_INVALID_UTF8_SUBSTITUTE'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok'])); $total=count($checks);
+$result=['schema'=>'dataform-log-safety-policy/v1','build'=>'5.0.0-RC.5.build.0122','status'=>$passed===$total?'passed':'failed','log_safety_valid'=>$passed===$total,'passed'=>$passed,'failed'=>$total-$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).PHP_EOL);
+file_put_contents(__DIR__.'/RESULTS.md',"# Log-Sicherheitsrichtlinie Build 0084\n\n- Status: **".strtoupper($result['status'])."**\n- Bestanden: **$passed/$total**\n");
+echo json_encode(['status'=>$result['status'],'passed'=>$passed,'total'=>$total]).PHP_EOL; exit($passed===$total?0:1);

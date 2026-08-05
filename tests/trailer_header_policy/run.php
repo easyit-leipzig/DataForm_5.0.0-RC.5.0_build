@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\TrailerHeaderPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[];$add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('absent-valid',TrailerHeaderPolicy::inspect([])['reason']==='absent');
+$add('trailer-disabled',TrailerHeaderPolicy::inspect(['HTTP_TRAILER'=>'Digest'])['reason']==='trailers-disabled');
+$add('te-disabled',TrailerHeaderPolicy::inspect(['HTTP_TE'=>'trailers'])['reason']==='trailers-disabled');
+$add('control-rejected',TrailerHeaderPolicy::inspect(['HTTP_TRAILER'=>"Digest\r\nX-Evil: 1"])['reason']==='control-character');
+$add('oversize-rejected',TrailerHeaderPolicy::inspect(['HTTP_TRAILER'=>str_repeat('a',1100)])['reason']==='header-too-large');
+$index=(string)file_get_contents($root.'/index.php');
+$add('after-framing',strpos($index,'RequestFramingPolicy::enforce();')<strpos($index,'TrailerHeaderPolicy::enforce();'));
+$add('before-expect',strpos($index,'TrailerHeaderPolicy::enforce();')<strpos($index,'ExpectHeaderPolicy::enforce();'));
+$add('before-session',strpos($index,'TrailerHeaderPolicy::enforce();')<strpos($index,'Session::start();'));
+$security=(string)file_get_contents($root.'/config/security.php');
+$add('config-enabled',str_contains($security,'request_trailers_enabled'));
+$add('config-size',str_contains($security,'request_trailer_max_bytes'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['schema'=>'dataform-trailer-header-policy/v1','build'=>'5.0.0-RC.5.build.0122','trailer_header_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Trailer-Header-Richtlinie Build 0108\n\n- Status: **".($result['trailer_header_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($result['trailer_header_policy_valid']?0:1);

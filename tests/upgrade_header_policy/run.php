@@ -1,0 +1,28 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\UpgradeHeaderPolicy;
+require dirname(__DIR__,2).'/autoload.php';
+Config::load(dirname(__DIR__,2));
+$checks=[];
+$add=function(string $name,bool $ok,string $detail='')use(&$checks){$checks[]=['name'=>$name,'status'=>$ok?'PASS':'FAIL','detail'=>$detail];};
+$add('absent-valid', UpgradeHeaderPolicy::inspect([])['reason']==='absent');
+$add('disabled-rejected', UpgradeHeaderPolicy::inspect(['HTTP_UPGRADE'=>'websocket','HTTP_CONNECTION'=>'upgrade'])['reason']==='disabled');
+putenv('UPGRADE_HEADER_ENABLED=true');
+putenv('UPGRADE_HEADER_ALLOWED_PROTOCOLS=websocket');
+Config::load(dirname(__DIR__,2));
+$add('websocket-valid', UpgradeHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','HTTP_CONNECTION'=>'keep-alive, Upgrade','HTTP_UPGRADE'=>'websocket'])['reason']==='ok');
+$add('missing-connection-token', UpgradeHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','HTTP_UPGRADE'=>'websocket'])['reason']==='connection-token-missing');
+$add('http2-rejected', UpgradeHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/2','HTTP_CONNECTION'=>'upgrade','HTTP_UPGRADE'=>'websocket'])['reason']==='forbidden-for-protocol');
+$add('unsupported-rejected', UpgradeHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','HTTP_CONNECTION'=>'upgrade','HTTP_UPGRADE'=>'h2c'])['reason']==='unsupported-protocol');
+$add('duplicate-rejected', UpgradeHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','HTTP_CONNECTION'=>'upgrade','HTTP_UPGRADE'=>'websocket, websocket'])['reason']==='too-many-protocols' || UpgradeHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','HTTP_CONNECTION'=>'upgrade','HTTP_UPGRADE'=>'websocket, websocket'])['reason']==='duplicate-protocol');
+$add('control-character', UpgradeHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','HTTP_CONNECTION'=>'upgrade','HTTP_UPGRADE'=>"websocket\r\nx:test"])['reason']==='control-character');
+$root=dirname(__DIR__,2); $index=file_get_contents($root.'/index.php');
+$add('after-connection', strpos($index,'ConnectionHeaderPolicy::enforce();')<strpos($index,'UpgradeHeaderPolicy::enforce();'));
+$add('before-trailer', strpos($index,'UpgradeHeaderPolicy::enforce();')<strpos($index,'TrailerHeaderPolicy::enforce();'));
+$add('config-default-disabled', str_contains(file_get_contents($root.'/config/security.php'), "UPGRADE_HEADER_ENABLED', 'false"));
+$failed=count(array_filter($checks,fn($c)=>$c['status']==='FAIL'));
+$result=['build'=>'5.0.0-RC.5.build.0122','generated_at'=>gmdate('c'),'upgrade_header_policy_valid'=>$failed===0,'passed'=>count($checks)-$failed,'failed'=>$failed,'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+$md="# Upgrade-Header-Richtlinie – Build 0108\n\n"; foreach($checks as $c){$md.='- '.($c['status']==='PASS'?'✅':'❌').' '.$c['name']."\n";} file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n"; exit($failed===0?0:1);

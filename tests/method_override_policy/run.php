@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\MethodOverridePolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[]; $add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('plain-get-valid',MethodOverridePolicy::inspect(['REQUEST_METHOD'=>'GET'],[],[])['valid']);
+$add('header-disabled',MethodOverridePolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_X_HTTP_METHOD_OVERRIDE'=>'DELETE'],[],[])['reason']==='method-override-disabled');
+$add('alternate-header-disabled',MethodOverridePolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_X_METHOD_OVERRIDE'=>'PATCH'],[],[])['reason']==='method-override-disabled');
+$add('query-disabled',MethodOverridePolicy::inspect(['REQUEST_METHOD'=>'POST'],['_method'=>'DELETE'],[])['reason']==='method-override-disabled');
+$add('body-disabled',MethodOverridePolicy::inspect(['REQUEST_METHOD'=>'POST'],[],['_method'=>'PUT'])['reason']==='method-override-disabled');
+$add('conflict-rejected',MethodOverridePolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_X_HTTP_METHOD_OVERRIDE'=>'DELETE'],['_method'=>'PATCH'],[])['reason']==='conflicting-method-overrides');
+$add('invalid-target-rejected',MethodOverridePolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_X_HTTP_METHOD_OVERRIDE'=>'DEL ETE'],[],[])['reason']==='invalid-method-override');
+$index=(string)file_get_contents($root.'/index.php');
+$add('after-framing',strpos($index,'RequestFramingPolicy::enforce();')<strpos($index,'MethodOverridePolicy::enforce();'));
+$add('before-cookie',strpos($index,'MethodOverridePolicy::enforce();')<strpos($index,'CookieHeaderPolicy::enforce();'));
+$add('before-session',strpos($index,'MethodOverridePolicy::enforce();')<strpos($index,'Session::start();'));
+$security=(string)file_get_contents($root.'/config/security.php');
+$add('config-present',str_contains($security,'method_override_enabled')&&str_contains($security,'method_override_allowed_targets'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['schema'=>'dataform-method-override-policy/v1','build'=>'5.0.0-RC.5.build.0122','method_override_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# HTTP-Methodenüberschreibung Build 0093\n\n- Status: **".($result['method_override_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($result['method_override_policy_valid']?0:1);

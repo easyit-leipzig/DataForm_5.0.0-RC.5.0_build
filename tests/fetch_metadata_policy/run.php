@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\FetchMetadataPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[]; $add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('enabled-default',FetchMetadataPolicy::enabled());
+$add('same-origin',FetchMetadataPolicy::site('same-origin')==='same-origin');
+$add('same-site',FetchMetadataPolicy::site('same-site')==='same-site');
+$add('cross-site',FetchMetadataPolicy::site('cross-site')==='cross-site');
+$add('none',FetchMetadataPolicy::site('none')==='none');
+$add('invalid-empty',FetchMetadataPolicy::site('invalid')==='');
+$methods=FetchMetadataPolicy::protectedMethods();
+$add('post-protected',in_array('POST',$methods,true));
+$add('delete-protected',in_array('DELETE',$methods,true));
+$add('get-not-protected',!in_array('GET',$methods,true));
+$index=(string)file_get_contents($root.'/index.php');
+$add('before-session',strpos($index,'FetchMetadataPolicy::enforce();')<strpos($index,'Session::start();'));
+$add('after-request-id',strpos($index,'RequestIdPolicy::initialize();')<strpos($index,'FetchMetadataPolicy::enforce();'));
+$add('class-present',is_file($root.'/app/Core/FetchMetadataPolicy.php'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['build'=>'5.0.0-RC.5.build.0122','generated_at'=>gmdate('c'),'fetch_metadata_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Fetch-Metadata-Richtlinie Build 0093\n\n- Status: **".($result['fetch_metadata_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($result['fetch_metadata_policy_valid']?0:1);

@@ -1,3 +1,45 @@
+
+## 5.0.0-RC.5.build.0036 – WORK
+
+- Freigabekette als CSV exportierbar.
+- SHA-256-Datei für den Abnahme-Snapshot ergänzt.
+## 5.0.0-RC.5.build.0029 – WORK-BUILD
+- Konfigurierbare Gesundheitsgrenzwerte, CSV-Statusbericht und quittierbare Warnungen.
+
+# 5.0.0-RC.5.build.0027
+
+- Synchronisationstrend als CSV exportierbar.
+- Synchronisations-Ereignisse als JSON-Timeline exportierbar.
+- Konsolidierte Betriebsdiagnose als JSON exportierbar.
+
+## 5.0.0-RC.5.build.0026 – WORK-BUILD
+
+- 24-Stunden-Synchronisationstrend ergänzt.
+- Betriebsübersicht als JSON exportierbar.
+- Wiederöffnungsbericht als CSV ergänzt.
+
+## 5.0.0-RC.5.build.0024 – WORK-BUILD
+
+- Benannte Filtervorlagen, Export-Metadaten und Wiederöffnungsstatistik.
+
+## 5.0.0-RC.5.build.0023 – WORK-BUILD
+
+- JSON-Diagnoseexport, sitzungsbezogene Filtervorgaben und auditierte Wiederöffnung von Fehlerfällen.
+
+## 5.0.0-RC.5.build.0022 (WORK)
+- Zeitraumfilter, Fehler-CSV, Wiederöffnung quittierter Fehlerfälle.
+- Verzeichnisstatus DEV und Paketstatus RELEASE dokumentiert.
+
+## 5.0.0-RC.5.build.0021 – 2026-07-30
+
+- Filterbare Synchronisationshistorie nach Status, Auslöser und Quittierung.
+- Separater Fehlerbericht für fehlgeschlagene Läufe.
+- CSRF-geschützte Massenquittierung für bis zu 500 Fehlerläufe.
+- Audit-Protokollierung der Massenquittierung.
+
+## 5.0.0-RC.5.build.0020 – 2026-07-30
+- Konfigurierbare Warnschwelle, Diagnoseexport und Fehlerquittierung.
+
 ## 5.0.0-RC.5.build.0019 – 2026-07-30
 
 - Wartungsdiagnose für Passwortmaßnahmen-Synchronisation ergänzt.
@@ -135,3 +177,53 @@ Die endgültige Kennung `4.0.0-RC.5.0` wird erst nach dem dokumentierten Browser
 ## 5.0.0-RC.5.build.0017
 - Konfigurierbare automatische Passwortmaßnahmen-Synchronisation.
 - Wartungsstatus und Laufprotokoll ergänzt.
+
+## 5.0.0-RC.5.build.0025
+- Betriebsübersicht, JSON-Fehlerexport und Massen-Wiederöffnung für Synchronisationsfehler ergänzt.
+
+## 5.0.0-RC.5.build.0028
+- Gesundheitsbewertung, Grenzwertwarnungen und zusammengefasste Admin-Statusseite für die Passwortmaßnahmen-Synchronisation ergänzt.
+
+
+## 5.0.0-RC.5.build.0030 – WORK-BUILD
+
+- Quittierbare Gesundheitswarnungen werden in einer sitzungsbezogenen Historie geführt.
+- JSON-Export der Warnungshistorie.
+- Rücksetzung konfigurierbarer Gesundheitsgrenzwerte auf Standardwerte.
+- Konsolidierter JSON-Abnahmebericht mit Gesundheitsstatus, Betriebsübersicht, Trend, Diagnose und Warnungshistorie.
+- Neue Audit-Aktion `password_action_sync_health_thresholds_reset`.
+
+## Neue Routen
+
+- `POST /admin/security/password-actions/sync-health-thresholds-reset`
+- `GET /admin/security/password-actions/sync-health-history.json`
+- `GET /admin/security/password-actions/sync-acceptance.json`
+
+
+## 5.0.0-RC.5.build.0031 – WORK-BUILD
+
+- HTML-Abnahmeansicht ergänzt.
+- Maschinenlesbare Abnahme-Checkliste als JSON ergänzt.
+- Konsistenzbericht als JSON ergänzt.
+- Abnahmebericht um Checkliste und Konsistenzbewertung erweitert.
+
+## 5.0.0-RC.5.build.0032
+- Manueller Abnahmevermerk, Freigabevermerk-TXT und Release-Readiness-JSON ergänzt.
+
+
+## 5.0.0-RC.5.build.0033 – WORK-BUILD
+- Freigabematrix, SHA-256-Abnahme-Snapshot und kontrollierter WORK/DEV/RELEASE-Statuswechsel ergänzt.
+
+## 5.0.0-RC.5.build.0034
+- Statushistorie und Übergangsbericht ergänzt.
+- Kontrollierte Repository-Freigabe nach RELEASE eingeführt.
+
+## 5.0.0-RC.5.build.0035 – WORK-BUILD
+- Repository-Freigabenachweis mit SHA-256 ergänzt.
+- CSV-Export der Statushistorie ergänzt.
+- Abschlussprüfung der Freigabekette ergänzt.
+
+## RC.5.build.0124 – Konsolidierungs-Hotfix 2
+
+- Laufzeitartefakte werden vor der Distributionsintegritätsprüfung kontrolliert entfernt.
+- Paketintegrität gibt fehlgeschlagene Einzelkriterien direkt auf der Konsole aus.

@@ -1,0 +1,30 @@
+<?php
+declare(strict_types=1);
+$root = dirname(__DIR__, 2);
+$version = require $root . '/config/version.php';
+$build = (string)($version['version'] ?? '');
+$integrity = (string)file_get_contents($root . '/app/Core/SessionIntegrity.php');
+$config = (string)file_get_contents($root . '/config/session.php');
+$env = (string)file_get_contents($root . '/.env.example');
+$checks=[];
+$add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('build-binding',$build==='5.0.0-RC.5.build.0122',$build);
+$add('optional-by-default',str_contains($config,"'bind_ip_prefix'") && str_contains($env,'SESSION_BIND_IP_PREFIX=false'));
+$add('ipv4-default-prefix',str_contains($config,"SESSION_IPV4_PREFIX_LENGTH', '24'") && str_contains($env,'SESSION_IPV4_PREFIX_LENGTH=24'));
+$add('ipv6-default-prefix',str_contains($config,"SESSION_IPV6_PREFIX_LENGTH', '64'") && str_contains($env,'SESSION_IPV6_PREFIX_LENGTH=64'));
+$add('trusted-client-source',str_contains($integrity,'ClientAddressResolver::address()'));
+$add('no-direct-forwarded-for-trust',!str_contains($integrity,'HTTP_X_FORWARDED_FOR'));
+$add('binary-ip-parser',str_contains($integrity,'inet_pton(') && str_contains($integrity,'inet_ntop('));
+$add('bounded-prefixes',str_contains($integrity,'min($maximumBits, $configuredBits)'));
+$add('network-masking',str_contains($integrity,'$byte & $mask'));
+$add('sha256-network-binding',str_contains($integrity,"hash('sha256', \$normalized)"));
+$add('constant-time-validation',substr_count($integrity,'hash_equals(')>=2);
+$add('unknown-address-safe',str_contains($integrity,'unknown-network-prefix'));
+$failed=count(array_filter($checks,fn($c)=>!$c['ok']));$passed=count($checks)-$failed;
+$out=['executed_at'=>date(DATE_ATOM),'build'=>$build,'session_network_binding_valid'=>$failed===0,'passed'=>$passed,'failed'=>$failed,'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES).PHP_EOL);
+$md="# Session-Netzwerkbindung {$build}\n\n- Status: **".($failed===0?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/".count($checks)."**\n\n| Prüfung | Ergebnis | Detail |\n|---|---:|---|\n";
+foreach($checks as $c){$md.='| '.$c['id'].' | '.($c['ok']?'PASS':'FAIL').' | '.str_replace('|','\\|',$c['detail'])." |\n";}
+file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo $failed===0?"Session-Netzwerkbindung gültig.\n":"Session-Netzwerkbindung ungültig: {$failed} Fehler.\n";
+exit($failed===0?0:1);

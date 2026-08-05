@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+$root=dirname(__DIR__,2);
+require $root.'/autoload.php';
+use EasyDidak\Core\Config;
+use EasyDidak\Core\ErrorDisclosurePolicy;
+Config::load($root);
+$checks=[]; $add=function($id,$ok,$detail='')use(&$checks){$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+ErrorDisclosurePolicy::applyRuntimeSettings();
+$add('log-errors', ini_get('log_errors')==='1', (string)ini_get('log_errors'));
+$add('html-errors-disabled', ini_get('html_errors')==='0', (string)ini_get('html_errors'));
+$add('request-id-format', preg_match('/^[A-Za-z0-9._-]{8,64}$/',ErrorDisclosurePolicy::requestId())===1, ErrorDisclosurePolicy::requestId());
+$red=ErrorDisclosurePolicy::redact(['password'=>'x','nested'=>['api_token'=>'y'],'safe'=>'ok']);
+$add('password-redacted', ($red['password']??'')==='[REDACTED]');
+$add('nested-secret-redacted', ($red['nested']['api_token']??'')==='[REDACTED]');
+$add('safe-value-preserved', ($red['safe']??'')==='ok');
+$handler=(string)file_get_contents($root.'/app/Core/ErrorHandler.php');
+$add('request-id-response-header', str_contains($handler,"header('X-Request-ID: ' . \$requestId)"));
+$add('generic-production-message', str_contains($handler,'Referenz: '));
+$logger=(string)file_get_contents($root.'/app/Core/Logger.php');
+$add('logger-redaction', str_contains($logger,'LogSafetyPolicy::context'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok'])); $total=count($checks);
+$result=['schema'=>'dataform-error-disclosure-policy/v1','build'=>'5.0.0-RC.5.build.0122','status'=>$passed===$total?'passed':'failed','policy_ready'=>$passed===$total,'passed'=>$passed,'failed'=>$total-$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_UNICODE).PHP_EOL);
+$lines=['# Fehleroffenlegungsrichtlinie Build 0076','','- Status: **'.strtoupper($result['status']).'**','- Bestanden: **'.$passed.'/'.$total.'**']; file_put_contents(__DIR__.'/RESULTS.md',implode(PHP_EOL,$lines).PHP_EOL);
+echo json_encode(['status'=>$result['status'],'passed'=>$passed,'total'=>$total]).PHP_EOL; exit($passed===$total?0:1);

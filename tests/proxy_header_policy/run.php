@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\ProxyHeaderPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; putenv('TRUSTED_PROXIES=127.0.0.1'); Config::load($root);
+$checks=[]; $add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('untrusted-empty-valid',ProxyHeaderPolicy::inspect(['REMOTE_ADDR'=>'203.0.113.10'])['valid']);
+$r=ProxyHeaderPolicy::inspect(['REMOTE_ADDR'=>'203.0.113.10','HTTP_X_FORWARDED_PROTO'=>'https']); $add('untrusted-marked-for-strip',$r['valid']&&!$r['trusted']&&$r['reason']==='untrusted-forwarded-headers-stripped');
+$add('trusted-proto-valid',ProxyHeaderPolicy::inspect(['REMOTE_ADDR'=>'127.0.0.1','HTTP_X_FORWARDED_PROTO'=>'https'])['valid']);
+$add('invalid-proto-rejected',ProxyHeaderPolicy::inspect(['REMOTE_ADDR'=>'127.0.0.1','HTTP_X_FORWARDED_PROTO'=>'ftp'])['reason']==='invalid-forwarded-proto');
+$add('valid-xff',ProxyHeaderPolicy::inspect(['REMOTE_ADDR'=>'127.0.0.1','HTTP_X_FORWARDED_FOR'=>'198.51.100.1, 203.0.113.2'])['valid']);
+$add('invalid-xff-rejected',ProxyHeaderPolicy::inspect(['REMOTE_ADDR'=>'127.0.0.1','HTTP_X_FORWARDED_FOR'=>'not-an-ip'])['reason']==='invalid-forwarded-for');
+$add('invalid-port-rejected',ProxyHeaderPolicy::inspect(['REMOTE_ADDR'=>'127.0.0.1','HTTP_X_FORWARDED_PORT'=>'70000'])['reason']==='invalid-forwarded-port');
+$add('valid-host',ProxyHeaderPolicy::inspect(['REMOTE_ADDR'=>'127.0.0.1','HTTP_X_FORWARDED_HOST'=>'example.test:443'])['valid']);
+$add('header-injection-rejected',ProxyHeaderPolicy::inspect(['REMOTE_ADDR'=>'127.0.0.1','HTTP_X_FORWARDED_HOST'=>"example.test\r\nX-Evil: 1"])['reason']==='control-character');
+$index=(string)file_get_contents($root.'/index.php');
+$add('after-cookie',strpos($index,'CookieHeaderPolicy::enforce();')<strpos($index,'ProxyHeaderPolicy::enforce();'));
+$add('before-host',strpos($index,'ProxyHeaderPolicy::enforce();')<strpos($index,'HostHeaderPolicy::enforce();'));
+$add('before-https',strpos($index,'ProxyHeaderPolicy::enforce();')<strpos($index,'HttpsPolicy::enforce();'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['schema'=>'dataform-proxy-header-policy/v1','build'=>'5.0.0-RC.5.build.0122','proxy_header_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Proxy-Header-Richtlinie Build 0096\n\n- Status: **".($result['proxy_header_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($result['proxy_header_policy_valid']?0:1);

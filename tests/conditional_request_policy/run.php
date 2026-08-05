@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\ConditionalRequestPolicy;
+require dirname(__DIR__,2).'/autoload.php';
+Config::load(dirname(__DIR__,2));
+$checks=[]; $add=function(string $n,bool $ok)use(&$checks){$checks[]=['name'=>$n,'status'=>$ok?'PASS':'FAIL'];};
+$add('absent-valid', ConditionalRequestPolicy::inspect([])['reason']==='absent');
+$add('if-match-valid', ConditionalRequestPolicy::inspect(['REQUEST_METHOD'=>'PUT','HTTP_IF_MATCH'=>'"abc"'])['reason']==='ok');
+$add('weak-etag-valid', ConditionalRequestPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_IF_NONE_MATCH'=>'W/"abc"'])['reason']==='ok');
+$add('etag-list-valid', ConditionalRequestPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_IF_NONE_MATCH'=>'"a", W/"b"'])['reason']==='ok');
+$add('invalid-etag-rejected', ConditionalRequestPolicy::inspect(['HTTP_IF_MATCH'=>'abc'])['reason']==='invalid-etag');
+$add('date-valid', ConditionalRequestPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_IF_MODIFIED_SINCE'=>'Sun, 06 Nov 1994 08:49:37 GMT'])['reason']==='ok');
+$add('invalid-date-rejected', ConditionalRequestPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_IF_MODIFIED_SINCE'=>'tomorrowish'])['reason']==='invalid-date');
+$add('modified-since-write-rejected', ConditionalRequestPolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_IF_MODIFIED_SINCE'=>'Sun, 06 Nov 1994 08:49:37 GMT'])['reason']==='if-modified-since-method');
+$add('if-range-needs-range', ConditionalRequestPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_IF_RANGE'=>'"abc"'])['reason']==='if-range-without-range');
+$add('if-range-valid', ConditionalRequestPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_RANGE'=>'bytes=0-9','HTTP_IF_RANGE'=>'"abc"'])['reason']==='ok');
+$add('conflict-rejected', ConditionalRequestPolicy::inspect(['HTTP_IF_MATCH'=>'"a"','HTTP_IF_NONE_MATCH'=>'"b"'])['reason']==='conflicting-etag-conditions');
+$root=dirname(__DIR__,2); $index=file_get_contents($root.'/index.php');
+$add('after-range-before-override', strpos($index,'RangeHeaderPolicy::enforce();')<strpos($index,'ConditionalRequestPolicy::enforce();') && strpos($index,'ConditionalRequestPolicy::enforce();')<strpos($index,'MethodOverridePolicy::enforce();'));
+$failed=count(array_filter($checks,fn($c)=>$c['status']==='FAIL'));
+$result=['build'=>'5.0.0-RC.5.build.0122','generated_at'=>gmdate('c'),'conditional_request_policy_valid'=>$failed===0,'passed'=>count($checks)-$failed,'failed'=>$failed,'total'=>count($checks),'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+$md="# Conditional-Request-Richtlinie – Build 0108\n\n"; foreach($checks as $c){$md.='- '.($c['status']==='PASS'?'✅':'❌').' '.$c['name']."\n";} file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n"; exit($failed===0?0:1);

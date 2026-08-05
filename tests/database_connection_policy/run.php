@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\DatabaseConnectionPolicy;
+require dirname(__DIR__,2).'/autoload.php';
+$checks=[];$add=static function(string $name,bool $ok,string $detail='')use(&$checks):void{$checks[]=['name'=>$name,'status'=>$ok?'PASS':'FAIL','detail'=>$detail];};
+$base=['host'=>'127.0.0.1','port'=>3306,'database'=>'easy_didak','charset'=>'utf8mb4','connect_timeout'=>5,'persistent'=>false,'buffered_queries'=>true,'sql_mode'=>'STRICT_TRANS_TABLES','time_zone'=>'+00:00'];
+$settings=DatabaseConnectionPolicy::settings($base);
+$add('dsn-valid',$settings['dsn']==='mysql:host=127.0.0.1;port=3306;dbname=easy_didak;charset=utf8mb4',$settings['dsn']);
+$add('native-prepares',($settings['options'][PDO::ATTR_EMULATE_PREPARES]??true)===false);
+$add('exception-mode',($settings['options'][PDO::ATTR_ERRMODE]??null)===PDO::ERRMODE_EXCEPTION);
+$add('timeout-bounded',($settings['options'][PDO::ATTR_TIMEOUT]??0)===5);
+$add('strict-modes',str_contains($settings['sqlMode'],'STRICT_TRANS_TABLES')&&str_contains($settings['sqlMode'],'ERROR_FOR_DIVISION_BY_ZERO')&&str_contains($settings['sqlMode'],'NO_ENGINE_SUBSTITUTION'));
+$add('utc-timezone',$settings['timeZone']==='+00:00');
+$throws=static function(array $override)use($base):bool{try{DatabaseConnectionPolicy::settings(array_replace($base,$override));return false;}catch(InvalidArgumentException){return true;}};
+$add('reject-host-control',$throws(['host'=>"db\ninvalid"]));
+$add('reject-port',$throws(['port'=>70000]));
+$add('reject-database-name',$throws(['database'=>'db;DROP']));
+$add('reject-charset',$throws(['charset'=>'latin1']));
+$add('reject-timezone',$throws(['time_zone'=>'Europe/Berlin']));
+$add('reject-timeout',$throws(['connect_timeout'=>0]));
+$root=dirname(__DIR__,2);$db=(string)file_get_contents($root.'/app/Core/Database.php');$cfg=(string)file_get_contents($root.'/config/database.php');
+$add('database-integrated',str_contains($db,'DatabaseConnectionPolicy::settings'));
+$add('config-integrated',str_contains($cfg,'connect_timeout')&&str_contains($cfg,'sql_mode')&&str_contains($cfg,'time_zone'));
+$failed=count(array_filter($checks,static fn(array $c):bool=>$c['status']==='FAIL'));$out=['build'=>'5.0.0-RC.5.build.0122','database_connection_policy_valid'=>$failed===0,'passed'=>count($checks)-$failed,'failed'=>$failed,'total'=>count($checks),'checks'=>$checks,'generated_at'=>gmdate('c')];file_put_contents(__DIR__.'/RESULTS.json',json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL);$md="# Database-Connection-Policy – Build 0115\n\n";foreach($checks as $c){$md.='- '.($c['status']==='PASS'?'✅':'❌').' '.$c['name'].($c['detail']!==''?' — '.$c['detail']:'')."\n";}file_put_contents(__DIR__.'/RESULTS.md',$md);echo json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES).PHP_EOL;exit($failed===0?0:1);

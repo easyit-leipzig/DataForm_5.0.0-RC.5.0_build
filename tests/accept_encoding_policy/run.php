@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\AcceptEncodingPolicy;
+use EasyDidak\Core\Config;
+require dirname(__DIR__,2).'/autoload.php'; Config::load(dirname(__DIR__,2));
+$checks=[]; $add=function(string $n,bool $ok)use(&$checks){$checks[]=['name'=>$n,'status'=>$ok?'PASS':'FAIL'];};
+$add('absent-valid',AcceptEncodingPolicy::inspect('')['reason']==='absent');
+$add('gzip-valid',AcceptEncodingPolicy::inspect('gzip')['valid']);
+$add('quality-valid',AcceptEncodingPolicy::inspect('br;q=1.0, gzip;q=0.5, identity;q=0.1')['valid']);
+$add('wildcard-valid',AcceptEncodingPolicy::inspect('*;q=0.5')['valid']);
+$add('duplicate-rejected',AcceptEncodingPolicy::inspect('gzip, GZIP')['reason']==='duplicate-coding');
+$add('control-rejected',AcceptEncodingPolicy::inspect("gzip\r\nbr")['reason']==='control-character');
+$add('invalid-q-rejected',AcceptEncodingPolicy::inspect('gzip;q=1.5')['reason']==='invalid-parameter');
+$add('unknown-parameter-rejected',AcceptEncodingPolicy::inspect('gzip;level=9')['reason']==='invalid-parameter');
+$add('unsupported-all-rejected',AcceptEncodingPolicy::inspect('identity;q=0, gzip;q=0, deflate;q=0, br;q=0')['reason']==='no-supported-coding');
+$add('identity-fallback-valid',AcceptEncodingPolicy::inspect('compress;q=1')['valid']);
+$root=dirname(__DIR__,2); $index=(string)file_get_contents($root.'/index.php');
+$add('before-accept-policy',strpos($index,'AcceptEncodingPolicy::enforce();')<strpos($index,'AcceptHeaderPolicy::enforce();'));
+$add('config-present',str_contains((string)file_get_contents($root.'/config/security.php'),'accept_encoding_supported'));
+$failed=count(array_filter($checks,fn($c)=>$c['status']==='FAIL')); $result=['build'=>'5.0.0-RC.5.build.0122','generated_at'=>gmdate('c'),'accept_encoding_policy_valid'=>$failed===0,'passed'=>count($checks)-$failed,'failed'=>$failed,'total'=>count($checks),'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+$md="# Accept-Encoding-Richtlinie – Build 0111\n\n"; foreach($checks as $c){$md.='- '.($c['status']==='PASS'?'✅':'❌').' '.$c['name']."\n";} file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n"; exit($failed===0?0:1);

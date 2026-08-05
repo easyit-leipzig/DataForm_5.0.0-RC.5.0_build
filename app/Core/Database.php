@@ -27,14 +27,20 @@ final class Database
         $username = (string) Config::get('database.username', 'root');
         $password = (string) Config::get('database.password', '');
 
-        $dsn = "mysql:host={$host};port={$port};dbname={$name};charset={$charset}";
+        $policy = DatabaseConnectionPolicy::settings([
+            'host' => $host,
+            'port' => $port,
+            'database' => $name,
+            'charset' => $charset,
+            'connect_timeout' => Config::get('database.connect_timeout', 5),
+            'persistent' => Config::get('database.persistent', false),
+            'buffered_queries' => Config::get('database.buffered_queries', true),
+            'sql_mode' => Config::get('database.sql_mode', 'STRICT_TRANS_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'),
+            'time_zone' => Config::get('database.time_zone', '+00:00'),
+        ]);
 
         try {
-            self::$instance = new PDO($dsn, $username, $password, [
-                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                PDO::ATTR_EMULATE_PREPARES => false,
-            ]);
+            self::$instance = new PDO($policy['dsn'], $username, $password, $policy['options']);
         } catch (PDOException $e) {
             Logger::error('Datenbankverbindung fehlgeschlagen', ['exception' => $e->getMessage()]);
             throw new RuntimeException('Die Datenbankverbindung konnte nicht hergestellt werden.');

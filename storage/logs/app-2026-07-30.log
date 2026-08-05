@@ -1,1 +1,0 @@
-[2026-07-30 02:50:30] ERROR: Audit-Log konnte nicht geschrieben werden. {"exception":"SQLSTATE[42S02]: Base table or view not found: 1146 Table 'easy_didak.audit_logs' doesn't exist","route":"/logout"}

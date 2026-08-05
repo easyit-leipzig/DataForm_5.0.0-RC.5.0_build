@@ -26,8 +26,8 @@ final class Logger
             "[%s] %s: %s %s%s",
             date('Y-m-d H:i:s'),
             $level,
-            $message,
-            $context ? json_encode($context, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : '',
+            LogSafetyPolicy::message($message),
+            $context ? json_encode(LogSafetyPolicy::context($context), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE) : '',
             PHP_EOL
         );
 

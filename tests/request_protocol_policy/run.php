@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\RequestProtocolPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[]; $add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('http11-valid',RequestProtocolPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','REQUEST_URI'=>'/admin?x=1'])['valid']);
+$add('http2-valid',RequestProtocolPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/2','REQUEST_URI'=>'/'])['valid']);
+$add('http3-valid',RequestProtocolPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/3','REQUEST_URI'=>'/'])['valid']);
+$add('unsupported-rejected',RequestProtocolPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/0.9','REQUEST_URI'=>'/'])['reason']==='unsupported-protocol');
+$add('absolute-form-rejected',RequestProtocolPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','REQUEST_URI'=>'https://evil.example/'])['reason']==='absolute-form-not-allowed');
+$add('authority-form-rejected',RequestProtocolPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','REQUEST_URI'=>'evil.example:443'])['reason']==='invalid-target-form');
+$add('fragment-rejected',RequestProtocolPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','REQUEST_URI'=>'/x#frag'])['reason']==='fragment-not-allowed');
+$add('control-rejected',RequestProtocolPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','REQUEST_URI'=>"/x\r\ny"])['reason']==='control-character');
+$add('options-asterisk-valid',RequestProtocolPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','REQUEST_METHOD'=>'OPTIONS','REQUEST_URI'=>'*'])['valid']);
+$add('get-asterisk-rejected',RequestProtocolPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','REQUEST_METHOD'=>'GET','REQUEST_URI'=>'*'])['reason']==='asterisk-only-for-options');
+$index=(string)file_get_contents($root.'/index.php');
+$add('before-path',strpos($index,'RequestProtocolPolicy::enforce();')<strpos($index,'RequestPathPolicy::enforce();'));
+$add('before-session',strpos($index,'RequestProtocolPolicy::enforce();')<strpos($index,'Session::start();'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['schema'=>'dataform-request-protocol-policy/v1','build'=>'5.0.0-RC.5.build.0122','request_protocol_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Request-Protokoll-Richtlinie Build 0102\n\n- Status: **".($result['request_protocol_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($result['request_protocol_policy_valid']?0:1);

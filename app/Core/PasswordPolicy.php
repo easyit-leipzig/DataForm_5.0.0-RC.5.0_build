@@ -102,24 +102,27 @@ final class PasswordPolicy
     public static function synchronizationSettings(?PDO $pdo = null): array
     {
         $pdo ??= Database::connection();
-        $defaults = ['enabled'=>0, 'interval_minutes'=>60];
+        $defaults = ['enabled'=>0, 'interval_minutes'=>60, 'stale_threshold_minutes'=>15];
         try {
-            $stmt = $pdo->query("SELECT setting_key,setting_value FROM security_settings WHERE setting_key IN ('password_action_sync_enabled','password_action_sync_interval_minutes')");
+            $stmt = $pdo->query("SELECT setting_key,setting_value FROM security_settings WHERE setting_key IN ('password_action_sync_enabled','password_action_sync_interval_minutes','password_action_sync_stale_threshold_minutes')");
             $rows = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
             return [
                 'enabled' => (int)($rows['password_action_sync_enabled'] ?? $defaults['enabled']),
                 'interval_minutes' => max(5, min(1440, (int)($rows['password_action_sync_interval_minutes'] ?? $defaults['interval_minutes']))),
+                'stale_threshold_minutes' => max(5, min(1440, (int)($rows['password_action_sync_stale_threshold_minutes'] ?? $defaults['stale_threshold_minutes']))),
             ];
         } catch (\Throwable) { return $defaults; }
     }
 
-    public static function updateSynchronizationSettings(bool $enabled, int $intervalMinutes): void
+    public static function updateSynchronizationSettings(bool $enabled, int $intervalMinutes, int $staleThresholdMinutes = 15): void
     {
         $pdo = Database::connection();
         $intervalMinutes = max(5, min(1440, $intervalMinutes));
+        $staleThresholdMinutes = max(5, min(1440, $staleThresholdMinutes));
         $stmt = $pdo->prepare("INSERT INTO security_settings(setting_key,setting_value,updated_at) VALUES(:k,:v,NOW()) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value),updated_at=NOW()");
         $stmt->execute(['k'=>'password_action_sync_enabled','v'=>$enabled?'1':'0']);
         $stmt->execute(['k'=>'password_action_sync_interval_minutes','v'=>(string)$intervalMinutes]);
+        $stmt->execute(['k'=>'password_action_sync_stale_threshold_minutes','v'=>(string)$staleThresholdMinutes]);
     }
 
     public static function synchronizationStatus(?PDO $pdo = null): array
@@ -135,9 +138,11 @@ final class PasswordPolicy
         return ['settings'=>$settings,'last_run'=>$last,'due'=>$due];
     }
 
-    public static function synchronizationDiagnostics(?PDO $pdo = null, int $staleMinutes = 15): array
+    public static function synchronizationDiagnostics(?PDO $pdo = null, ?int $staleMinutes = null): array
     {
         $pdo ??= Database::connection();
+        $settings = self::synchronizationSettings($pdo);
+        $staleMinutes = $staleMinutes ?? (int)$settings['stale_threshold_minutes'];
         $staleMinutes = max(5, min(1440, $staleMinutes));
         $status = self::synchronizationStatus($pdo);
         $lockName = 'dataform_password_action_sync';
@@ -173,6 +178,16 @@ final class PasswordPolicy
             'average_duration_ms' => $averageDuration,
             'total_runs' => $totalRuns,
         ];
+    }
+
+
+    public static function acknowledgeSynchronizationFailure(int $runId, int $adminId, string $note = '', ?PDO $pdo = null): bool
+    {
+        $pdo ??= Database::connection();
+        $note = mb_substr(trim($note), 0, 1000);
+        $stmt = $pdo->prepare("UPDATE password_action_sync_runs SET acknowledged_at=NOW(), acknowledged_by=:admin_id, acknowledgement_note=:note WHERE id=:id AND status='failed' AND acknowledged_at IS NULL");
+        $stmt->execute(['admin_id'=>$adminId,'note'=>$note !== '' ? $note : null,'id'=>$runId]);
+        return $stmt->rowCount() === 1;
     }
 
     public static function cleanupSynchronizationRuns(int $retentionDays, ?PDO $pdo = null): int

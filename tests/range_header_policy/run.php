@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\RangeHeaderPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[];$add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('absent-valid',RangeHeaderPolicy::inspect([])['reason']==='absent');
+$add('single-valid',RangeHeaderPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_RANGE'=>'bytes=0-499'])['reason']==='ok');
+$add('open-valid',RangeHeaderPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_RANGE'=>'bytes=500-'])['reason']==='ok');
+$add('suffix-valid',RangeHeaderPolicy::inspect(['REQUEST_METHOD'=>'HEAD','HTTP_RANGE'=>'bytes=-500'])['reason']==='ok');
+$add('unit-rejected',RangeHeaderPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_RANGE'=>'items=0-1'])['reason']==='unsupported-unit');
+$add('multi-rejected',RangeHeaderPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_RANGE'=>'bytes=0-1,4-5'])['reason']==='too-many-ranges');
+$add('reversed-rejected',RangeHeaderPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_RANGE'=>'bytes=9-1'])['reason']==='reversed-range');
+$add('method-rejected',RangeHeaderPolicy::inspect(['REQUEST_METHOD'=>'POST','HTTP_RANGE'=>'bytes=0-1'])['reason']==='unexpected-for-method');
+$add('control-rejected',RangeHeaderPolicy::inspect(['REQUEST_METHOD'=>'GET','HTTP_RANGE'=>"bytes=0-1\r\nX: y"])['reason']==='control-character');
+$index=(string)file_get_contents($root.'/index.php');
+$add('after-expect',strpos($index,'ExpectHeaderPolicy::enforce();')<strpos($index,'RangeHeaderPolicy::enforce();'));
+$add('before-method-override',strpos($index,'RangeHeaderPolicy::enforce();')<strpos($index,'MethodOverridePolicy::enforce();'));
+$security=(string)file_get_contents($root.'/config/security.php');
+$add('config-present',str_contains($security,'range_header_max_ranges'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['schema'=>'dataform-range-header-policy/v1','build'=>'5.0.0-RC.5.build.0122','range_header_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Range-Header-Richtlinie Build 0108\n\n- Status: **".($result['range_header_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($result['range_header_policy_valid']?0:1);

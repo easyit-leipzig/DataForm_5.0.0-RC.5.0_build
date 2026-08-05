@@ -1,0 +1,468 @@
+[
+  {
+    "path": "XAMPP_GESAMTABNAHME_BUILD_0124.bat",
+    "type": "bat",
+    "size": 2374,
+    "sha256": "0fa06c9ef8990908ed0382f0b15a56f4851495d5d8c538b1f55d3393a80b9942",
+    "build_refs": [
+      "124"
+    ],
+    "current_0124": true
+  },
+  {
+    "path": "build_release.bat",
+    "type": "bat",
+    "size": 135,
+    "sha256": "a9144579dbf023fb103d4c74f1f7ceb9a4e4a0768a4660ca4561a1c7d1d7771a",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "build_release.ps1",
+    "type": "ps1",
+    "size": 1302,
+    "sha256": "cb102451ee5ff0379df215a521cb6b0cf8c9b8e7bf855af3f14999b34a411547",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "df_final_history/DataForm_Phase22_Build_Veroeffentlichung/build_release.bat",
+    "type": "bat",
+    "size": 136,
+    "sha256": "b4c2f2c16135390d184b5feed3c3f0a968d6d43d7adaa909efbd5a689e565064",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "df_final_history/DataForm_Phase22_Build_Veroeffentlichung/build_release.ps1",
+    "type": "ps1",
+    "size": 178,
+    "sha256": "b73266f1de116af271aa27993b096d69faf60b75b340c470e0a909358f8690b6",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "runtime_compatibility/run.bat",
+    "type": "bat",
+    "size": 74,
+    "sha256": "157bfbeb3ac07f4aad09f098fe8b0ddad72ae01ef988e5afe8e3f59c7aca3b25",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "runtime_compatibility/run.ps1",
+    "type": "ps1",
+    "size": 106,
+    "sha256": "576fedb7cbeee0d83b9afeb3e2cb4e475299254b7e1a3f2315bcd1e0a400af46",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/accept_header_policy/run.ps1",
+    "type": "ps1",
+    "size": 28,
+    "sha256": "c17ddcee0e2661a1791c6460b595b4234535fe19a082e10411a6a85a0b3ca413",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/browser_isolation_policy/run.bat",
+    "type": "bat",
+    "size": 116,
+    "sha256": "8d67e29dd0957a7651c9802fb041d7e120ab29c520337040bfb1cf52761e25cf",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/browser_isolation_policy/run.ps1",
+    "type": "ps1",
+    "size": 236,
+    "sha256": "49643e089bb1d494afcf59f4b5263fa77d780ff16f8c5ac037cd9f0618c15ad4",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/build_metadata/run.bat",
+    "type": "bat",
+    "size": 146,
+    "sha256": "5036722abb3a5a95e8f36d0fd011fb39b44de5363c2ad9a56e295a933e9e64e5",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/build_metadata/run.ps1",
+    "type": "ps1",
+    "size": 147,
+    "sha256": "640dc4a3f6b6c22aa078bb4fb847b81e4bf2191a45164e7593180979c048a8c8",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/client_address_resolver/run.bat",
+    "type": "bat",
+    "size": 137,
+    "sha256": "9a0b493a376616fa8380928a97f4fae81a3787352cd2db7f4dbb7646c2c421de",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/configuration_consistency/run.ps1",
+    "type": "ps1",
+    "size": 61,
+    "sha256": "08b6d5083bdc3fe0f9cd3762d8899761406d2f65774aa5e4302254206050894f",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/content_type_policy/run.ps1",
+    "type": "ps1",
+    "size": 242,
+    "sha256": "8efa2d4cb2d15dde3004d79792f6f87645defd4845b1e602929850e5de16ed18",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/cors_policy/run.bat",
+    "type": "bat",
+    "size": 29,
+    "sha256": "e2a0916861e224f1f86b0d0cea549100d457a7c3679ff9be3bf607ad40779b3e",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/cors_policy/run.ps1",
+    "type": "ps1",
+    "size": 47,
+    "sha256": "c7f9388d1c64610b5ee762179a29238255ca4aa35af23390fc6b0df4918dc116",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/database_acceptance/full_run.bat",
+    "type": "bat",
+    "size": 151,
+    "sha256": "65c4a35d442330a6daf6ca00e6b7e76a52e2995419d9673e3ad858841f611a10",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/database_acceptance/full_run.ps1",
+    "type": "ps1",
+    "size": 315,
+    "sha256": "9499025bd070898aa38e273cee3fb65f78e6142ccdfba5e941917b3d8df21766",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/database_acceptance/run.ps1",
+    "type": "ps1",
+    "size": 72,
+    "sha256": "17fb20231b8eb3e63c9bc58502fbc611a248ae7af0ffdb49aef9dbd1520ed7db",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/database_acceptance_status/run.bat",
+    "type": "bat",
+    "size": 143,
+    "sha256": "fe996ac65976823753668a0da0d0d3e0c5a75e3af656a2236f18cfc9da1150e5",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/database_acceptance_status/run.ps1",
+    "type": "ps1",
+    "size": 205,
+    "sha256": "fb1c495e9db62ea573305b680e490375e1e52e6ded43e1b252787ed34eff5a4c",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/database_preflight/run.bat",
+    "type": "bat",
+    "size": 268,
+    "sha256": "b80b5d63ece0c1e44876b179b72a99f57d18eaadbe4c62f1eaa61e13a55479a5",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/database_preflight/run.ps1",
+    "type": "ps1",
+    "size": 429,
+    "sha256": "dd005e2594fdc0dff347f210add161abeef91eb8453e7bbf5f86ac8d97188585",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/database_result_policy/run.ps1",
+    "type": "ps1",
+    "size": 59,
+    "sha256": "580ead863ecc8227793de11a641cc82e684a357b3cb8042e72a6168a541685db",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/distribution_hygiene/run.ps1",
+    "type": "ps1",
+    "size": 49,
+    "sha256": "20b0ecb9d3731af916be504b1d3afaf073c3b2a3b724817fa849287114a29dbd",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/evidence_seal/run.bat",
+    "type": "bat",
+    "size": 144,
+    "sha256": "049a82ef0f7af7527ca1234c2b08a8d5fe74c472e82126ccb37b4ac7ec05152d",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/evidence_seal/run.ps1",
+    "type": "ps1",
+    "size": 173,
+    "sha256": "93e3bb873e12e664c54098a41c5fbee1cf458988c9e966504e12fc76f80ae87a",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/http_security_headers/run.ps1",
+    "type": "ps1",
+    "size": 147,
+    "sha256": "5908be9e07c873bdc3d17eb5a1d8bd6401597ac4c6eaab063af929586689b662",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/migration/run_migration_test.bat",
+    "type": "bat",
+    "size": 79,
+    "sha256": "a42cf04715631bfc9e3a4eeb1ba943d59bec03bba260cc446b1c48957d641795",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/migration/run_migration_test.ps1",
+    "type": "ps1",
+    "size": 415,
+    "sha256": "d9016f452aea2dc02ce0d6cf09d4ca49ba803d91ad8f2937d872572bac4e4b25",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/origin_referer_policy/run.ps1",
+    "type": "ps1",
+    "size": 42,
+    "sha256": "7a3e9a5ab78b8f54dd26466e869bb8c8403f08f48bbd26402850ff5279221af1",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/package_manifest_validation/run.ps1",
+    "type": "ps1",
+    "size": 79,
+    "sha256": "3b574e4385d128fa0e6330753dbc21061d99b1688c52370474784f02d56c64be",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/rc_acceptance/run.bat",
+    "type": "bat",
+    "size": 35,
+    "sha256": "8055540b2ad1a10f2a181aefa1d8fe762879797d0109cf3884d364d534ea48d4",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/rc_acceptance/run.ps1",
+    "type": "ps1",
+    "size": 47,
+    "sha256": "79f5ed486deedd25fd739a0841f690090e5d54a1ba9e995b41995456b9c87724",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/release_inventory/run.bat",
+    "type": "bat",
+    "size": 50,
+    "sha256": "684e6600a5464058c6057473b557a895969f188519b6ce21d0948c3e2beb518a",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/release_inventory/run.ps1",
+    "type": "ps1",
+    "size": 204,
+    "sha256": "09ee88e30c5274431abd83d927a52786296653ebaf089f7e24fbf532856ddcdc",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/release_notes_consistency/run.bat",
+    "type": "bat",
+    "size": 135,
+    "sha256": "1fa4c0667d6e5020c9b727c5b6f67cb245df63b43235f7431b255f2188fec8b9",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/reproducible_build/run.ps1",
+    "type": "ps1",
+    "size": 179,
+    "sha256": "b317a5c386ecca3efe0cc40e4277be2dfd3cce490fbb47c9ff5fc6fe5d0d35fa",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/request_id_policy/run.ps1",
+    "type": "ps1",
+    "size": 28,
+    "sha256": "bf3a93856de41a4e23f48420d0146d32ab71e1937e0281594a00afa67e3ee5f6",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/request_security_policy/run.ps1",
+    "type": "ps1",
+    "size": 91,
+    "sha256": "c831b7daeb5bb07eb5aceac808b5792db6dec65a8eed3fa2518c1e58d60d499f",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/response_cache_policy/run.ps1",
+    "type": "ps1",
+    "size": 224,
+    "sha256": "4f47919809c85f64f6ee6416c9f122abb17611f716d5c9e2346277f398fcf662",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/result_freshness/run.bat",
+    "type": "bat",
+    "size": 125,
+    "sha256": "151e1ac9d8e70d32bb3af662c98fae6d135bfb3df79ff7d36279fd050334542f",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/result_freshness/run.ps1",
+    "type": "ps1",
+    "size": 149,
+    "sha256": "15604f4efb8fca0ef21c0295612ce6da70c9a51195388d64127c470c07b180f1",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/session_cookie_policy/run.ps1",
+    "type": "ps1",
+    "size": 224,
+    "sha256": "af498be409bd5d15b1243f286f306edbf71fd5fde95e419cb867b027c7cabddb",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/session_integrity_policy/run.ps1",
+    "type": "ps1",
+    "size": 135,
+    "sha256": "09de023b7f2b0c937ffe72c2a81168299d18280e43c515f81224a5ddf5a0e1fb",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/session_network_binding/run.bat",
+    "type": "bat",
+    "size": 114,
+    "sha256": "c53f40473f8b4f8cf4cc7f65b3b295ba351bf6f992563fc7280a0fc5018365f0",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/session_network_binding/run.ps1",
+    "type": "ps1",
+    "size": 137,
+    "sha256": "42b6af902e2701f901602045cf2999bd7bef013edb8d67c19e4e77d540909065",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/source_tree_safety/run.bat",
+    "type": "bat",
+    "size": 50,
+    "sha256": "122e53182df524d2209be5234532b005e8e39bcd878cd40c9a78988d6da2de01",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/system_requirements/run.bat",
+    "type": "bat",
+    "size": 89,
+    "sha256": "47651ee0a9dc0b6b280f94d67d33ee9a37d39f3f394eda20a57c5ca7ecd00064",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/target_environment/run.bat",
+    "type": "bat",
+    "size": 86,
+    "sha256": "536373088cc6401c9b7a731284444809774046386fefbda7d620ebbe8a3300b7",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/target_environment/run.ps1",
+    "type": "ps1",
+    "size": 135,
+    "sha256": "e3b205032883586a0831723af79e76bcb413e7aa7f87c5e44a8fd0c499df44ab",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/via_header_policy/run.ps1",
+    "type": "ps1",
+    "size": 40,
+    "sha256": "fc3dbc067be594520631e32bef5d85f1fee6b9402ff35f63f9f4a7c0d1fd1914",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/web_exposure_safety/run.ps1",
+    "type": "ps1",
+    "size": 61,
+    "sha256": "e338fca56e23b88bbdfa96cdb7c1fa5730d012c4982bf8bd1018e563bbdcc853",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/work_completion_gate/run.bat",
+    "type": "bat",
+    "size": 132,
+    "sha256": "d1f79f4dd4b3b4b34137d637652194104f67c51af2e94f3c3954829d998ec5db",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/work_completion_gate/run.ps1",
+    "type": "ps1",
+    "size": 297,
+    "sha256": "917411d581ecd4cf7367dc7eccee5659a030f0396c11e0afe694dc9a0aee7711",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/xampp_acceptance/run.bat",
+    "type": "bat",
+    "size": 302,
+    "sha256": "5bf8cb86e1fc7a4a9bc756ef801ae52f6317088b01cb45913ab3e03668faeb9d",
+    "build_refs": [],
+    "current_0124": false
+  },
+  {
+    "path": "tests/xampp_acceptance/run.ps1",
+    "type": "ps1",
+    "size": 907,
+    "sha256": "9321fbaffa4f41aa9f6b52c86d59f6bbcaf660d825f370fbc197230907484b50",
+    "build_refs": [],
+    "current_0124": false
+  }
+]

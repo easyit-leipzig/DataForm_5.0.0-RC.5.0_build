@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\RequestPathPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[]; $add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('root-valid',RequestPathPolicy::isValid('/'));
+$add('query-valid',RequestPathPolicy::isValid('/admin?x=1'));
+$add('dot-segment-rejected',!RequestPathPolicy::isValid('/a/../b'));
+$add('encoded-dot-segment-rejected',!RequestPathPolicy::isValid('/a/%2e%2e/b'));
+$add('backslash-rejected',!RequestPathPolicy::isValid('/a\\b'));
+$add('double-slash-rejected',!RequestPathPolicy::isValid('/a//b'));
+$add('invalid-percent-rejected',!RequestPathPolicy::isValid('/a/%ZZ'));
+$add('control-character-rejected',!RequestPathPolicy::isValid("/a\nb"));
+$add('length-bounded',RequestPathPolicy::maxLength()>=256 && RequestPathPolicy::maxLength()<=16384);
+$index=(string)file_get_contents($root.'/index.php');
+$add('before-host',strpos($index,'RequestPathPolicy::enforce();')<strpos($index,'HostHeaderPolicy::enforce();'));
+$add('before-session',strpos($index,'RequestPathPolicy::enforce();')<strpos($index,'Session::start();'));
+$add('class-present',is_file($root.'/app/Core/RequestPathPolicy.php'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['build'=>'5.0.0-RC.5.build.0122','generated_at'=>gmdate('c'),'request_path_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Request-Path-Richtlinie Build 0093\n\n- Status: **".($result['request_path_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($result['request_path_policy_valid']?0:1);

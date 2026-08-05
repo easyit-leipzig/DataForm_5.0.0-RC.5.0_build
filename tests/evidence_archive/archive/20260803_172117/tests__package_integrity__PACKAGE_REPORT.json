@@ -1,0 +1,60 @@
+{
+    "schema": "dataform-package-report/v1",
+    "build": "5.0.0-RC.5.build.0120",
+    "status": "passed",
+    "passed": 9,
+    "failed": 0,
+    "total": 9,
+    "manifest_sha256": "368baafccf25c184abf6b2471608ac612d53ef5352e4f67a3f2053058e2390f1",
+    "file_count": 860,
+    "total_bytes": 1932197,
+    "warnings": [],
+    "checks": [
+        {
+            "id": "version-config",
+            "ok": true,
+            "detail": "{\"product\":\"DataForm\",\"version\":\"5.0.0-RC.5.build.0120\",\"channel\":\"work-build\",\"build\":120,\"baseline\":\"5.0.0-RC.5.1.7\",\"released_at\":\"2026-08-03\",\"revision\":\"RC.5.build.0120\",\"build_date\":\"2026-08-03\",\"status\":\"WORK-BUILD\",\"phase\":120}"
+        },
+        {
+            "id": "version-build-status",
+            "ok": true,
+            "detail": "BUILD_STATUS.md enthält aktuelle Version"
+        },
+        {
+            "id": "work-status",
+            "ok": true,
+            "detail": "WORK-BUILD ohne Repository-Freigabe"
+        },
+        {
+            "id": "required-index",
+            "ok": true,
+            "detail": "index.php vorhanden"
+        },
+        {
+            "id": "required-controller",
+            "ok": true,
+            "detail": "SecurityController vorhanden"
+        },
+        {
+            "id": "required-migrations",
+            "ok": true,
+            "detail": "Migrationsverzeichnis vorhanden"
+        },
+        {
+            "id": "non-empty-inventory",
+            "ok": true,
+            "detail": "860 Dateien inventarisiert"
+        },
+        {
+            "id": "no-forbidden-files",
+            "ok": true,
+            "detail": "Keine geheimen/temporären Dateien erkannt"
+        },
+        {
+            "id": "all-hashes-sha256",
+            "ok": true,
+            "detail": "Alle Inventareinträge besitzen SHA-256"
+        }
+    ],
+    "generated_at": "2026-08-03T17:12:38+00:00"
+}

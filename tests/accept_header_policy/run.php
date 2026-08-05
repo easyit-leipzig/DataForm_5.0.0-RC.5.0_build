@@ -1,0 +1,22 @@
+<?php
+declare(strict_types=1);
+$root=dirname(__DIR__,2); require $root.'/autoload.php';
+use EasyDidak\Core\AcceptHeaderPolicy;
+$c=[]; $add=function($id,$ok)use(&$c){$c[]=['id'=>$id,'ok'=>(bool)$ok];};
+$add('missing-accept-allowed', AcceptHeaderPolicy::violation('/admin','')===null);
+$add('wildcard-allowed', AcceptHeaderPolicy::violation('/admin','*/*')===null);
+$add('html-allowed', AcceptHeaderPolicy::violation('/admin','text/html')===null);
+$add('xhtml-allowed', AcceptHeaderPolicy::violation('/admin','application/xhtml+xml')===null);
+$add('json-allowed', AcceptHeaderPolicy::violation('/x.json','application/json')===null);
+$add('csv-allowed', AcceptHeaderPolicy::violation('/x.csv','text/csv')===null);
+$add('txt-allowed', AcceptHeaderPolicy::violation('/x.txt','text/plain')===null);
+$add('html-json-rejected', (AcceptHeaderPolicy::violation('/admin','application/json')['status']??0)===406);
+$add('json-html-rejected', (AcceptHeaderPolicy::violation('/x.json','text/html')['status']??0)===406);
+$add('static-skipped', AcceptHeaderPolicy::violation('/assets/app.css','application/json')===null);
+$add('class-present', is_file($root.'/app/Core/AcceptHeaderPolicy.php'));
+$idx=file_get_contents($root.'/index.php');
+$add('before-cors', strpos($idx,'AcceptHeaderPolicy::enforce();') < strpos($idx,'CorsPolicy::enforce();'));
+$passed=count(array_filter($c,fn($x)=>$x['ok'])); $total=count($c);
+$res=['schema'=>'dataform-accept-header-policy/v1','build'=>'5.0.0-RC.5.build.0122','accept_header_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$c,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($res,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Accept-Header-Richtlinie Build 0086\n\n- Status: **".($res['accept_header_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **$passed/$total**\n"); exit($res['accept_header_policy_valid']?0:1);

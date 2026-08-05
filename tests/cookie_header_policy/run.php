@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\CookieHeaderPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[];$add=static function(string $id,bool $ok,string $detail='')use(&$checks){$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('empty-valid',CookieHeaderPolicy::inspect('')['valid']);
+$add('normal-valid',CookieHeaderPolicy::inspect('sid=abc; theme=dark')['valid']);
+$add('duplicate-rejected',CookieHeaderPolicy::inspect('sid=a; SID=b')['reason']==='duplicate-cookie-name');
+$add('missing-equals',CookieHeaderPolicy::inspect('broken')['reason']==='cookie-missing-equals');
+$add('control-rejected',CookieHeaderPolicy::inspect("a=b\nc=d")['reason']==='invalid-cookie-control');
+$add('count-limit',!CookieHeaderPolicy::inspect(implode('; ',array_map(fn($i)=>'c'.$i.'=x',range(0,CookieHeaderPolicy::maxCount()))))['valid']);
+$add('value-limit',CookieHeaderPolicy::inspect('a='.str_repeat('x',CookieHeaderPolicy::maxValueLength()+1))['reason']==='cookie-value-too-long');
+$add('size-limit',CookieHeaderPolicy::inspect('a='.str_repeat('x',CookieHeaderPolicy::maxBytes()+1))['reason']==='cookie-header-too-large');
+$index=(string)file_get_contents($root.'/index.php');
+$add('after-request-header',strpos($index,'RequestHeaderPolicy::enforce();')<strpos($index,'CookieHeaderPolicy::enforce();'));
+$add('before-host',strpos($index,'CookieHeaderPolicy::enforce();')<strpos($index,'HostHeaderPolicy::enforce();'));
+$add('before-session',strpos($index,'CookieHeaderPolicy::enforce();')<strpos($index,'Session::start();'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['schema'=>'dataform-cookie-header-policy/v1','build'=>'5.0.0-RC.5.build.0122','cookie_header_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Cookie-Header-Richtlinie Build 0093\n\n- Status: **".($passed===$total?'PASS':'FAIL')."**\n- Bestanden: **$passed/$total**\n");
+exit($passed===$total?0:1);

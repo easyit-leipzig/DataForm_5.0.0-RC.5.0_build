@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\RequestFramingPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[]; $add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('empty-valid',RequestFramingPolicy::inspect([])['valid']);
+$r=RequestFramingPolicy::inspect(['CONTENT_LENGTH'=>'123']); $add('numeric-valid',$r['valid']&&$r['content_length']===123);
+$add('zero-valid',RequestFramingPolicy::inspect(['CONTENT_LENGTH'=>'0'])['valid']);
+$add('negative-rejected',!RequestFramingPolicy::inspect(['CONTENT_LENGTH'=>'-1'])['valid']);
+$add('comma-rejected',RequestFramingPolicy::inspect(['CONTENT_LENGTH'=>'10, 10'])['reason']==='invalid-content-length');
+$add('alpha-rejected',!RequestFramingPolicy::inspect(['CONTENT_LENGTH'=>'abc'])['valid']);
+$add('conflict-rejected',RequestFramingPolicy::inspect(['CONTENT_LENGTH'=>'10','HTTP_CONTENT_LENGTH'=>'11'])['reason']==='conflicting-content-length');
+$add('matching-duplicate-valid',RequestFramingPolicy::inspect(['CONTENT_LENGTH'=>'10','HTTP_CONTENT_LENGTH'=>'10'])['valid']);
+$add('transfer-encoding-rejected',RequestFramingPolicy::inspect(['HTTP_TRANSFER_ENCODING'=>'chunked'])['reason']==='transfer-encoding-not-allowed');
+$index=(string)file_get_contents($root.'/index.php');
+$add('after-header',strpos($index,'RequestHeaderPolicy::enforce();')<strpos($index,'RequestFramingPolicy::enforce();'));
+$add('before-cookie',strpos($index,'RequestFramingPolicy::enforce();')<strpos($index,'CookieHeaderPolicy::enforce();'));
+$add('before-session',strpos($index,'RequestFramingPolicy::enforce();')<strpos($index,'Session::start();'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['schema'=>'dataform-request-framing-policy/v1','build'=>'5.0.0-RC.5.build.0122','request_framing_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Request-Framing-Richtlinie Build 0093\n\n- Status: **".($result['request_framing_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($result['request_framing_policy_valid']?0:1);

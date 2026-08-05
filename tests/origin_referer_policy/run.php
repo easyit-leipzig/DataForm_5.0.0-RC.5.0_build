@@ -1,0 +1,26 @@
+<?php
+declare(strict_types=1);
+require dirname(__DIR__,2).'/autoload.php';
+use EasyDidak\Core\Config;
+use EasyDidak\Core\OriginRefererPolicy;
+$root=dirname(__DIR__,2); Config::load($root);
+$checks=[]; $add=function($id,$ok,$detail='')use(&$checks){$checks[]=['id'=>$id,'status'=>$ok?'PASS':'FAIL','detail'=>$detail];};
+$add('enabled-default',OriginRefererPolicy::enabled());
+$add('missing-default',OriginRefererPolicy::allowMissing());
+$add('protected-methods',OriginRefererPolicy::protectedMethods()===['POST','PUT','PATCH','DELETE']);
+$add('normalize-http',OriginRefererPolicy::normalizeOrigin('HTTP://Example.COM:80/path')==='http://example.com');
+$add('normalize-https',OriginRefererPolicy::normalizeOrigin('https://Example.COM:443/a')==='https://example.com');
+$add('normalize-port',OriginRefererPolicy::normalizeOrigin('https://example.com:8443/x')==='https://example.com:8443');
+$add('reject-javascript',OriginRefererPolicy::normalizeOrigin('javascript:alert(1)')==='');
+$add('reject-userinfo',OriginRefererPolicy::normalizeOrigin('https://u:p@example.com/')==='');
+$add('reject-control',OriginRefererPolicy::normalizeOrigin("https://example.com\r\nX: y")==='');
+$index=file_get_contents($root.'/index.php')?:'';
+$add('class-present',is_file($root.'/app/Core/OriginRefererPolicy.php'));
+$add('before-session',strpos($index,'OriginRefererPolicy::enforce();')<strpos($index,'Session::start();'));
+$add('after-fetch-metadata',strpos($index,'FetchMetadataPolicy::enforce();')<strpos($index,'OriginRefererPolicy::enforce();'));
+$failed=count(array_filter($checks,fn($c)=>$c['status']==='FAIL')); $passed=count($checks)-$failed;
+$version=require $root.'/config/version.php';
+$result=['schema'=>'dataform-origin-referer-policy/v1','build'=>$version['version'],'origin_referer_policy_valid'=>$failed===0,'passed'=>$passed,'failed'=>$failed,'total'=>count($checks),'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+$md="# Origin-/Referer-Richtlinie {$version['version']}\n\n- Bestanden: **$passed/".count($checks)."**\n- Fehlgeschlagen: **$failed**\n"; file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo json_encode(['status'=>$failed===0?'passed':'failed','passed'=>$passed,'total'=>count($checks)])."\n"; exit($failed===0?0:1);

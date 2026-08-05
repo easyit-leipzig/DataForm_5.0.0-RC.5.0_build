@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\AuthorizationHeaderPolicy;
+use EasyDidak\Core\Config;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$c=[];$add=static function(string $id,bool $ok,string $detail='')use(&$c):void{$c[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('empty-allowed',AuthorizationHeaderPolicy::inspect('')['valid']);
+$add('basic-valid',AuthorizationHeaderPolicy::inspect('Basic '.base64_encode('user:pass'))['valid']);
+$add('bearer-valid',AuthorizationHeaderPolicy::inspect('Bearer abc.DEF-123_~+/=')['valid']);
+$add('control-rejected',!AuthorizationHeaderPolicy::inspect("Bearer a\nb")['valid']);
+$add('malformed-rejected',AuthorizationHeaderPolicy::inspect('Bearer')['reason']==='authorization-malformed');
+$add('scheme-rejected',AuthorizationHeaderPolicy::inspect('Digest abc')['reason']==='authorization-scheme-not-allowed');
+$add('multiple-rejected',AuthorizationHeaderPolicy::inspect('Bearer one,two')['reason']==='authorization-multiple-values');
+$add('basic-invalid-rejected',AuthorizationHeaderPolicy::inspect('Basic ###')['reason']==='authorization-basic-invalid');
+$add('oversize-rejected',AuthorizationHeaderPolicy::inspect('Bearer '.str_repeat('a',AuthorizationHeaderPolicy::maxBytes()))['reason']==='authorization-too-large');
+$index=(string)file_get_contents($root.'/index.php');
+$add('after-general-header',strpos($index,'RequestHeaderPolicy::enforce();')<strpos($index,'AuthorizationHeaderPolicy::enforce();'));
+$add('before-cookie',strpos($index,'AuthorizationHeaderPolicy::enforce();')<strpos($index,'CookieHeaderPolicy::enforce();'));
+$add('bounded-size',AuthorizationHeaderPolicy::maxBytes()>=256 && AuthorizationHeaderPolicy::maxBytes()<=32768);
+$passed=count(array_filter($c,fn($x)=>$x['ok']));$total=count($c);
+$r=['schema'=>'dataform-authorization-header-policy/v1','build'=>'5.0.0-RC.5.build.0122','authorization_header_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$c,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($r,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Authorization-Header-Richtlinie Build 0096\n\n- Status: **".($r['authorization_header_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($r['authorization_header_policy_valid']?0:1);

@@ -1,0 +1,22 @@
+{
+    "schema": "dataform-build-fingerprint/v1",
+    "product": "DataForm",
+    "version": "5.0.0-RC.5.build.0122",
+    "file_count": 868,
+    "total_bytes": 1936153,
+    "inventory_sha256": "4398c05a1aec55364b081ee54d504d52abbac2c3e4b3ade60e85af4900336dbb",
+    "excluded_files": [
+        "tests/reproducible_build/RESULTS.json",
+        "tests/reproducible_build/RESULTS.md",
+        "tests/reproducible_build/BUILD_FINGERPRINT.json",
+        "tests/package_integrity/PACKAGE_MANIFEST.json",
+        "tests/package_integrity/PACKAGE_REPORT.json",
+        "tests/package_integrity/PACKAGE_REPORT.md"
+    ],
+    "excluded_prefixes": [
+        ".git/",
+        "storage/logs/",
+        "storage/cache/",
+        "tests/evidence_archive/archive/"
+    ]
+}

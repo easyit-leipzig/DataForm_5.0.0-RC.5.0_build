@@ -1,0 +1,31 @@
+<?php
+declare(strict_types=1);
+$root = dirname(__DIR__, 2);
+$version = require $root . '/config/version.php';
+$build = (string)($version['version'] ?? '');
+$policy = (string)file_get_contents($root . '/app/Core/SessionPolicy.php');
+$session = (string)file_get_contents($root . '/app/Core/Session.php');
+$config = (string)file_get_contents($root . '/config/session.php');
+$env = (string)file_get_contents($root . '/.env.example');
+$checks=[];
+$add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('build-binding',$build==='5.0.0-RC.5.build.0122',$build);
+$add('strict-mode',str_contains($policy,"session.use_strict_mode', '1"));
+$add('cookies-only',str_contains($policy,"session.use_only_cookies', '1"));
+$add('trans-sid-disabled',str_contains($policy,"session.use_trans_sid', '0"));
+$add('httponly-enforced',str_contains($policy,"session.cookie_httponly', '1") && str_contains($policy,"'httponly' => true"));
+$add('https-secure-auto',str_contains($policy,'HttpsPolicy::isSecureRequest()'));
+$add('samesite-allowlist',str_contains($policy,"['Lax', 'Strict', 'None']"));
+$add('none-requires-secure',str_contains($policy, "\$sameSite === 'None' && !\$secure"));
+$add('safe-session-name',str_contains($policy,'safeSessionName') && str_contains($policy,"preg_match('/^[A-Za-z]"));
+$add('central-policy-used',str_contains($session,'SessionPolicy::configure();'));
+$add('configurable-values',str_contains($config,'SESSION_SAME_SITE') && str_contains($config,'SESSION_COOKIE_LIFETIME'));
+$add('safe-example-defaults',str_contains($env,'SESSION_SAME_SITE=Lax') && str_contains($env,'SESSION_COOKIE_LIFETIME=0'));
+$failed=count(array_filter($checks,fn($c)=>!$c['ok']));$passed=count($checks)-$failed;
+$out=['executed_at'=>date(DATE_ATOM),'build'=>$build,'session_cookie_policy_valid'=>$failed===0,'passed'=>$passed,'failed'=>$failed,'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($out,JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES).PHP_EOL);
+$md="# Session-Cookie-Richtlinie {$build}\n\n- Status: **".($failed===0?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/".count($checks)."**\n\n| Prüfung | Ergebnis | Detail |\n|---|---:|---|\n";
+foreach($checks as $c){$md.='| '.$c['id'].' | '.($c['ok']?'PASS':'FAIL').' | '.str_replace('|','\\|',$c['detail'])." |\n";}
+file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo $failed===0?"Session-Cookie-Richtlinie gültig.\n":"Session-Cookie-Richtlinie ungültig: {$failed} Fehler.\n";
+exit($failed===0?0:1);

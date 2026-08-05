@@ -11,14 +11,7 @@ final class Session
             return;
         }
 
-        session_name((string) Config::get('session.name', 'easy_didak_session'));
-        session_set_cookie_params([
-            'lifetime' => 0,
-            'path' => '/',
-            'secure' => (bool) Config::get('session.secure', false),
-            'httponly' => true,
-            'samesite' => 'Lax',
-        ]);
+        SessionPolicy::configure();
         session_start();
     }
 

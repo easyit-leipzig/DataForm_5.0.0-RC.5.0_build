@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\AcceptCharsetPolicy;
+use EasyDidak\Core\Config;
+require dirname(__DIR__,2).'/autoload.php'; Config::load(dirname(__DIR__,2));
+$checks=[]; $add=function(string $n,bool $ok)use(&$checks){$checks[]=['name'=>$n,'status'=>$ok?'PASS':'FAIL'];};
+$add('absent-valid',AcceptCharsetPolicy::inspect('')['reason']==='absent');
+$add('utf8-valid',AcceptCharsetPolicy::inspect('utf-8')['valid']);
+$add('quality-valid',AcceptCharsetPolicy::inspect('utf-8, iso-8859-1;q=0.5')['valid']);
+$add('wildcard-valid',AcceptCharsetPolicy::inspect('*;q=0.1')['valid']);
+$add('duplicate-rejected',AcceptCharsetPolicy::inspect('utf-8, UTF-8')['reason']==='duplicate-charset');
+$add('control-rejected',AcceptCharsetPolicy::inspect("utf-8\r\n")['reason']==='control-character');
+$add('invalid-q-rejected',AcceptCharsetPolicy::inspect('utf-8;q=1.5')['reason']==='invalid-parameter');
+$add('invalid-token-rejected',AcceptCharsetPolicy::inspect('utf 8')['reason']==='invalid-charset');
+$add('supported-accepted',AcceptCharsetPolicy::isAcceptable('utf-8'));
+$add('wildcard-accepted',AcceptCharsetPolicy::isAcceptable('*;q=0.5'));
+$add('unsupported-rejected',!AcceptCharsetPolicy::isAcceptable('iso-8859-1'));
+$root=dirname(__DIR__,2); $index=(string)file_get_contents($root.'/index.php');
+$add('before-language-policy',strpos($index,'AcceptCharsetPolicy::enforce();')<strpos($index,'AcceptLanguagePolicy::enforce();'));
+$add('config-present',str_contains((string)file_get_contents($root.'/config/security.php'),'accept_charset_supported'));
+$failed=count(array_filter($checks,fn($c)=>$c['status']==='FAIL')); $result=['build'=>'5.0.0-RC.5.build.0122','generated_at'=>gmdate('c'),'accept_charset_policy_valid'=>$failed===0,'passed'=>count($checks)-$failed,'failed'=>$failed,'total'=>count($checks),'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+$md="# Accept-Charset-Richtlinie – Build 0113\n\n"; foreach($checks as $c){$md.='- '.($c['status']==='PASS'?'✅':'❌').' '.$c['name']."\n";} file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n"; exit($failed===0?0:1);

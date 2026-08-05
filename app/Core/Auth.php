@@ -98,6 +98,7 @@ final class Auth
         Session::set('last_activity', time());
         Session::set('session_started_at', time());
         Session::set('session_regenerated_at', time());
+        SessionIntegrity::bindCurrentRequest();
         SessionRegistry::open((int)$user['id']);
         try {
             $stmt = Database::connection()->prepare('SELECT password_expires_at, force_password_change, security_level FROM users WHERE id=:id LIMIT 1');
@@ -161,6 +162,12 @@ final class Auth
     {
         $user = Session::get('auth_user');
         if (!is_array($user) || empty($user['id'])) {
+            return false;
+        }
+
+        if (!SessionIntegrity::validateCurrentRequest()) {
+            self::logout();
+            Session::set('auth_error', 'Die Sitzungsintegrität konnte nicht bestätigt werden. Bitte melden Sie sich erneut an.');
             return false;
         }
 
@@ -236,6 +243,7 @@ final class Auth
         Session::remove('auth_2fa_pending');
         Session::remove('password_change_required');
         Session::remove('password_expiry_warning');
+        SessionIntegrity::clear();
         Session::regenerate();
     }
 

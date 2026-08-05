@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\AcceptLanguagePolicy;
+use EasyDidak\Core\Config;
+require dirname(__DIR__,2).'/autoload.php'; Config::load(dirname(__DIR__,2));
+$checks=[]; $add=function(string $n,bool $ok)use(&$checks){$checks[]=['name'=>$n,'status'=>$ok?'PASS':'FAIL'];};
+$add('absent-valid',AcceptLanguagePolicy::inspect('')['reason']==='absent');
+$add('simple-valid',AcceptLanguagePolicy::inspect('de')['valid']);
+$add('quality-valid',AcceptLanguagePolicy::inspect('de-DE,de;q=0.9,en;q=0.5')['valid']);
+$add('wildcard-valid',AcceptLanguagePolicy::inspect('*;q=0.1')['valid']);
+$add('duplicate-rejected',AcceptLanguagePolicy::inspect('de, DE')['reason']==='duplicate-range');
+$add('control-rejected',AcceptLanguagePolicy::inspect("de\r\nen")['reason']==='control-character');
+$add('invalid-q-rejected',AcceptLanguagePolicy::inspect('de;q=1.5')['reason']==='invalid-parameter');
+$add('invalid-range-rejected',AcceptLanguagePolicy::inspect('de_XX')['reason']==='invalid-range');
+$add('preferred-exact',AcceptLanguagePolicy::preferred('en;q=0.8,de;q=1')==='de');
+$add('preferred-regional',AcceptLanguagePolicy::preferred('de-DE,en;q=0.5')==='de');
+$root=dirname(__DIR__,2); $index=(string)file_get_contents($root.'/index.php');
+$add('before-accept-policy',strpos($index,'AcceptLanguagePolicy::enforce();')<strpos($index,'AcceptHeaderPolicy::enforce();'));
+$add('config-present',str_contains((string)file_get_contents($root.'/config/security.php'),'accept_language_supported'));
+$failed=count(array_filter($checks,fn($c)=>$c['status']==='FAIL')); $result=['build'=>'5.0.0-RC.5.build.0122','generated_at'=>gmdate('c'),'accept_language_policy_valid'=>$failed===0,'passed'=>count($checks)-$failed,'failed'=>$failed,'total'=>count($checks),'checks'=>$checks];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+$md="# Accept-Language-Richtlinie – Build 0111\n\n"; foreach($checks as $c){$md.='- '.($c['status']==='PASS'?'✅':'❌').' '.$c['name']."\n";} file_put_contents(__DIR__.'/RESULTS.md',$md);
+echo json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n"; exit($failed===0?0:1);

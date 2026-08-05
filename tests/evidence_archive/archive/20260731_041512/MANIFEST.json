@@ -1,0 +1,64 @@
+{
+    "build": "5.0.0-RC.5.build.0050",
+    "created_at": "2026-07-31T04:15:12+00:00",
+    "archive": "tests/evidence_archive/archive/20260731_041512",
+    "files": [
+        {
+            "source": "tests/system_requirements/RESULTS.json",
+            "status": "MISSING"
+        },
+        {
+            "source": "tests/production_readiness/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260731_041512/tests__production_readiness__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "cacab212f466dd4b9fa33cdd74088e360cae504c79aabea77c922ac2f0ad1143",
+            "bytes": 2908
+        },
+        {
+            "source": "tests/browser_smoke/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260731_041512/tests__browser_smoke__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "609120529a84afd8cea9e1f0e9d9dd980c3621ef412dd8cfb34d3d1841d05cdb",
+            "bytes": 454
+        },
+        {
+            "source": "tests/sync_evidence_chain/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260731_041512/tests__sync_evidence_chain__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "ddd1d2c972583a0fdb65145f039f4ffbb7ce8184b04d50367d6277203ff56100",
+            "bytes": 10152
+        },
+        {
+            "source": "tests/package_integrity/PACKAGE_REPORT.json",
+            "archived_as": "tests/evidence_archive/archive/20260731_041512/tests__package_integrity__PACKAGE_REPORT.json",
+            "status": "ARCHIVED",
+            "sha256": "3c0609aa936dd6fc744bbd68c552d5da796dbe4ad1902e48c9dfd6cd5e905859",
+            "bytes": 1901
+        },
+        {
+            "source": "tests/database_preflight/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260731_041512/tests__database_preflight__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "80bf88b92b9033845cd5738654e79a48dc0b94a7e75bbb08f18c453c5cc07e96",
+            "bytes": 671
+        },
+        {
+            "source": "tests/database_acceptance/RESULTS.json",
+            "status": "MISSING"
+        },
+        {
+            "source": "tests/target_environment/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260731_041512/tests__target_environment__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "08f4bd243379a448d7bd8878bcee4ed6a701834401109dc887a3ab029edcb664",
+            "bytes": 3258
+        },
+        {
+            "source": "tests/work_completion_gate/RESULTS.json",
+            "archived_as": "tests/evidence_archive/archive/20260731_041512/tests__work_completion_gate__RESULTS.json",
+            "status": "ARCHIVED",
+            "sha256": "30d4bc167b5d89bb9fc04dd4da848fb622af8b5ca530c7a5e404dc774c06134d",
+            "bytes": 4761
+        }
+    ]
+}

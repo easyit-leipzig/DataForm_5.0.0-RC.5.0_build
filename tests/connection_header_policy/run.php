@@ -1,0 +1,25 @@
+<?php
+declare(strict_types=1);
+use EasyDidak\Core\Config;
+use EasyDidak\Core\ConnectionHeaderPolicy;
+$root=dirname(__DIR__,2); require $root.'/autoload.php'; Config::load($root);
+$checks=[];$add=static function(string $id,bool $ok,string $detail='')use(&$checks):void{$checks[]=['id'=>$id,'ok'=>$ok,'detail'=>$detail];};
+$add('absent-valid',ConnectionHeaderPolicy::inspect([])['reason']==='absent');
+$add('close-valid',ConnectionHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','HTTP_CONNECTION'=>'close'])['reason']==='ok');
+$add('keep-alive-valid',ConnectionHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.0','HTTP_CONNECTION'=>'keep-alive'])['reason']==='ok');
+$add('ambiguous-rejected',ConnectionHeaderPolicy::inspect(['HTTP_CONNECTION'=>'close','HTTP_PROXY_CONNECTION'=>'keep-alive'])['reason']==='ambiguous-headers');
+$add('http2-rejected',ConnectionHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/2','HTTP_CONNECTION'=>'close'])['reason']==='forbidden-for-protocol');
+$add('forbidden-token',ConnectionHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','HTTP_CONNECTION'=>'authorization'])['reason']==='forbidden-token');
+$add('unsupported-token',ConnectionHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','HTTP_CONNECTION'=>'foo'])['reason']==='unsupported-token');
+$add('duplicate-token',ConnectionHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','HTTP_CONNECTION'=>'close, close'])['reason']==='duplicate-token');
+$add('control-rejected',ConnectionHeaderPolicy::inspect(['SERVER_PROTOCOL'=>'HTTP/1.1','HTTP_CONNECTION'=>"close\r\nX: y"])['reason']==='control-character');
+$index=(string)file_get_contents($root.'/index.php');
+$add('after-framing',strpos($index,'RequestFramingPolicy::enforce();')<strpos($index,'ConnectionHeaderPolicy::enforce();'));
+$add('before-trailer',strpos($index,'ConnectionHeaderPolicy::enforce();')<strpos($index,'TrailerHeaderPolicy::enforce();'));
+$security=(string)file_get_contents($root.'/config/security.php');
+$add('config-present',str_contains($security,'connection_header_allowed_tokens'));
+$passed=count(array_filter($checks,fn($c)=>$c['ok']));$total=count($checks);
+$result=['schema'=>'dataform-connection-header-policy/v1','build'=>'5.0.0-RC.5.build.0122','connection_header_policy_valid'=>$passed===$total,'passed'=>$passed,'total'=>$total,'checks'=>$checks,'generated_at'=>gmdate('c')];
+file_put_contents(__DIR__.'/RESULTS.json',json_encode($result,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)."\n");
+file_put_contents(__DIR__.'/RESULTS.md',"# Connection-Header-Richtlinie Build 0108\n\n- Status: **".($result['connection_header_policy_valid']?'PASS':'FAIL')."**\n- Bestanden: **{$passed}/{$total}**\n");
+exit($result['connection_header_policy_valid']?0:1);
